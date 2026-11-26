@@ -1,0 +1,200 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import BestOfSection from "@/components/BestOfSection";
+import { MENU_ITEMS } from "@/lib/data/menu";
+import { formatDate, latestVerified } from "@/lib/format";
+import { ReviewedBy } from "@/components/AuthorBox";
+
+const GUIDES: Array<{ href: string; title: string; description: string }> = [
+  {
+    href: "/us/best-value",
+    title: "Best value: most calories per dollar",
+    description: "Every dish ranked by calories per dollar, from verified prices and calories.",
+  },
+  {
+    href: "/us/lowest-calorie",
+    title: "Lowest-calorie items",
+    description: "Every dish ranked by verified calories, lowest first.",
+  },
+  {
+    href: "/us/highest-protein",
+    title: "Highest protein per dollar",
+    description: "Every dish with verified protein ranked by grams of protein per dollar.",
+  },
+  {
+    href: "/us/vegetarian-guide",
+    title: "Vegetarian guide",
+    description: "All 64 vegetarian dishes, grouped by category, with verified prices and calories.",
+  },
+  {
+    href: "/us/breakfast-guide",
+    title: "Breakfast guide",
+    description: "All 12 breakfast dishes, cheapest first, served until 11:00 a.m. at participating locations.",
+  },
+  {
+    href: "/us/under-5-dollars",
+    title: "Under $5",
+    description: "Dishes under $5, cheapest first, plus full three-item meals under $5 with the arithmetic shown.",
+  },
+  {
+    href: "/us/lowest-sodium",
+    title: "Lowest sodium",
+    description: "Dishes ranked by verified sodium, lowest first — sodium numbers only, no health claims.",
+  },
+  {
+    href: "/us/meal-builder",
+    title: "Meal builder: build a meal for your budget",
+    description: "Type an amount in dollars and see main + side + drink combos that fit, with the arithmetic shown.",
+  },
+];
+
+const TOOLS: Array<{ href: string; title: string; description: string }> = [
+  {
+    href: "/us/nutrition/allergens",
+    title: "Allergen guide",
+    description: "Which dishes have verified allergen data, and Taco Bell's own allergen statements.",
+  },
+  {
+    href: "/us/customise",
+    title: "Customize guide",
+    description: "Fresco style, Supreme, protein swaps and sauce add-ons — how to change a dish.",
+  },
+  {
+    href: "/us/nutrition",
+    title: "Nutrition explorer",
+    description: "Sort the whole menu by calories, protein or sodium, and learn what “Not verified” means.",
+  },
+  {
+    href: "/us/vegan-guide",
+    title: "Vegan guide",
+    description: "Taco Bell certifies no dish as vegan. How vegetarian dishes can be customized, and what Fresco style removes.",
+  },
+  {
+    href: "/us/secret-menu",
+    title: "Secret menu",
+    description: "There is no official secret menu. Customization ideas built only from real items and listed options.",
+  },
+  {
+    href: "/us/changes",
+    title: "What changed on this site",
+    description: "A dated log of every change: new dishes, corrected prices and calories, and new pages.",
+  },
+];
+
+export async function generateMetadata(): Promise<Metadata> {
+  const description =
+    "All Taco Bell menu guides in one place: best value, lowest calorie, highest protein, vegetarian, breakfast, under $5 and lowest sodium.";
+  return pageMetadata({
+    title: "Taco Bell Menu Guides — Value, Calories, Protein & More",
+    description,
+    path: "/us/guides",
+    keywords: ["Taco Bell menu guides", "Taco Bell best value", "Taco Bell vegetarian guide"],
+  });
+}
+
+export default function GuidesHubPage() {
+  const updated = latestVerified(MENU_ITEMS);
+
+  const faqs = [
+    {
+      question: "Which guide should I start with?",
+      answer:
+        "For the cheapest meal, start with the Under $5 guide; for the most food per dollar, the Best value guide; for the lightest meal, the Lowest-calorie guide. Every guide is built from the same verified prices, calories, protein and sodium.",
+    },
+    {
+      question: "Does any guide rank the most popular items?",
+      answer:
+        "No. This site has no popularity data, so nothing here claims an item is the most popular or best-selling. Every ranking is worked out from verified figures — calories per dollar, protein per dollar, calories, sodium or price.",
+    },
+    {
+      question: "Do the guides change the prices or calories?",
+      answer:
+        "No. The guides only sort and group the figures already verified on the menu pages. Each guide page states its method and what it leaves out — for example, combos are left out of the calorie ranking because Taco Bell publishes their calories as a range, not one figure.",
+    },
+  ];
+
+  return (
+    <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(faqs)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            buildBreadcrumbJsonLd([
+              { name: "Home", path: "/us" },
+              { name: "Guides", path: "/us/guides" },
+            ]),
+          ),
+        }}
+      />
+      <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Guides" }]} />
+      <h1 className="text-3xl font-extrabold sm:text-4xl">Taco Bell menu guides</h1>
+      <p className="mt-2 max-w-3xl text-[#6B6259]">
+        Every guide on this site in one place. Each one is built from the site&apos;s own verified
+        menu data — prices, calories, protein and sodium as published by Taco Bell — and each page
+        states its method and what it leaves out. No popularity rankings: the site has no
+        popularity data, so nothing here claims an item is the most popular or best-selling.
+      </p>
+
+      <BestOfSection />
+
+      <section aria-labelledby="guides-heading" className="mt-8">
+        <h2 id="guides-heading" className="text-2xl font-extrabold">Guides</h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {GUIDES.map((guide) => (
+            <Link
+              key={guide.href}
+              href={guide.href}
+              className="rounded-md border border-[#E7DED2] bg-white p-5 hover:border-[#5E2B97]"
+            >
+              <h3 className="text-lg font-bold">{guide.title}</h3>
+              <p className="mt-2 text-sm text-[#6B6259]">{guide.description}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="tools-heading" className="mt-12">
+        <h2 id="tools-heading" className="text-2xl font-extrabold">More ways to use the menu</h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+          {TOOLS.map((tool) => (
+            <Link
+              key={tool.href}
+              href={tool.href}
+              className="rounded-md border border-[#E7DED2] bg-white p-5 hover:border-[#5E2B97]"
+            >
+              <h3 className="text-lg font-bold">{tool.title}</h3>
+              <p className="mt-2 text-sm text-[#6B6259]">{tool.description}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="faq-heading" className="mt-12">
+        <h2 id="faq-heading" className="text-2xl font-extrabold">Frequently asked questions</h2>
+        <div className="mt-4 space-y-4">
+          {faqs.map((f) => (
+            <div key={f.question}>
+              <h3 className="text-lg font-bold">{f.question}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-[#6B6259]">{f.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="mt-8 border-t border-[#E7DED2] pt-4">
+        <p className="text-sm text-[#6B6259]">
+          Menu data last verified: {updated ? formatDate(updated) : "Not verified"} · Source: Taco Bell&apos;s official menu (tacobell.com/food)
+        </p>
+        <div className="mt-3">
+          <ReviewedBy />
+        </div>
+      </div>
+    </div>
+  );
+}

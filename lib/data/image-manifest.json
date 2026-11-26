@@ -1,0 +1,610 @@
+{
+  "3-cheese-chicken-flatbread-melt": {
+    "width": 1920,
+    "height": 1280
+  },
+  "3-doritos-locos-tacos-supreme-combo": {
+    "width": 1920,
+    "height": 1280
+  },
+  "aquafina-bottled-water": {
+    "width": 1920,
+    "height": 1280
+  },
+  "avocado-ranch-chicken-stacker": {
+    "width": 1920,
+    "height": 1280
+  },
+  "bean-burrito": {
+    "width": 1920,
+    "height": 1280
+  },
+  "beefy-5-layer-burrito": {
+    "width": 1920,
+    "height": 1280
+  },
+  "beefy-potato-loaded-griller": {
+    "width": 1920,
+    "height": 1280
+  },
+  "black-bean-chalupa-supreme": {
+    "width": 1920,
+    "height": 1280
+  },
+  "black-bean-crunchwrap-supreme": {
+    "width": 1920,
+    "height": 1280
+  },
+  "black-bean-grilled-cheese-burrito": {
+    "width": 1920,
+    "height": 1280
+  },
+  "black-beans-and-rice": {
+    "width": 1600,
+    "height": 1600
+  },
+  "black-beans": {
+    "width": 1920,
+    "height": 1280
+  },
+  "breakfast-california-crunchwrap": {
+    "width": 1600,
+    "height": 1600
+  },
+  "breakfast-crunchwrap-bacon": {
+    "width": 1920,
+    "height": 1280
+  },
+  "breakfast-crunchwrap-combo": {
+    "width": 1920,
+    "height": 1280
+  },
+  "breakfast-crunchwrap-sausage": {
+    "width": 1920,
+    "height": 1280
+  },
+  "breakfast-quesadilla-bacon": {
+    "width": 1920,
+    "height": 1280
+  },
+  "breakfast-quesadilla-combo": {
+    "width": 1920,
+    "height": 1280
+  },
+  "breakfast-quesadilla-sausage": {
+    "width": 1920,
+    "height": 1280
+  },
+  "breakfast-quesadilla-steak": {
+    "width": 1920,
+    "height": 1280
+  },
+  "brisk-mango-fiesta": {
+    "width": 1920,
+    "height": 1280
+  },
+  "build-your-own-luxe-box": {
+    "width": 1920,
+    "height": 1280
+  },
+  "build-your-own-luxe-cravings-box": {
+    "width": 1920,
+    "height": 1280
+  },
+  "burrito-supreme": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cantina-chicken-bowl": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cantina-chicken-burrito-combo": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cantina-chicken-burrito": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cantina-chicken-crispy-taco-combo": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cantina-chicken-crispy-taco": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cantina-chicken-quesadilla": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cantina-chicken-rolled-quesadilla-combo": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cantina-chicken-rolled-quesadilla": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cantina-chicken-soft-taco": {
+    "width": 1600,
+    "height": 1600
+  },
+  "caramel-apple-empanada": {
+    "width": 1920,
+    "height": 1280
+  },
+  "chalupa-supreme": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cheese-quesadilla": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cheesy-bean-and-rice-burrito": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cheesy-double-beef-burrito": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cheesy-fiesta-potatoes": {
+    "width": 1600,
+    "height": 1600
+  },
+  "cheesy-gordita-crunch": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cheesy-roll-up": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cheesy-street-chalupas-chicken": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cheesy-street-chalupas-steak": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cheesy-toasted-breakfast-burrito-bacon": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cheesy-toasted-breakfast-burrito-potato": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cheesy-toasted-breakfast-burrito-sausage": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cherry-pepsi": {
+    "width": 1920,
+    "height": 1280
+  },
+  "chicken-quesadilla-combo": {
+    "width": 1920,
+    "height": 1280
+  },
+  "chicken-quesadilla": {
+    "width": 1920,
+    "height": 1280
+  },
+  "chili-cheese-burrito": {
+    "width": 1920,
+    "height": 1280
+  },
+  "chili": {
+    "width": 1920,
+    "height": 1280
+  },
+  "chips-and-guacamole": {
+    "width": 1920,
+    "height": 1280
+  },
+  "chips-and-nacho-cheese-sauce": {
+    "width": 1920,
+    "height": 1280
+  },
+  "chips-and-nacho-supreme-dip": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cinnabon-delights-12-pack": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cinnabon-delights-2-pack": {
+    "width": 1920,
+    "height": 1280
+  },
+  "cinnamon-twists": {
+    "width": 1920,
+    "height": 1280
+  },
+  "classic-luxe-box": {
+    "width": 1920,
+    "height": 1280
+  },
+  "crispy-chicken-crunchwrap": {
+    "width": 1920,
+    "height": 1280
+  },
+  "crunchwrap-dipper": {
+    "width": 1920,
+    "height": 1280
+  },
+  "crunchwrap-supreme-combo": {
+    "width": 1920,
+    "height": 1280
+  },
+  "crunchwrap-supreme": {
+    "width": 1920,
+    "height": 1280
+  },
+  "crunchy-taco-supreme": {
+    "width": 1920,
+    "height": 1280
+  },
+  "crunchy-taco": {
+    "width": 1600,
+    "height": 1600
+  },
+  "diet-pepsi": {
+    "width": 1920,
+    "height": 1280
+  },
+  "dirty-soda-with-baja-blast-zero-sugar": {
+    "width": 1920,
+    "height": 1280
+  },
+  "discovery-luxe-box": {
+    "width": 1920,
+    "height": 1280
+  },
+  "doritos-cheesy-gordita-crunch-nacho-cheese": {
+    "width": 1920,
+    "height": 1280
+  },
+  "doritos-locos-taco-party-pack": {
+    "width": 1920,
+    "height": 1280
+  },
+  "dragonfruit-berry-agua-refresca": {
+    "width": 1920,
+    "height": 1280
+  },
+  "drinks-party-pack": {
+    "width": 1920,
+    "height": 1280
+  },
+  "flamin-hot-grilled-cheese-burrito": {
+    "width": 1920,
+    "height": 1280
+  },
+  "flamin-hot-mini-taco-salad": {
+    "width": 1600,
+    "height": 1600
+  },
+  "fritos-flamin-hot": {
+    "width": 1920,
+    "height": 1280
+  },
+  "g2-gatorade-fruit-punch": {
+    "width": 1920,
+    "height": 1280
+  },
+  "grande-toasted-breakfast-burrito-bacon": {
+    "width": 1920,
+    "height": 1280
+  },
+  "grande-toasted-breakfast-burrito-combo": {
+    "width": 1920,
+    "height": 1280
+  },
+  "grande-toasted-breakfast-burrito-sausage": {
+    "width": 1920,
+    "height": 1280
+  },
+  "grande-toasted-breakfast-burrito-steak": {
+    "width": 1920,
+    "height": 1280
+  },
+  "grilled-cheese-burrito": {
+    "width": 1920,
+    "height": 1280
+  },
+  "hash-brown": {
+    "width": 1920,
+    "height": 1280
+  },
+  "hot-cinnabon-delights-coffee": {
+    "width": 1920,
+    "height": 1280
+  },
+  "iced-cinnabon-delights-coffee": {
+    "width": 1920,
+    "height": 1280
+  },
+  "large-nacho-fries": {
+    "width": 1920,
+    "height": 1280
+  },
+  "lipton-unsweetened-iced-tea": {
+    "width": 1920,
+    "height": 1280
+  },
+  "mango-peach-agua-refresca": {
+    "width": 1920,
+    "height": 1280
+  },
+  "meal-for-2": {
+    "width": 1920,
+    "height": 1280
+  },
+  "meal-for-4": {
+    "width": 1920,
+    "height": 1280
+  },
+  "mexican-pizza-combo": {
+    "width": 1920,
+    "height": 1280
+  },
+  "mexican-pizza": {
+    "width": 1920,
+    "height": 1280
+  },
+  "milk-bar-birthday-cake-empanada": {
+    "width": 1920,
+    "height": 1280
+  },
+  "mini-taco-salad": {
+    "width": 1920,
+    "height": 1280
+  },
+  "mountain-dew-baja-blast-dirty-soda-freeze": {
+    "width": 1920,
+    "height": 1280
+  },
+  "mountain-dew-baja-blast-dirty-soda": {
+    "width": 1920,
+    "height": 1280
+  },
+  "mountain-dew-baja-midnight-dirty-soda": {
+    "width": 1920,
+    "height": 1280
+  },
+  "mtn-dew-baja-blast-freeze": {
+    "width": 1920,
+    "height": 1280
+  },
+  "mtn-dew-baja-blast-zero-sugar": {
+    "width": 1920,
+    "height": 1280
+  },
+  "mtn-dew-baja-blast": {
+    "width": 1920,
+    "height": 1280
+  },
+  "mtn-dew-baja-midnight-zero-sugar": {
+    "width": 1920,
+    "height": 1280
+  },
+  "mtn-dew-baja-midnight": {
+    "width": 1600,
+    "height": 1600
+  },
+  "mtn-dew-zero": {
+    "width": 1920,
+    "height": 1280
+  },
+  "mtn-dew": {
+    "width": 1920,
+    "height": 1280
+  },
+  "mug-root-beer": {
+    "width": 1920,
+    "height": 1280
+  },
+  "nacho-cheese-doritos-locos-tacos-supreme": {
+    "width": 1920,
+    "height": 1280
+  },
+  "nacho-cheese-doritos-locos-tacos": {
+    "width": 1920,
+    "height": 1280
+  },
+  "nacho-cheese-sauce": {
+    "width": 1920,
+    "height": 1280
+  },
+  "nacho-fries": {
+    "width": 1920,
+    "height": 1280
+  },
+  "nachos-bellgrande": {
+    "width": 1920,
+    "height": 1280
+  },
+  "naked-chicken-chalupa": {
+    "width": 1920,
+    "height": 1280
+  },
+  "pepsi-dirty-soda": {
+    "width": 1920,
+    "height": 1280
+  },
+  "pepsi-zero-sugar": {
+    "width": 1920,
+    "height": 1280
+  },
+  "pepsi": {
+    "width": 1920,
+    "height": 1280
+  },
+  "pineapple-citrus-energy": {
+    "width": 1920,
+    "height": 1280
+  },
+  "pineapple-dragonfruit-dream-refresca-freeze": {
+    "width": 1920,
+    "height": 1280
+  },
+  "pineapple-dragonfruit-dream-refresca": {
+    "width": 1920,
+    "height": 1280
+  },
+  "pineapple-freeze": {
+    "width": 1920,
+    "height": 1280
+  },
+  "pintos-n-cheese": {
+    "width": 1920,
+    "height": 1280
+  },
+  "power-menu-bowl-chicken": {
+    "width": 1920,
+    "height": 1280
+  },
+  "premium-hot-coffee": {
+    "width": 1920,
+    "height": 1280
+  },
+  "regular-iced-coffee": {
+    "width": 1920,
+    "height": 1280
+  },
+  "slow-roasted-chicken-double-dipping-burritos": {
+    "width": 1920,
+    "height": 1280
+  },
+  "soft-taco-party-pack": {
+    "width": 1920,
+    "height": 1280
+  },
+  "soft-taco-supreme": {
+    "width": 1920,
+    "height": 1280
+  },
+  "soft-taco": {
+    "width": 1920,
+    "height": 1280
+  },
+  "spicy-potato-soft-taco": {
+    "width": 1920,
+    "height": 1280
+  },
+  "sriracha-chicken-crunchadilla": {
+    "width": 1920,
+    "height": 1280
+  },
+  "starry": {
+    "width": 1920,
+    "height": 1280
+  },
+  "steak-and-jalapeno-nacho-fries": {
+    "width": 1920,
+    "height": 1280
+  },
+  "steak-double-dipping-burritos": {
+    "width": 1920,
+    "height": 1280
+  },
+  "steak-quesadilla": {
+    "width": 1920,
+    "height": 1280
+  },
+  "strawberry-dream-refresca": {
+    "width": 1920,
+    "height": 1280
+  },
+  "strawberry-passionfruit-agua-refresca": {
+    "width": 1920,
+    "height": 1280
+  },
+  "strawberry-tropics-energy": {
+    "width": 1920,
+    "height": 1280
+  },
+  "supreme-doritos-locos-taco-party-pack": {
+    "width": 1920,
+    "height": 1280
+  },
+  "supreme-luxe-box": {
+    "width": 1920,
+    "height": 1280
+  },
+  "supreme-nacho-fries": {
+    "width": 1920,
+    "height": 1280
+  },
+  "supreme-soft-taco-party-pack": {
+    "width": 1920,
+    "height": 1280
+  },
+  "supreme-taco-party-pack": {
+    "width": 1920,
+    "height": 1280
+  },
+  "supreme-variety-taco-party-pack": {
+    "width": 1920,
+    "height": 1280
+  },
+  "taco-and-burrito-cravings-pack": {
+    "width": 1920,
+    "height": 1280
+  },
+  "taco-party-pack": {
+    "width": 1920,
+    "height": 1280
+  },
+  "three-crunchy-tacos-combo": {
+    "width": 1920,
+    "height": 1280
+  },
+  "three-crunchy-tacos-supreme-combo": {
+    "width": 1920,
+    "height": 1280
+  },
+  "three-doritos-locos-tacos-combo": {
+    "width": 1920,
+    "height": 1280
+  },
+  "tropicana-orange-juice": {
+    "width": 1920,
+    "height": 1280
+  },
+  "tropicana-original-dirty-lemonade": {
+    "width": 1920,
+    "height": 1280
+  },
+  "tropicana-original-lemonade": {
+    "width": 1920,
+    "height": 1280
+  },
+  "two-chicken-chalupas-supreme-combo": {
+    "width": 1920,
+    "height": 1280
+  },
+  "variety-taco-party-pack": {
+    "width": 1920,
+    "height": 1280
+  },
+  "veggie-bowl": {
+    "width": 1920,
+    "height": 1280
+  },
+  "veggie-mexican-pizza": {
+    "width": 1600,
+    "height": 1600
+  },
+  "wild-strawberry-freeze": {
+    "width": 1920,
+    "height": 1280
+  }
+}

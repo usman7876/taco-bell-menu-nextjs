@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Phase 2 design tokens (Tailwind 4 theme). Light mode only. */
+@theme {
+  --color-brand: #5e2b97;
+  --color-brand-dark: #4a2178;
+  --color-brand-light: #f3eefb;
+  --color-ink: #1f1b24;
+  --color-body: #232323;
+  --color-cream: #fdf8f0;
+  --color-page: #faf7f2;
+  --color-accent: #d96c2c;
+  --color-accent-dark: #a64d1b;
+  --color-gold: #e9b44c;
+  --color-line: #e7ded2;
+  --color-muted: #6b6259;
+
+  --font-display: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: var(--font-manrope), Manrope, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-body);
+  font-family: var(--font-body);
+}
+
+/* Headings default to dark ink — but this must live in the base layer, so
+   that a Tailwind text-colour utility (e.g. text-white on the purple hero
+   heading) can still override it. Written unlayered, this rule beat the
+   layered utilities and the hero heading rendered dark-on-purple (~1.8:1),
+   which is why Lighthouse flagged it even though white-on-purple is 9.26:1. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+  }
+}
+
+::selection {
+  background: #e9b44c;
+  color: #1f1b24;
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 3px solid #5e2b97;
+  outline-offset: 2px;
+  border-radius: 2px;
+}

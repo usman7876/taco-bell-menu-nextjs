@@ -1,0 +1,54 @@
+slug,name,category,reason,detail
+cantina-chicken-bowl,Cantina Chicken Bowl,bowls,calorie conflict,ours=630 nix=580.0
+power-menu-bowl-chicken,Power Menu Bowl - Chicken,bowls,not in Nutritionix table,"no nutritionix entry; closest: chicken enchilada burrito value menu, cantina chicken bowl, 3 cheese chicken flatbread melt value menu"
+breakfast-california-crunchwrap,Breakfast California Crunchwrap,breakfast,not in Nutritionix table,"no nutritionix entry; closest: breakfast california crunchwrap sausage, breakfast california crunchwrap bacon, breakfast crunchwrap steak"
+cantina-chicken-burrito,Cantina Chicken Burrito,burritos,calorie conflict,ours=570 nix=530.0
+two-chicken-chalupas-supreme-combo,2 Chicken Chalupas Supreme Combo,combos,not in Nutritionix table,"no nutritionix entry; closest: soft taco supreme chicken, crispy chicken strips 2 piece, cheesy street chalupas slow roasted chicken"
+three-crunchy-tacos-combo,3 Crunchy Tacos Combo,combos,not in Nutritionix table,no nutritionix entry
+three-crunchy-tacos-supreme-combo,3 Crunchy Tacos Supreme Combo,combos,not in Nutritionix table,no nutritionix entry; closest: crunchy taco supreme
+three-doritos-locos-tacos-combo,3 Doritos Locos Tacos Combo,combos,not in Nutritionix table,"no nutritionix entry; closest: nacho cheese doritos locos taco supreme, nacho cheese doritos locos taco"
+3-doritos-locos-tacos-supreme-combo,3 Doritos Locos Tacos Supreme Combo,combos,not in Nutritionix table,"no nutritionix entry; closest: nacho cheese doritos locos taco supreme, nacho cheese doritos locos taco"
+breakfast-crunchwrap-combo,Breakfast Crunchwrap Combo,combos,not in Nutritionix table,"no nutritionix entry; closest: breakfast crunchwrap steak, breakfast crunchwrap sausage patty, breakfast crunchwrap bacon"
+breakfast-quesadilla-combo,Breakfast Quesadilla Combo,combos,not in Nutritionix table,"no nutritionix entry; closest: breakfast quesadilla steak, breakfast quesadilla sausage, breakfast quesadilla bacon"
+build-your-own-luxe-box,Build Your Own Luxe Box,combos,not in Nutritionix table,no nutritionix entry
+build-your-own-luxe-cravings-box,Build Your Own Luxe Cravings Box,combos,not in Nutritionix table,no nutritionix entry
+cantina-chicken-burrito-combo,Cantina Chicken Burrito Combo,combos,not in Nutritionix table,"no nutritionix entry; closest: cantina chicken burrito, grilled cheese burrito chicken, chicken enchilada burrito value menu"
+cantina-chicken-crispy-taco-combo,Cantina Chicken Crispy Taco Combo,combos,not in Nutritionix table,"no nutritionix entry; closest: cantina chicken crispy taco, crispy chicken taco creamy chipotle sauce, crispy chicken taco avocado ranch"
+cantina-chicken-rolled-quesadilla-combo,Cantina Chicken Rolled Quesadilla Combo,combos,not in Nutritionix table,"no nutritionix entry; closest: cantina chicken rolled quesadilla, quesadilla chicken, cantina chicken soft taco"
+chicken-quesadilla-combo,Chicken Quesadilla Combo,combos,not in Nutritionix table,"no nutritionix entry; closest: quesadilla chicken, cantina chicken rolled quesadilla"
+classic-luxe-box,Classic Luxe Box,combos,not in Nutritionix table,no nutritionix entry
+crunchwrap-supreme-combo,Crunchwrap Supreme Combo,combos,not in Nutritionix table,"no nutritionix entry; closest: crunchwrap supreme, black bean crunchwrap supreme"
+discovery-luxe-box,Discovery Luxe Box,combos,not in Nutritionix table,no nutritionix entry
+grande-toasted-breakfast-burrito-combo,Grande Toasted Breakfast Burrito Combo,combos,not in Nutritionix table,"no nutritionix entry; closest: grande toasted breakfast burrito steak, grande toasted breakfast burrito sausage, grande toasted breakfast burrito bacon"
+mexican-pizza-combo,Mexican Pizza Combo,combos,not in Nutritionix table,"no nutritionix entry; closest: veggie mexican pizza, mexican pizza"
+supreme-luxe-box,Supreme Luxe Box,combos,not in Nutritionix table,no nutritionix entry
+crispy-chicken-crunchwrap,Crispy Chicken Crunchwrap,crunchwraps,not in Nutritionix table,"no nutritionix entry; closest: crispy chicken taco creamy chipotle sauce, crispy chicken taco avocado ranch, crispy chicken strips 4 piece"
+crunchwrap-dipper,Crunchwrap Dipper,crunchwraps,calorie conflict,ours=210 nix=270.0
+milk-bar-birthday-cake-empanada,Milk Bar Birthday Cake Empanada,desserts,not in Nutritionix table,no nutritionix entry
+aquafina-bottled-water,Aquafina Bottled Water,drinks,not in Nutritionix table,no nutritionix entry
+mountain-dew-baja-blast-dirty-soda-freeze,MTN DEW Baja Blast Dirty Soda Freeze,drinks,not in Nutritionix table,"multiple size rows, our calories unknown; rows: [('Mtn Dew® Baja Blast™ Dirty Soda Freeze (16 oz)', 190.0), ('Mtn Dew® Baja Blast™ Dirty Soda Freeze (20 oz)', 230.0)]"
+mtn-dew-baja-midnight-zero-sugar,MTN DEW Baja Midnight Zero Sugar,drinks,not in Nutritionix table,"no nutritionix entry; closest: mtn dew baja blast midnight zero sugar, mtn dew baja blast zero sugar dirty soda, mtn dew baja blast zero sugar"
+mtn-dew-zero,MTN DEW Zero,drinks,not in Nutritionix table,"no nutritionix entry; closest: mtn dew baja blast zero sugar dirty soda, mtn dew baja blast zero sugar, mtn dew baja blast midnight zero sugar"
+pineapple-dragonfruit-dream-refresca-freeze,Pineapple Dragonfruit Dream Refresca Freeze,drinks,not in Nutritionix table,"multiple size rows, our calories unknown; rows: [('Pineapple Dragonfruit Dream Refresca Freeze (16 oz)', 210.0), ('Pineapple Dragonfruit Dream Refresca Freeze (20 oz)', 250.0)]"
+pineapple-freeze,Pineapple Freeze,drinks,not in Nutritionix table,"multiple size rows, our calories unknown; rows: [('Pineapple Freeze™ (16 oz)', 160.0), ('Pineapple Freeze™ (20 oz)', 190.0)]"
+wild-strawberry-freeze,Wild Strawberry Freeze,drinks,not in Nutritionix table,"multiple size rows, our calories unknown; rows: [('Wild Strawberry Freeze™ (16 oz)', 150.0), ('Wild Strawberry Freeze™ (20 oz)', 190.0)]"
+chips-and-guacamole,Chips and Guacamole,nachos,not in Nutritionix table,"no nutritionix entry; closest: chips and nacho supreme dip, chips and nacho cheese sauce"
+doritos-locos-taco-party-pack,Doritos Locos Taco Party Pack,party-packs,not in Nutritionix table,"no nutritionix entry; closest: nacho cheese doritos locos taco supreme, nacho cheese doritos locos taco"
+drinks-party-pack,Drinks Party Pack,party-packs,not in Nutritionix table,no nutritionix entry
+meal-for-2,Meal for 2,party-packs,not in Nutritionix table,no nutritionix entry
+meal-for-4,Meal for 4,party-packs,not in Nutritionix table,no nutritionix entry
+soft-taco-party-pack,Soft Taco Party Pack,party-packs,not in Nutritionix table,"no nutritionix entry; closest: spicy potato soft taco value menu, spicy potato soft taco, soft taco supreme chicken"
+supreme-doritos-locos-taco-party-pack,Supreme Doritos Locos Taco Party Pack,party-packs,not in Nutritionix table,"no nutritionix entry; closest: nacho cheese doritos locos taco supreme, nacho cheese doritos locos taco, soft taco supreme chicken"
+supreme-soft-taco-party-pack,Supreme Soft Taco Party Pack,party-packs,not in Nutritionix table,"no nutritionix entry; closest: soft taco supreme chicken, soft taco supreme beef, spicy potato soft taco value menu"
+supreme-taco-party-pack,Supreme Taco Party Pack,party-packs,not in Nutritionix table,"no nutritionix entry; closest: soft taco supreme chicken, soft taco supreme beef, nacho cheese doritos locos taco supreme"
+supreme-variety-taco-party-pack,Supreme Variety Taco Party Pack,party-packs,not in Nutritionix table,"no nutritionix entry; closest: soft taco supreme chicken, soft taco supreme beef, nacho cheese doritos locos taco supreme"
+taco-party-pack,Taco Party Pack,party-packs,not in Nutritionix table,no nutritionix entry
+taco-and-burrito-cravings-pack,Taco and Burrito Cravings Pack,party-packs,not in Nutritionix table,"no nutritionix entry; closest: cheesy bean and rice burrito value menu, cheesy bean and rice burrito"
+variety-taco-party-pack,Variety Taco Party Pack,party-packs,not in Nutritionix table,no nutritionix entry
+cantina-chicken-quesadilla,Cantina Chicken Quesadilla,quesadillas,not in Nutritionix table,"no nutritionix entry; closest: cantina chicken rolled quesadilla, quesadilla chicken, cantina chicken soft taco"
+cantina-chicken-rolled-quesadilla,Cantina Chicken Rolled Quesadilla,quesadillas,calorie conflict,ours=650 nix=570.0
+chili,Chili,sides,not in Nutritionix table,no nutritionix entry
+nacho-cheese-sauce,Nacho Cheese Sauce,sides,not in Nutritionix table,"no nutritionix entry; closest: chips and nacho cheese sauce, nacho cheese doritos locos taco supreme, nacho cheese doritos locos taco"
+sriracha-chicken-crunchadilla,Sriracha Chicken Crunchadilla,specialties,not in Nutritionix table,no nutritionix entry; closest: chicken crunchadilla
+cantina-chicken-crispy-taco,Cantina Chicken Crispy Taco,tacos,calorie conflict,ours=320 nix=270.0
+cantina-chicken-soft-taco,Cantina Chicken Soft Taco,tacos,calorie conflict,ours=260 nix=210.0

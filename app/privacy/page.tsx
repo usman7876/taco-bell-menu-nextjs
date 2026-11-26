@@ -1,0 +1,98 @@
+import type { Metadata } from "next";
+import { pageMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ReviewedBy } from "@/components/AuthorBox";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy Policy",
+  description:
+    "Privacy policy for Taco Bell Menu Guide: what this informational site collects (very little), how the demo contact form works, and your choices.",
+  path: "/privacy",
+  keywords: ["privacy policy", "Taco Bell Menu Guide privacy"],
+});
+
+// BreadcrumbList matching the visible trail below (Home > Privacy Policy).
+const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  { name: "Home", path: "/us" },
+  { name: "Privacy Policy", path: "/privacy" },
+]);
+
+export default function PrivacyPage() {
+  return (
+    <article className="mx-auto max-w-3xl px-4 py-10 leading-relaxed text-neutral-700">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Privacy Policy" }]} />
+      <h1 className="text-3xl font-extrabold tracking-tight text-neutral-900">Privacy Policy</h1>
+      <p className="mt-2 text-sm text-neutral-500">Last updated: 20 November 2026</p>
+
+      <p className="mt-6">
+        Taco Bell Menu Guide is an independent informational website about the Taco Bell menu in the United States.
+        This policy explains, in plain English, what information is collected when you use the site, and what is not.
+      </p>
+
+      <h2 className="mt-8 text-xl font-bold text-neutral-900">What we do not collect</h2>
+      <ul className="mt-3 list-disc space-y-2 pl-6">
+        <li>
+          <strong>No accounts.</strong> You do not need to register, sign in, or give us your name to browse the menu,
+          check prices or read nutrition information.
+        </li>
+        <li>
+          <strong>No orders or payments.</strong> This site does not take orders and does not collect payment details,
+          delivery addresses or order history. We are not Taco Bell.
+        </li>
+        <li>
+          <strong>No contact details from browsing.</strong> Simply reading pages does not ask you for an email
+          address, phone number or any other personal detail.
+        </li>
+      </ul>
+
+      <h2 className="mt-8 text-xl font-bold text-neutral-900">The contact form</h2>
+      <p className="mt-3">
+        The contact form on this site is a demonstration. When you submit it, your message is <strong>not sent
+        anywhere</strong>: it is not emailed, stored on a server, or shared with anyone. The details you type stay in
+        your browser and are discarded. The form says this clearly on the page itself, and it will say so again after
+        you submit. Do not use the form to send sensitive personal information — there is no need, and nobody will
+        receive it.
+      </p>
+
+      <h2 className="mt-8 text-xl font-bold text-neutral-900">Cookies and analytics</h2>
+      <p className="mt-3">
+        This site does not set advertising cookies and does not run advertising trackers. The hosting provider may keep
+        basic, anonymised server logs (for example, which pages were requested and when) for security and reliability,
+        as most web hosts do. If analytics are added in the future, this policy will be updated before they go live,
+        and the update will be dated above.
+      </p>
+
+      <h2 className="mt-8 text-xl font-bold text-neutral-900">Links to other websites</h2>
+      <p className="mt-3">
+        Some pages link to other websites, such as Taco Bell&apos;s official site or nutrition pages. Those sites have
+        their own privacy policies, which we do not control. This policy applies only to Taco Bell Menu Guide.
+      </p>
+
+      <h2 className="mt-8 text-xl font-bold text-neutral-900">Children</h2>
+      <p className="mt-3">
+        This site is a general reference guide. It does not knowingly collect personal information from children, and
+        it asks nobody for personal information in order to browse.
+      </p>
+
+      <h2 className="mt-8 text-xl font-bold text-neutral-900">Changes to this policy</h2>
+      <p className="mt-3">
+        If this policy changes, the new version will be posted on this page with a new “last updated” date. Because the
+        site collects almost nothing, material changes are unlikely — but if the contact form ever starts sending
+        messages, or analytics are added, that will be stated here first.
+      </p>
+
+      <h2 className="mt-8 text-xl font-bold text-neutral-900">Contact</h2>
+      <p className="mt-3">
+        Questions about this policy can be raised through the{" "}
+        <a href="/contact" className="font-medium text-[#5E2B97] hover:underline">
+          contact page
+        </a>
+        . Please remember the form is a demonstration and messages sent through it are not delivered anywhere.
+      </p>
+      <div className="mt-8 border-t border-neutral-200 pt-4">
+        <ReviewedBy />
+      </div>
+    </article>
+  );
+}

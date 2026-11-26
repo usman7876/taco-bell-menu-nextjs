@@ -1,0 +1,94 @@
+import type { MetadataRoute } from "next";
+import { MENU_ITEMS, CATEGORIES, getItemsByCategory } from "@/lib/data/menu";
+import { latestVerified } from "@/lib/format";
+import { SITE_URL } from "@/lib/site";
+
+// Dynamic sitemap for the Taco Bell Menu guide (US launch only).
+// No /uk/, /ca/ or /in/ URLs: those regions are out of scope at launch.
+//
+// lastmod (last-modified date) rules — real dates only, never the build
+// time (2026-11-26): a sitemap that stamps every page with "today" tells
+// search engines nothing, and goes stale the moment the build finishes.
+//   - Item pages: the item's own lastUpdated (2026-11-20 for the original
+//     price/calorie verification; 2026-11-26 for the 109 items whose
+//     nutrition and allergens were filled from Nutritionix that day).
+//   - Category, home, menu, nutrition and deals pages: the most recent
+//     verification date of the items they list.
+//   - Allergen guide: 2026-11-26, when its content was rewritten for the
+//     Nutritionix fill. Customize guide and the trust pages (About,
+//     Contact, Privacy, Terms, Disclaimer, Editorial Policy, Data
+//     Accuracy): 2026-11-20, the "Last updated" date printed on the
+//     pages themselves.
+// changefreq and priority were removed (2026-11-26): search engines
+// ignore them, and they added nothing but noise.
+//   /us/search is intentionally NOT listed: it is noindex (search results
+//   pages should not be indexed), so it must not appear in the sitemap.
+//
+// Data contract (verified against lib/data/menu.ts, 2026-11-20):
+//   CATEGORIES: Array<{ slug: CategorySlug; name: string; shortDescription: string }>
+//   MENU_ITEMS: Array<MenuItem> with slug, category: CategorySlug,
+//     lastUpdated: string (ISO date). Item pages live at /us/item/[slug].
+
+/** Last-change date for a content page, from its own printed date. */
+const CONTENT_LAST_UPDATED = "2026-11-20";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  // Most recent verification date across the whole menu, e.g. "2026-11-20".
+  const menuUpdated = latestVerified(MENU_ITEMS) ?? CONTENT_LAST_UPDATED;
+
+  const staticPages: Array<{ path: string; lastModified: string }> = [
+    { path: "/us", lastModified: menuUpdated },
+    { path: "/us/menu", lastModified: menuUpdated },
+    { path: "/us/deals", lastModified: menuUpdated },
+    { path: "/us/nutrition", lastModified: menuUpdated },
+    { path: "/us/nutrition/allergens", lastModified: "2026-11-26" },
+    { path: "/us/customise", lastModified: CONTENT_LAST_UPDATED },
+    // Guide pages (data-driven rankings, added 2026-11-26): lastmod is
+    // the date the pages were created.
+    { path: "/us/best-value", lastModified: "2026-11-26" },
+    { path: "/us/lowest-calorie", lastModified: "2026-11-26" },
+    { path: "/us/highest-protein", lastModified: "2026-11-26" },
+    { path: "/us/vegetarian-guide", lastModified: "2026-11-26" },
+    { path: "/us/breakfast-guide", lastModified: "2026-11-26" },
+    { path: "/us/under-5-dollars", lastModified: "2026-11-26" },
+    { path: "/us/lowest-sodium", lastModified: "2026-11-26" },
+    { path: "/us/guides", lastModified: "2026-11-27" },
+    { path: "/us/hours", lastModified: "2026-11-26" },
+    { path: "/us/delivery", lastModified: "2026-11-26" },
+    { path: "/us/vegan-guide", lastModified: "2026-11-26" },
+    { path: "/us/secret-menu", lastModified: "2026-11-26" },
+    // Phase 7 pages (added 2026-11-26): meal builder and changes log.
+    { path: "/us/meal-builder", lastModified: "2026-11-26" },
+    { path: "/us/changes", lastModified: "2026-11-27" },
+    // Country chooser: a real indexed page (added to the sitemap
+    // 27 Nov 2026 — it had been left out). /us/compare stays out: it
+    // is noindex, so it must not appear in the sitemap.
+    { path: "/us/country", lastModified: "2026-11-27" },
+    // /us/search is intentionally NOT listed: it is noindex (search results
+    // pages should not be indexed), so it must not appear in the sitemap.
+    { path: "/about", lastModified: CONTENT_LAST_UPDATED },
+    { path: "/contact", lastModified: CONTENT_LAST_UPDATED },
+    { path: "/privacy", lastModified: CONTENT_LAST_UPDATED },
+    { path: "/terms", lastModified: CONTENT_LAST_UPDATED },
+    { path: "/disclaimer", lastModified: CONTENT_LAST_UPDATED },
+    { path: "/editorial-policy", lastModified: CONTENT_LAST_UPDATED },
+    { path: "/data-accuracy", lastModified: CONTENT_LAST_UPDATED },
+  ];
+
+  return [
+    ...staticPages.map((page) => ({
+      url: `${SITE_URL}${page.path}`,
+      lastModified: page.lastModified,
+    })),
+    ...CATEGORIES.map((category) => ({
+      url: `${SITE_URL}/us/menu/${category.slug}`,
+      // Most recent verification date of the items in this category.
+      lastModified:
+        latestVerified(getItemsByCategory(category.slug)) ?? CONTENT_LAST_UPDATED,
+    })),
+    ...MENU_ITEMS.map((item) => ({
+      url: `${SITE_URL}/us/item/${item.slug}`,
+      lastModified: item.lastUpdated ? item.lastUpdated : CONTENT_LAST_UPDATED,
+    })),
+  ];
+}

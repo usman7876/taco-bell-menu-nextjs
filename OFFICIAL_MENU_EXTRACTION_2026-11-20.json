@@ -1,0 +1,2388 @@
+[
+ {
+  "code": "28183",
+  "name": "Large Nacho Fries",
+  "categories": [
+   "best-sellers",
+   "snacks-sweets",
+   "specialties"
+  ],
+  "price": 3.89,
+  "priceFormatted": "$3.89",
+  "calories": "500",
+  "url": "/food/deals-and-combos/large-nacho-fries",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "28095",
+  "name": "Nacho Fries",
+  "categories": [
+   "best-sellers",
+   "snacks-sweets",
+   "specialties"
+  ],
+  "price": 2.89,
+  "priceFormatted": "$2.89",
+  "calories": "350",
+  "url": "/food/deals-and-combos/nacho-fries",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22110",
+  "name": "Soft Taco",
+  "categories": [
+   "best-sellers",
+   "tacos"
+  ],
+  "price": 1.99,
+  "priceFormatted": "$1.99",
+  "calories": "180",
+  "url": "/food/tacos/soft-taco",
+  "primaryCategory": "tacos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22100",
+  "name": "Crunchy Taco",
+  "categories": [
+   "best-sellers",
+   "tacos"
+  ],
+  "price": 1.99,
+  "priceFormatted": "$1.99",
+  "calories": "170",
+  "url": "/food/tacos/crunchy-taco",
+  "primaryCategory": "tacos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22813",
+  "name": "Cheesy Gordita Crunch",
+  "categories": [
+   "best-sellers",
+   "tacos"
+  ],
+  "price": 5.79,
+  "priceFormatted": "$5.79",
+  "calories": "480",
+  "url": "/food/specialties/cheesy-gordita-crunch",
+  "primaryCategory": "specialties",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22850",
+  "name": "Chalupa Supreme",
+  "categories": [
+   "best-sellers",
+   "tacos"
+  ],
+  "price": 5.79,
+  "priceFormatted": "$5.79",
+  "calories": "350",
+  "url": "/food/specialties/chalupa-supreme",
+  "primaryCategory": "specialties",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22283",
+  "name": "Cheesy Bean and Rice Burrito",
+  "categories": [
+   "best-sellers",
+   "burritos",
+   "luxe-value-menu",
+   "vegetarian"
+  ],
+  "price": 1.49,
+  "priceFormatted": "$1.49",
+  "calories": "400",
+  "url": "/food/luxe-value-menu/cheesy-bean-and-rice-burrito",
+  "primaryCategory": "luxe-value-menu",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22321",
+  "name": "Chicken Quesadilla",
+  "categories": [
+   "best-sellers",
+   "quesadillas"
+  ],
+  "price": 5.99,
+  "priceFormatted": "$5.99",
+  "calories": "490",
+  "url": "/food/quesadillas/chicken-quesadilla",
+  "primaryCategory": "quesadillas",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22259",
+  "name": "Spicy Potato Soft Taco",
+  "categories": [
+   "best-sellers",
+   "luxe-value-menu",
+   "tacos",
+   "vegetarian"
+  ],
+  "price": 1.39,
+  "priceFormatted": "$1.39",
+  "calories": "240",
+  "url": "/food/luxe-value-menu/spicy-potato-soft-taco",
+  "primaryCategory": "luxe-value-menu",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22362",
+  "name": "Crunchwrap Supreme\u00ae",
+  "categories": [
+   "best-sellers",
+   "specialties"
+  ],
+  "price": 6.99,
+  "priceFormatted": "$6.99",
+  "calories": "530",
+  "url": "/food/specialties/crunchwrap-supreme",
+  "primaryCategory": "specialties",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22167",
+  "name": "Beefy 5-Layer Burrito",
+  "categories": [
+   "best-sellers",
+   "burritos"
+  ],
+  "price": 4.29,
+  "priceFormatted": "$4.29",
+  "calories": "490",
+  "url": "/food/burritos/beefy-5-layer-burrito",
+  "primaryCategory": "burritos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22502",
+  "name": "Nachos BellGrande\u00ae",
+  "categories": [
+   "best-sellers",
+   "nachos"
+  ],
+  "price": 6.99,
+  "priceFormatted": "$6.99",
+  "calories": "730",
+  "url": "/food/nachos/nachos-bellgrande",
+  "primaryCategory": "nachos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22525",
+  "name": "Cinnamon Twists",
+  "categories": [
+   "best-sellers",
+   "snacks-sweets",
+   "vegetarian"
+  ],
+  "price": 1.69,
+  "priceFormatted": "$1.69",
+  "calories": "170",
+  "url": "/food/sweets/cinnamon-twists",
+  "primaryCategory": "sweets",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "25512",
+  "name": "Flamin' Hot\u00ae Mini Taco Salad",
+  "categories": [
+   "featured",
+   "luxe-value-menu",
+   "specialties"
+  ],
+  "price": 2.49,
+  "priceFormatted": "$2.49",
+  "calories": "430",
+  "url": "/food/specialties/flamin-hot-mini-taco-salad",
+  "primaryCategory": "specialties",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "29071",
+  "name": "Flamin' Hot\u00ae Grilled Cheese Burrito",
+  "categories": [
+   "burritos",
+   "featured"
+  ],
+  "price": 5.89,
+  "priceFormatted": "$5.89",
+  "calories": "720",
+  "url": "/food/burritos/flamin-hot-grilled-cheese-burrito",
+  "primaryCategory": "burritos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "29072",
+  "name": "Discovery Luxe Box\u2122",
+  "categories": [
+   "boxes-and-combos",
+   "featured"
+  ],
+  "price": 9,
+  "priceFormatted": "$9.00",
+  "calories": "1430-1710",
+  "url": "/food/deals-and-combos/discovery-luxe-box",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "28135",
+  "name": "Steak & Jalape\u00f1o Nacho Fries",
+  "categories": [
+   "featured",
+   "specialties"
+  ],
+  "price": 5.49,
+  "priceFormatted": "$5.49",
+  "calories": "470",
+  "url": "/food/specialties/steak-and-jalapeno-nacho-fries",
+  "primaryCategory": "specialties",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "23600",
+  "name": "Steak Double Dipping Burritos",
+  "categories": [
+   "burritos",
+   "featured"
+  ],
+  "price": 5.99,
+  "priceFormatted": "$5.99",
+  "calories": "0",
+  "url": "/food/deals-and-combos/steak-double-dipping-burritos",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "23604",
+  "name": "Slow-Roasted Chicken Double Dipping Burritos",
+  "categories": [
+   "burritos",
+   "featured"
+  ],
+  "price": 5.99,
+  "priceFormatted": "$5.99",
+  "calories": "0",
+  "url": "/food/deals-and-combos/slow-roasted-chicken-double-dipping-burritos",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "23835",
+  "name": "Sriracha Chicken Crunchadilla",
+  "categories": [
+   "featured",
+   "luxe-value-menu",
+   "specialties"
+  ],
+  "price": 2,
+  "priceFormatted": "$2.00",
+  "calories": "0",
+  "url": "/food/specialties/sriracha-chicken-crunchadilla",
+  "primaryCategory": "specialties",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "3388Main",
+  "name": "Strawberry Dream Refresca",
+  "categories": [
+   "drinks",
+   "featured"
+  ],
+  "price": 4.19,
+  "priceFormatted": "$4.19",
+  "calories": "0",
+  "url": "/food/drinks/strawberry-dream-refresca-1",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "3403Main",
+  "name": "Pineapple Dragonfruit Dream Refresca",
+  "categories": [
+   "drinks",
+   "featured"
+  ],
+  "price": 4.19,
+  "priceFormatted": "$4.19",
+  "calories": "0",
+  "url": "/food/drinks/pineapple-dragonfruit-dream-refresca",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "3404Main",
+  "name": "Pineapple Dragonfruit Dream Refresca Freeze",
+  "categories": [
+   "drinks",
+   "featured"
+  ],
+  "price": 4.49,
+  "priceFormatted": "$4.49",
+  "calories": "0",
+  "url": "/food/drinks/pineapple-dragonfruit-dream-freeze",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "3821Main",
+  "name": "Pineapple Citrus Energy",
+  "categories": [
+   "drinks",
+   "featured"
+  ],
+  "price": 4.49,
+  "priceFormatted": "$4.49",
+  "calories": "0",
+  "url": "/food/drinks/pineapple-citrus-energy",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "3820Main",
+  "name": "Strawberry Tropics Energy",
+  "categories": [
+   "drinks",
+   "featured"
+  ],
+  "price": 4.49,
+  "priceFormatted": "$4.49",
+  "calories": "0",
+  "url": "/food/drinks/strawberry-tropics-energy",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "2426Main",
+  "name": "Pineapple Freeze",
+  "categories": [
+   "drinks",
+   "featured"
+  ],
+  "price": 4.39,
+  "priceFormatted": "$4.39",
+  "calories": "0",
+  "url": "/food/drinks/pineapple-freeze",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "23551",
+  "name": "Build Your Own Luxe Box",
+  "categories": [
+   "member-exclusive"
+  ],
+  "price": 7.69,
+  "priceFormatted": "$7.69",
+  "calories": "670-2050",
+  "url": "/food/deals-and-combos/build-your-own-luxe-box",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22205",
+  "name": "Chili Cheese Burrito",
+  "categories": [
+   "burritos",
+   "luxe-value-menu"
+  ],
+  "price": 2.99,
+  "priceFormatted": "$2.99",
+  "calories": "380",
+  "url": "/food/burritos/chili-cheese-burrito",
+  "primaryCategory": "burritos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "25501",
+  "name": "Beefy Potato Loaded Griller",
+  "categories": [
+   "burritos",
+   "luxe-value-menu"
+  ],
+  "price": 2.79,
+  "priceFormatted": "$2.79",
+  "calories": "480",
+  "url": "/food/specialties/beefy-potato-loaded-griller",
+  "primaryCategory": "specialties",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "25502",
+  "name": "Mini Taco Salad",
+  "categories": [
+   "luxe-value-menu",
+   "specialties"
+  ],
+  "price": 2.49,
+  "priceFormatted": "$2.49",
+  "calories": "280",
+  "url": "/food/specialties/mini-taco-salad",
+  "primaryCategory": "specialties",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "25509",
+  "name": "Chips and Nacho Supreme Dip",
+  "categories": [
+   "luxe-value-menu",
+   "nachos"
+  ],
+  "price": 2.49,
+  "priceFormatted": "$2.49",
+  "calories": "360",
+  "url": "/food/deals-and-combos/chips-and-nacho-supreme-dip",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "25500",
+  "name": "Avocado Ranch Chicken Stacker",
+  "categories": [
+   "luxe-value-menu",
+   "specialties"
+  ],
+  "price": 2.99,
+  "priceFormatted": "$2.99",
+  "calories": "350",
+  "url": "/food/specialties/avocado-ranch-chicken-stacker",
+  "primaryCategory": "specialties",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22152",
+  "name": "Cheesy Roll Up",
+  "categories": [
+   "luxe-value-menu",
+   "specialties",
+   "vegetarian"
+  ],
+  "price": 1.39,
+  "priceFormatted": "$1.39",
+  "calories": "170",
+  "url": "/food/specialties/cheesy-roll-up",
+  "primaryCategory": "specialties",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "23499",
+  "name": "3 Cheese Chicken Flatbread Melt",
+  "categories": [
+   "luxe-value-menu",
+   "specialties"
+  ],
+  "price": 2.39,
+  "priceFormatted": "$2.39",
+  "calories": "320",
+  "url": "/food/quesadillas/3-cheese-chicken-flatbread-melt",
+  "primaryCategory": "quesadillas",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22530",
+  "name": "Cheesy Fiesta Potatoes",
+  "categories": [
+   "luxe-value-menu",
+   "snacks-sweets",
+   "vegetarian"
+  ],
+  "price": 2.99,
+  "priceFormatted": "$2.99",
+  "calories": "240",
+  "url": "/food/specialties/cheesy-fiesta-potatoes",
+  "primaryCategory": "specialties",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "29158",
+  "name": "Cantina Chicken Rolled Quesadilla",
+  "categories": [
+   "cantina-menu",
+   "quesadillas"
+  ],
+  "price": 6.99,
+  "priceFormatted": "$6.99",
+  "calories": "650",
+  "url": "/food/deals-and-combos/cantina-chicken-rolled-quesadilla",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "23472",
+  "name": "Cantina Chicken Burrito",
+  "categories": [
+   "burritos",
+   "cantina-menu"
+  ],
+  "price": 6.29,
+  "priceFormatted": "$6.29",
+  "calories": "570",
+  "url": "/food/deals-and-combos/cantina-chicken-burrito",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "23470",
+  "name": "Cantina Chicken Soft Taco",
+  "categories": [
+   "cantina-menu",
+   "tacos"
+  ],
+  "price": 3.29,
+  "priceFormatted": "$3.29",
+  "calories": "260",
+  "url": "/food/deals-and-combos/cantina-chicken-soft-taco",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "23471",
+  "name": "Cantina Chicken Crispy Taco",
+  "categories": [
+   "cantina-menu",
+   "tacos"
+  ],
+  "price": 3.29,
+  "priceFormatted": "$3.29",
+  "calories": "320",
+  "url": "/food/deals-and-combos/cantina-chicken-crispy-taco",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "23473",
+  "name": "Cantina Chicken Bowl",
+  "categories": [
+   "bowls",
+   "cantina-menu"
+  ],
+  "price": 8.59,
+  "priceFormatted": "$8.59",
+  "calories": "630",
+  "url": "/food/deals-and-combos/cantina-chicken-bowl",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "29159",
+  "name": "Cantina Chicken Rolled Quesadilla Combo",
+  "categories": [
+   "boxes-and-combos",
+   "cantina-menu"
+  ],
+  "price": 10.89,
+  "priceFormatted": "$10.89",
+  "calories": "820-1240",
+  "url": "/food/deals-and-combos/cantina-chicken-rolled-quesadilla-combo",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "23478",
+  "name": "Cantina Chicken Crispy Taco Combo",
+  "categories": [
+   "boxes-and-combos",
+   "cantina-menu"
+  ],
+  "price": 9.89,
+  "priceFormatted": "$9.89",
+  "calories": "860-1280",
+  "url": "/food/deals-and-combos/cantina-chicken-crispy-taco-combo",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "23479",
+  "name": "Cantina Chicken Burrito Combo",
+  "categories": [
+   "boxes-and-combos",
+   "cantina-menu"
+  ],
+  "price": 11.69,
+  "priceFormatted": "$11.69",
+  "calories": "960-1380",
+  "url": "/food/deals-and-combos/cantina-chicken-burrito-combo",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "23476",
+  "name": "Avocado Verde Salsa Sauce Packet",
+  "categories": [
+   "cantina-menu",
+   "snacks-sweets"
+  ],
+  "price": 0.29,
+  "priceFormatted": "$0.29",
+  "calories": "50",
+  "url": "/food/sides-sweets/cantina-sauce",
+  "primaryCategory": "sides-sweets",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22604",
+  "name": "Mexican Pizza Combo",
+  "categories": [
+   "boxes-and-combos"
+  ],
+  "price": 11.89,
+  "priceFormatted": "$11.89",
+  "calories": "900-1320",
+  "url": "/food/deals-and-combos/mexican-pizza-combo",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22607",
+  "name": "Chicken Quesadilla Combo",
+  "categories": [
+   "boxes-and-combos"
+  ],
+  "price": 9.59,
+  "priceFormatted": "$9.59",
+  "calories": "650-1070",
+  "url": "/food/deals-and-combos/chicken-quesadilla-combo",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "23760",
+  "name": "2 Chicken Chalupas Supreme Combo",
+  "categories": [
+   "boxes-and-combos"
+  ],
+  "price": 11.99,
+  "priceFormatted": "$11.99",
+  "calories": "830-1250",
+  "url": "/food/deals-and-combos/2-chicken-chalupas-supreme-combo",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22609",
+  "name": "Crunchwrap Supreme\u00ae Combo",
+  "categories": [
+   "boxes-and-combos"
+  ],
+  "price": 9.49,
+  "priceFormatted": "$9.49",
+  "calories": "700-1120",
+  "url": "/food/deals-and-combos/crunchwrap-supreme-combo",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22608",
+  "name": "3 Crunchy Tacos Combo",
+  "categories": [
+   "boxes-and-combos"
+  ],
+  "price": 8.99,
+  "priceFormatted": "$8.99",
+  "calories": "500-920",
+  "url": "/food/deals-and-combos/3-crunchy-or-soft-tacos-combo",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22603",
+  "name": "3 Crunchy Tacos Supreme\u00ae Combo",
+  "categories": [
+   "boxes-and-combos"
+  ],
+  "price": 10.49,
+  "priceFormatted": "$10.49",
+  "calories": "560-980",
+  "url": "/food/deals-and-combos/3-crunchy-tacos-supreme-combo",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22637",
+  "name": "3 Doritos\u00ae Locos Tacos Combo",
+  "categories": [
+   "boxes-and-combos"
+  ],
+  "price": 10.89,
+  "priceFormatted": "$10.89",
+  "calories": "500-920",
+  "url": "/food/deals-and-combos/3-doritos-locos-tacos-combo",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22701",
+  "name": "3 Doritos\u00ae Locos Tacos Supreme Combo",
+  "categories": [
+   "boxes-and-combos"
+  ],
+  "price": 11.99,
+  "priceFormatted": "$11.99",
+  "calories": "560-980",
+  "url": "/food/deals-and-combos/3-doritos-locos-tacos-supreme-combo",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "27276",
+  "name": "Supreme Luxe Box\u2122",
+  "categories": [
+   "boxes-and-combos"
+  ],
+  "price": 7,
+  "priceFormatted": "$7.00",
+  "calories": "1150-1430",
+  "url": "/food/deals-and-combos/supreme-luxe-box",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "27272",
+  "name": "Classic Luxe Box\u2122",
+  "categories": [
+   "boxes-and-combos"
+  ],
+  "price": 5,
+  "priceFormatted": "$5.00",
+  "calories": "820-1100",
+  "url": "/food/deals-and-combos/classic-luxe-box",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22111",
+  "name": "Soft Taco Supreme\u00ae",
+  "categories": [
+   "tacos"
+  ],
+  "price": 2.89,
+  "priceFormatted": "$2.89",
+  "calories": "200",
+  "url": "/food/tacos/soft-taco-supreme",
+  "primaryCategory": "tacos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22101",
+  "name": "Crunchy Taco Supreme\u00ae",
+  "categories": [
+   "tacos"
+  ],
+  "price": 2.89,
+  "priceFormatted": "$2.89",
+  "calories": "190",
+  "url": "/food/tacos/crunchy-taco-supreme",
+  "primaryCategory": "tacos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22172",
+  "name": "Nacho Cheese Doritos\u00ae Locos Tacos",
+  "categories": [
+   "tacos"
+  ],
+  "price": 2.99,
+  "priceFormatted": "$2.99",
+  "calories": "170",
+  "url": "/food/tacos/nacho-cheese-doritos-locos-tacos",
+  "primaryCategory": "tacos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22173",
+  "name": "Nacho Cheese Doritos\u00ae Locos Tacos Supreme\u00ae",
+  "categories": [
+   "tacos"
+  ],
+  "price": 3.79,
+  "priceFormatted": "$3.79",
+  "calories": "190",
+  "url": "/food/tacos/nacho-cheese-doritos-locos-tacos-supreme",
+  "primaryCategory": "tacos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "23153",
+  "name": "Black Bean Chalupa Supreme",
+  "categories": [
+   "tacos",
+   "vegetarian"
+  ],
+  "price": 5.39,
+  "priceFormatted": "$5.39",
+  "calories": "340",
+  "url": "/food/specialties/black-bean-chalupa",
+  "primaryCategory": "specialties",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "24067",
+  "name": "Doritos\u00ae Cheesy Gordita Crunch - Nacho Cheese",
+  "categories": [
+   "tacos"
+  ],
+  "price": 6.19,
+  "priceFormatted": "$6.19",
+  "calories": "480",
+  "url": "/food/tacos/doritos-cheesy-gordita-crunch",
+  "primaryCategory": "tacos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22963",
+  "name": "Grilled Cheese Burrito",
+  "categories": [
+   "burritos"
+  ],
+  "price": 5.89,
+  "priceFormatted": "$5.89",
+  "calories": "690",
+  "url": "/food/burritos/grilled-cheese-burrito",
+  "primaryCategory": "burritos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "23290",
+  "name": "Black Bean Grilled Cheese Burrito - Black Beans",
+  "categories": [
+   "burritos"
+  ],
+  "price": 5.39,
+  "priceFormatted": "$5.39",
+  "calories": "680",
+  "url": "/food/burritos/blackbean-grilled-cheese-burrito",
+  "primaryCategory": "burritos",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22200",
+  "name": "Bean Burrito",
+  "categories": [
+   "burritos",
+   "vegetarian"
+  ],
+  "price": 1.99,
+  "priceFormatted": "$1.99",
+  "calories": "360",
+  "url": "/food/burritos/bean-burrito",
+  "primaryCategory": "burritos",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22201",
+  "name": "Burrito Supreme\u00ae",
+  "categories": [
+   "burritos"
+  ],
+  "price": 5.69,
+  "priceFormatted": "$5.69",
+  "calories": "390",
+  "url": "/food/burritos/burrito-supreme",
+  "primaryCategory": "burritos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22303",
+  "name": "Mexican Pizza",
+  "categories": [
+   "specialties"
+  ],
+  "price": 5.89,
+  "priceFormatted": "$5.89",
+  "calories": "530",
+  "url": "/food/specialties/mexican-pizza",
+  "primaryCategory": "specialties",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "23326",
+  "name": "Veggie Mexican Pizza",
+  "categories": [
+   "specialties",
+   "vegetarian"
+  ],
+  "price": 5.89,
+  "priceFormatted": "$5.89",
+  "calories": "460",
+  "url": "/food/specialties/veggie-mexican-pizza",
+  "primaryCategory": "specialties",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "26051",
+  "name": "Black Bean Crunchwrap Supreme\u00ae",
+  "categories": [
+   "specialties",
+   "vegetarian"
+  ],
+  "price": 5.99,
+  "priceFormatted": "$5.99",
+  "calories": "520",
+  "url": "/food/specialties/black-bean-crunchwrap-supreme",
+  "primaryCategory": "specialties",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "23318",
+  "name": "Chips and Guacamole",
+  "categories": [
+   "nachos",
+   "snacks-sweets",
+   "vegetarian"
+  ],
+  "price": 3.79,
+  "priceFormatted": "$3.79",
+  "calories": "230",
+  "url": "/food/nachos/chips-and-guacamole",
+  "primaryCategory": "nachos",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22500",
+  "name": "Chips and Nacho Cheese Sauce",
+  "categories": [
+   "nachos",
+   "snacks-sweets",
+   "vegetarian"
+  ],
+  "price": 2.99,
+  "priceFormatted": "$2.99",
+  "calories": "220",
+  "url": "/food/nachos/chips-and-nacho-cheese-sauce",
+  "primaryCategory": "nachos",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22728",
+  "name": "Chili",
+  "categories": [
+   "snacks-sweets"
+  ],
+  "price": 1,
+  "priceFormatted": "$1.00",
+  "calories": "60",
+  "url": "/food/sides/chili",
+  "primaryCategory": "sides",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22394",
+  "name": "Black Beans",
+  "categories": [
+   "snacks-sweets",
+   "vegetarian"
+  ],
+  "price": 2.59,
+  "priceFormatted": "$2.59",
+  "calories": "50",
+  "url": "/food/sides-sweets/black-beans",
+  "primaryCategory": "sides-sweets",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22393",
+  "name": "Black Beans and Rice",
+  "categories": [
+   "snacks-sweets",
+   "vegetarian"
+  ],
+  "price": 2.99,
+  "priceFormatted": "$2.99",
+  "calories": "160",
+  "url": "/food/sides-sweets/black-beans-and-rice",
+  "primaryCategory": "sides-sweets",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22510",
+  "name": "Pintos N Cheese",
+  "categories": [
+   "snacks-sweets",
+   "vegetarian"
+  ],
+  "price": 2.99,
+  "priceFormatted": "$2.99",
+  "calories": "170",
+  "url": "/food/specialties/pintos-n-cheese",
+  "primaryCategory": "specialties",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "30046",
+  "name": "Cinnabon Delights\u00ae 2 Pack",
+  "categories": [
+   "breakfast",
+   "snacks-sweets",
+   "vegetarian"
+  ],
+  "price": 2.89,
+  "priceFormatted": "$2.89",
+  "calories": "170",
+  "url": "/food/sweets/cinnabon-delights-2-pack",
+  "primaryCategory": "sweets",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "30045",
+  "name": "Cinnabon Delights\u00ae 12 Pack",
+  "categories": [
+   "breakfast",
+   "snacks-sweets",
+   "vegetarian"
+  ],
+  "price": 7.59,
+  "priceFormatted": "$7.59",
+  "calories": "1010",
+  "url": "/food/sweets/cinnabon-delights-12-pack",
+  "primaryCategory": "sweets",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22763",
+  "name": "Mild Sauce Packet",
+  "categories": [
+   "snacks-sweets"
+  ],
+  "price": 0,
+  "priceFormatted": "$0.00",
+  "calories": "0",
+  "url": "/food/sides/mild-sauce-packet",
+  "primaryCategory": "sides",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22760",
+  "name": "Hot Sauce Packet",
+  "categories": [
+   "snacks-sweets"
+  ],
+  "price": 0,
+  "priceFormatted": "$0.00",
+  "calories": "0",
+  "url": "/food/sides/hot-sauce-packet",
+  "primaryCategory": "sides",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22759",
+  "name": "Fire Sauce Packet",
+  "categories": [
+   "snacks-sweets"
+  ],
+  "price": 0,
+  "priceFormatted": "$0.00",
+  "calories": "0",
+  "url": "/food/sides/fire-sauce-packet",
+  "primaryCategory": "sides",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22765",
+  "name": "Diablo Sauce Packet",
+  "categories": [
+   "snacks-sweets"
+  ],
+  "price": 0,
+  "priceFormatted": "$0.00",
+  "calories": "0",
+  "url": "/food/sides/diablo-sauce-packet",
+  "primaryCategory": "sides",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "8086",
+  "name": "Creamy Sriracha Sauce",
+  "categories": [
+   "snacks-sweets"
+  ],
+  "price": 0.6,
+  "priceFormatted": "$0.60",
+  "calories": "0",
+  "url": "/food/sides/creamy-sriracha-sauce",
+  "primaryCategory": "sides",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "5240",
+  "name": "Onion and Cilantro Blend",
+  "categories": [
+   "snacks-sweets"
+  ],
+  "price": 0.5,
+  "priceFormatted": "$0.50",
+  "calories": "5",
+  "url": "/food/sauces/onion-and-cilantro-blend",
+  "primaryCategory": "sauces",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22741",
+  "name": "Jalape\u00f1o Peppers",
+  "categories": [
+   "snacks-sweets"
+  ],
+  "price": 0.65,
+  "priceFormatted": "$0.65",
+  "calories": "0",
+  "url": "/food/sides/jalapeo-peppers",
+  "primaryCategory": "sides",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22746",
+  "name": "Nacho Cheese Sauce",
+  "categories": [
+   "snacks-sweets"
+  ],
+  "price": 1.29,
+  "priceFormatted": "$1.29",
+  "calories": "60",
+  "url": "/food/sauces/nacho-cheese-sauce",
+  "primaryCategory": "sauces",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22754",
+  "name": "Reduced-Fat Sour Cream",
+  "categories": [
+   "snacks-sweets"
+  ],
+  "price": 0.99,
+  "priceFormatted": "$0.99",
+  "calories": "35",
+  "url": "/food/sauces/reduced-fat-sour-cream",
+  "primaryCategory": "sauces",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22731",
+  "name": "Creamy Jalape\u00f1o Sauce",
+  "categories": [
+   "snacks-sweets"
+  ],
+  "price": 0.79,
+  "priceFormatted": "$0.79",
+  "calories": "180",
+  "url": "/food/sauces/creamy-jalapeno-sauce",
+  "primaryCategory": "sauces",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22740",
+  "name": "Guacamole",
+  "categories": [
+   "snacks-sweets"
+  ],
+  "price": 1.39,
+  "priceFormatted": "$1.39",
+  "calories": "70",
+  "url": "/food/sauces/guacamole",
+  "primaryCategory": "sauces",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22732",
+  "name": "Chipotle Sauce",
+  "categories": [
+   "snacks-sweets"
+  ],
+  "price": 0.79,
+  "priceFormatted": "$0.79",
+  "calories": "200",
+  "url": "/food/sauces/chipotle-sauce",
+  "primaryCategory": "sauces",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22722",
+  "name": "Avocado Ranch Sauce",
+  "categories": [
+   "snacks-sweets"
+  ],
+  "price": 0.79,
+  "priceFormatted": "$0.79",
+  "calories": "220",
+  "url": "/food/sauces/avocado-ranch-sauce",
+  "primaryCategory": "sauces",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "2521",
+  "name": "Spicy Ranch",
+  "categories": [
+   "snacks-sweets"
+  ],
+  "price": 0.79,
+  "priceFormatted": "$0.79",
+  "calories": "200",
+  "url": "/food/sauces/spicy-ranch",
+  "primaryCategory": "sauces",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22750",
+  "name": "Red Sauce",
+  "categories": [
+   "snacks-sweets"
+  ],
+  "price": 0.45,
+  "priceFormatted": "$0.45",
+  "calories": "15",
+  "url": "/food/sauces/red-sauce",
+  "primaryCategory": "sauces",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22749",
+  "name": "Mexican Pizza Sauce",
+  "categories": [
+   "snacks-sweets"
+  ],
+  "price": 0.3,
+  "priceFormatted": "$0.30",
+  "calories": "15",
+  "url": "/food/sauces/mexican-pizza-sauce",
+  "primaryCategory": "sauces",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22322",
+  "name": "Steak Quesadilla",
+  "categories": [
+   "quesadillas"
+  ],
+  "price": 6.59,
+  "priceFormatted": "$6.59",
+  "calories": "500",
+  "url": "/food/quesadillas/steak-quesadilla",
+  "primaryCategory": "quesadillas",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22320",
+  "name": "Cheese Quesadilla",
+  "categories": [
+   "quesadillas",
+   "vegetarian"
+  ],
+  "price": 5.69,
+  "priceFormatted": "$5.69",
+  "calories": "440",
+  "url": "/food/quesadillas/cheese-quesadilla",
+  "primaryCategory": "quesadillas",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "2077Main",
+  "name": "MOUNTAIN DEW \u00ae BAJA BLAST\u00ae dirty soda Freeze",
+  "categories": [
+   "drinks"
+  ],
+  "price": 4.29,
+  "priceFormatted": "$4.29",
+  "calories": "0",
+  "url": "/food/drinks/mountain-dew-baja-blast-dirty-soda-freeze",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "3704Main",
+  "name": "MOUNTAIN DEW\u00ae BAJA BLAST\u00ae dirty soda",
+  "categories": [
+   "drinks"
+  ],
+  "price": 3.49,
+  "priceFormatted": "$3.49",
+  "calories": "0",
+  "url": "/food/drinks/mountain-dew-baja-blast-dirty-soda",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "3707Main",
+  "name": "Dirty Soda with BAJA BLAST\u00ae Zero Sugar",
+  "categories": [
+   "drinks"
+  ],
+  "price": 3.49,
+  "priceFormatted": "$3.49",
+  "calories": "0",
+  "url": "/food/drinks/dirty-soda-with-mountain-dew-baja-blast-zero-sugar",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "3789Main",
+  "name": "MOUNTAIN DEW BAJA MIDNIGHT\u2122 dirty soda",
+  "categories": [
+   "drinks"
+  ],
+  "price": 2.99,
+  "priceFormatted": "$2.99",
+  "calories": "0",
+  "url": "/food/drinks/mountain-dew-baja-midnight-dirty-soda",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "3786Main",
+  "name": "PEPSI\u00ae dirty soda",
+  "categories": [
+   "drinks"
+  ],
+  "price": 2.99,
+  "priceFormatted": "$2.99",
+  "calories": "0",
+  "url": "/food/drinks/pepsi-dirty-soda",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "3792Main",
+  "name": "TROPICANA\u00ae Original dirty lemonade",
+  "categories": [
+   "drinks"
+  ],
+  "price": 2.99,
+  "priceFormatted": "$2.99",
+  "calories": "0",
+  "url": "/food/drinks/tropicana-original-dirty-lemonade",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "3782Main",
+  "name": "Mountain Dew Baja Midnight\u2122",
+  "categories": [
+   "drinks"
+  ],
+  "price": 2.99,
+  "priceFormatted": "$2.99",
+  "calories": "0",
+  "url": "/food/drinks/mountain-dew-baja-midnight",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "3717Main",
+  "name": "Strawberry Passionfruit Agua Refresca",
+  "categories": [
+   "drinks"
+  ],
+  "price": 3.89,
+  "priceFormatted": "$3.89",
+  "calories": "0",
+  "url": "/food/drinks/strawberry-passionfruit-agua-refresca",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "3719Main",
+  "name": "Mango Peach Agua Refresca",
+  "categories": [
+   "drinks"
+  ],
+  "price": 3.89,
+  "priceFormatted": "$3.89",
+  "calories": "0",
+  "url": "/food/drinks/mango-peach-agua-refresca",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "3718Main",
+  "name": "Dragonfruit Berry Agua Refresca",
+  "categories": [
+   "drinks"
+  ],
+  "price": 3.89,
+  "priceFormatted": "$3.89",
+  "calories": "0",
+  "url": "/food/drinks/dragonfruit-berry-agua-refresca",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "1634Main",
+  "name": "Wild Strawberry Freeze",
+  "categories": [
+   "drinks"
+  ],
+  "price": 3.89,
+  "priceFormatted": "$3.89",
+  "calories": "0",
+  "url": "/food/drinks/wild-strawberry-freeze",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "1491Main",
+  "name": "MTN DEW\u00ae Baja Blast\u00ae Freeze",
+  "categories": [
+   "drinks"
+  ],
+  "price": 3.89,
+  "priceFormatted": "$3.89",
+  "calories": "0",
+  "url": "/food/drinks/mountain-dew-baja-blast-freeze",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "1002Main",
+  "name": "Pepsi\u00ae",
+  "categories": [
+   "drinks"
+  ],
+  "price": 2.69,
+  "priceFormatted": "$2.69",
+  "calories": "0",
+  "url": "/food/drinks/pepsi",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "1007Main",
+  "name": "Diet Pepsi\u00ae",
+  "categories": [
+   "drinks"
+  ],
+  "price": 3.19,
+  "priceFormatted": "$3.19",
+  "calories": "0",
+  "url": "/food/drinks/diet-pepsi",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "1107Main",
+  "name": "Pepsi\u00ae Zero Sugar",
+  "categories": [
+   "drinks"
+  ],
+  "price": 2.69,
+  "priceFormatted": "$2.69",
+  "calories": "0",
+  "url": "/food/drinks/pepsi-zero-sugar",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "1072Main",
+  "name": "Cherry Pepsi\u00ae",
+  "categories": [
+   "drinks"
+  ],
+  "price": 2.69,
+  "priceFormatted": "$2.69",
+  "calories": "0",
+  "url": "/food/drinks/cherry-pepsi",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "1012Main",
+  "name": "MTN DEW\u00ae",
+  "categories": [
+   "drinks"
+  ],
+  "price": 2.69,
+  "priceFormatted": "$2.69",
+  "calories": "0",
+  "url": "/food/drinks/mtn-dew",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "1147Main",
+  "name": "MTN DEW\u00ae Zero",
+  "categories": [
+   "drinks"
+  ],
+  "price": 2.69,
+  "priceFormatted": "$2.69",
+  "calories": "0",
+  "url": "/food/drinks/mtn-dew-zero",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "1027Main",
+  "name": "MTN DEW\u00ae Baja Blast\u00ae",
+  "categories": [
+   "drinks"
+  ],
+  "price": 2.69,
+  "priceFormatted": "$2.69",
+  "calories": "0",
+  "url": "/food/drinks/mtn-dew-baja-blast",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "1110Main",
+  "name": "MTN DEW\u00ae Baja Blast\u2122 Zero Sugar",
+  "categories": [
+   "drinks"
+  ],
+  "price": 2.69,
+  "priceFormatted": "$2.69",
+  "calories": "0",
+  "url": "/food/drinks/mtn-dew-baja-blast-zero-sugar",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "1062Main",
+  "name": "Mug\u00ae Root Beer",
+  "categories": [
+   "drinks"
+  ],
+  "price": 2.69,
+  "priceFormatted": "$2.69",
+  "calories": "0",
+  "url": "/food/drinks/mug-root-beer",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "1153Main",
+  "name": "Starry\u00ae",
+  "categories": [
+   "drinks"
+  ],
+  "price": 2.99,
+  "priceFormatted": "$2.99",
+  "calories": "0",
+  "url": "/food/drinks/starry",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "1099Main",
+  "name": "G2 Gatorade\u00ae Fruit Punch",
+  "categories": [
+   "drinks"
+  ],
+  "price": 2.69,
+  "priceFormatted": "$2.69",
+  "calories": "0",
+  "url": "/food/drinks/g2-gatorade-fruit-punch",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "3077Main",
+  "name": "Tropicana\u00ae Original Lemonade",
+  "categories": [
+   "drinks"
+  ],
+  "price": 3.19,
+  "priceFormatted": "$3.19",
+  "calories": "0",
+  "url": "/food/drinks/tropicana-original-lemonade",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "1219Main",
+  "name": "Brisk\u00ae Mango Fiesta",
+  "categories": [
+   "drinks"
+  ],
+  "price": 2.69,
+  "priceFormatted": "$2.69",
+  "calories": "0",
+  "url": "/food/drinks/brisk-mango-fiesta",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "1077Main",
+  "name": "Lipton\u00ae Unsweetened Iced Tea",
+  "categories": [
+   "drinks"
+  ],
+  "price": 2.69,
+  "priceFormatted": "$2.69",
+  "calories": "0",
+  "url": "/food/drinks/lipton-unsweetened-iced-tea",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "1440Main",
+  "name": "Tropicana\u00ae Orange Juice",
+  "categories": [
+   "drinks"
+  ],
+  "price": 2.29,
+  "priceFormatted": "$2.29",
+  "calories": "0",
+  "url": "/food/drinks/tropicana-orange-juice",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "1527Main",
+  "name": "Premium Hot Coffee",
+  "categories": [
+   "breakfast",
+   "drinks"
+  ],
+  "price": 2.39,
+  "priceFormatted": "$2.39",
+  "calories": "0",
+  "url": "/food/drinks/premium-hot-coffee",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "1280Main",
+  "name": "Hot Cinnabon Delights\u00ae Coffee",
+  "categories": [
+   "breakfast",
+   "drinks"
+  ],
+  "price": 2.89,
+  "priceFormatted": "$2.89",
+  "calories": "0",
+  "url": "/food/drinks/cinnabon-delights-coffee-hot",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "1534Main",
+  "name": "Regular Iced Coffee",
+  "categories": [
+   "breakfast",
+   "drinks"
+  ],
+  "price": 2.19,
+  "priceFormatted": "$2.19",
+  "calories": "0",
+  "url": "/food/drinks/regular-iced-coffee",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "1281Main",
+  "name": "Iced Cinnabon Delights\u00ae Coffee",
+  "categories": [
+   "breakfast",
+   "drinks"
+  ],
+  "price": 2.89,
+  "priceFormatted": "$2.89",
+  "calories": "0",
+  "url": "/food/drinks/cinnabon-delights-coffee-iced",
+  "primaryCategory": "drinks",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "21210",
+  "name": "Drinks Party Pack",
+  "categories": [
+   "drinks",
+   "party-packs"
+  ],
+  "price": 4.39,
+  "priceFormatted": "$4.39",
+  "calories": "0-1120",
+  "url": "/food/deals-and-combos/drinks-party-pack",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "25990",
+  "name": "Doritos\u00ae Locos Taco Party Pack",
+  "categories": [
+   "party-packs"
+  ],
+  "price": 27.99,
+  "priceFormatted": "$27.99",
+  "calories": "170",
+  "url": "/food/party-packs/doritos-locos-taco-party-pack",
+  "primaryCategory": "party-packs",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "25991",
+  "name": "Supreme Doritos\u00ae Locos Taco Party Pack",
+  "categories": [
+   "party-packs"
+  ],
+  "price": 33.99,
+  "priceFormatted": "$33.99",
+  "calories": "190",
+  "url": "/food/party-packs/supreme-doritos-locos-taco-party-pack",
+  "primaryCategory": "party-packs",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "23218",
+  "name": "Meal for 2",
+  "categories": [
+   "party-packs"
+  ],
+  "price": 12.99,
+  "priceFormatted": "$12.99",
+  "calories": "180-530",
+  "url": "/food/party-packs/meal-for-2",
+  "primaryCategory": "party-packs",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "23220",
+  "name": "Meal for 4",
+  "categories": [
+   "party-packs"
+  ],
+  "price": 21.39,
+  "priceFormatted": "$21.39",
+  "calories": "180-530",
+  "url": "/food/party-packs/meal-for-4",
+  "primaryCategory": "party-packs",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "60528",
+  "name": "Taco & Burrito Cravings Pack",
+  "categories": [
+   "party-packs"
+  ],
+  "price": 15.99,
+  "priceFormatted": "$15.99",
+  "calories": "170-490",
+  "url": "/food/party-packs/cravings-pack",
+  "primaryCategory": "party-packs",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22189",
+  "name": "Taco Party Pack",
+  "categories": [
+   "party-packs"
+  ],
+  "price": 20.99,
+  "priceFormatted": "$20.99",
+  "calories": "170",
+  "url": "/food/party-packs/taco-party-pack",
+  "primaryCategory": "party-packs",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "21200",
+  "name": "Supreme Taco Party Pack",
+  "categories": [
+   "party-packs"
+  ],
+  "price": 26.79,
+  "priceFormatted": "$26.79",
+  "calories": "190",
+  "url": "/food/party-packs/supreme-taco-party-pack",
+  "primaryCategory": "party-packs",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "22187",
+  "name": "Soft Taco Party Pack",
+  "categories": [
+   "party-packs"
+  ],
+  "price": 20.99,
+  "priceFormatted": "$20.99",
+  "calories": "180",
+  "url": "/food/party-packs/soft-taco-party-pack",
+  "primaryCategory": "party-packs",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "21201",
+  "name": "Supreme Soft Taco Party Pack",
+  "categories": [
+   "party-packs"
+  ],
+  "price": 26.79,
+  "priceFormatted": "$26.79",
+  "calories": "200",
+  "url": "/food/party-packs/supreme-soft-taco-party-pack",
+  "primaryCategory": "party-packs",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "26054",
+  "name": "Variety Taco Party Pack",
+  "categories": [
+   "party-packs"
+  ],
+  "price": 23.79,
+  "priceFormatted": "$23.79",
+  "calories": "170",
+  "url": "/food/party-packs/variety-taco-party-pack",
+  "primaryCategory": "party-packs",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "26055",
+  "name": "Supreme Variety Taco Party Pack",
+  "categories": [
+   "party-packs"
+  ],
+  "price": 28.79,
+  "priceFormatted": "$28.79",
+  "calories": "190",
+  "url": "/food/party-packs/supreme-variety-party-pack",
+  "primaryCategory": "party-packs",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "29132",
+  "name": "Veggie Bowl",
+  "categories": [
+   "bowls",
+   "vegetarian"
+  ],
+  "price": 7.99,
+  "priceFormatted": "$7.99",
+  "calories": "510",
+  "url": "/food/bowls/veggie-bowl",
+  "primaryCategory": "bowls",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "30179",
+  "name": "Cheesy Toasted Breakfast Burrito Bacon",
+  "categories": [
+   "breakfast"
+  ],
+  "price": 2.19,
+  "priceFormatted": "$2.19",
+  "calories": "350",
+  "url": "/food/breakfast/cheesy-toasted-burrito-bacon",
+  "primaryCategory": "breakfast",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "30180",
+  "name": "Cheesy Toasted Breakfast Burrito Sausage",
+  "categories": [
+   "breakfast"
+  ],
+  "price": 2.19,
+  "priceFormatted": "$2.19",
+  "calories": "350",
+  "url": "/food/breakfast/cheesy-toasted-breakfast-burrito",
+  "primaryCategory": "breakfast",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "30181",
+  "name": "Cheesy Toasted Breakfast Burrito Potato",
+  "categories": [
+   "breakfast"
+  ],
+  "price": 1.99,
+  "priceFormatted": "$1.99",
+  "calories": "340",
+  "url": "/food/breakfast/cheesy-toasted-breakfast-burrito-potato",
+  "primaryCategory": "breakfast",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "30187",
+  "name": "Grande Toasted Breakfast Burrito Steak",
+  "categories": [
+   "breakfast"
+  ],
+  "price": 4.99,
+  "priceFormatted": "$4.99",
+  "calories": "560",
+  "url": "/food/breakfast/grande-toasted-breakfast-burrito-steak",
+  "primaryCategory": "breakfast",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "30186",
+  "name": "Grande Toasted Breakfast Burrito Sausage",
+  "categories": [
+   "breakfast"
+  ],
+  "price": 4.89,
+  "priceFormatted": "$4.89",
+  "calories": "570",
+  "url": "/food/breakfast/grande-toasted-breakfast-burrito-sausage",
+  "primaryCategory": "breakfast",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "30185",
+  "name": "Grande Toasted Breakfast Burrito Bacon",
+  "categories": [
+   "breakfast"
+  ],
+  "price": 4.89,
+  "priceFormatted": "$4.89",
+  "calories": "570",
+  "url": "/food/breakfast/grande-toasted-breakfast-burrito-bacon",
+  "primaryCategory": "breakfast",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "30190",
+  "name": "Grande Toasted Breakfast Burrito Combo",
+  "categories": [
+   "breakfast"
+  ],
+  "price": 7.79,
+  "priceFormatted": "$7.79",
+  "calories": "730-1010",
+  "url": "/food/deals-and-combos/grande-toasted-breakfast-burrito-combo",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "30152",
+  "name": "Breakfast Quesadilla Sausage",
+  "categories": [
+   "breakfast"
+  ],
+  "price": 4.49,
+  "priceFormatted": "$4.49",
+  "calories": "500",
+  "url": "/food/breakfast/breakfast-quesadilla-sausage",
+  "primaryCategory": "breakfast",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "30151",
+  "name": "Breakfast Quesadilla Bacon",
+  "categories": [
+   "breakfast"
+  ],
+  "price": 4.49,
+  "priceFormatted": "$4.49",
+  "calories": "500",
+  "url": "/food/breakfast/breakfast-quesadilla-bacon",
+  "primaryCategory": "breakfast",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "30153",
+  "name": "Breakfast Quesadilla Steak",
+  "categories": [
+   "breakfast"
+  ],
+  "price": 4.79,
+  "priceFormatted": "$4.79",
+  "calories": "500",
+  "url": "/food/breakfast/breakfast-quesadilla-steak",
+  "primaryCategory": "breakfast",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "32079",
+  "name": "Breakfast Quesadilla Combo",
+  "categories": [
+   "breakfast"
+  ],
+  "price": 6.79,
+  "priceFormatted": "$6.79",
+  "calories": "670-950",
+  "url": "/food/deals-and-combos/breakfast-quesadilla-combo",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "30093",
+  "name": "Breakfast California Crunchwrap",
+  "categories": [
+   "breakfast"
+  ],
+  "price": 5.19,
+  "priceFormatted": "$5.19",
+  "calories": "640",
+  "url": "/food/breakfast/breakfast-crunchwrap-california",
+  "primaryCategory": "breakfast",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "30029",
+  "name": "Breakfast Crunchwrap Bacon",
+  "categories": [
+   "breakfast"
+  ],
+  "price": 4.99,
+  "priceFormatted": "$4.99",
+  "calories": "660",
+  "url": "/food/breakfast/breakfast-crunchwrap",
+  "primaryCategory": "breakfast",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "30028",
+  "name": "Breakfast Crunchwrap Sausage",
+  "categories": [
+   "breakfast"
+  ],
+  "price": 4.99,
+  "priceFormatted": "$4.99",
+  "calories": "740",
+  "url": "/food/breakfast/breakfast-crunchwrap-sausage",
+  "primaryCategory": "breakfast",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "32031",
+  "name": "Breakfast Crunchwrap Combo",
+  "categories": [
+   "breakfast"
+  ],
+  "price": 7.99,
+  "priceFormatted": "$7.99",
+  "calories": "830-1110",
+  "url": "/food/deals-and-combos/breakfast-crunchwrap-combo",
+  "primaryCategory": "deals-and-combos",
+  "hasAVA": false,
+  "hasMeatless": false,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "30017",
+  "name": "Hash Brown",
+  "categories": [
+   "breakfast"
+  ],
+  "price": 1.99,
+  "priceFormatted": "$1.99",
+  "calories": "170",
+  "url": "/food/breakfast/hash-brown",
+  "primaryCategory": "breakfast",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ },
+ {
+  "code": "2633",
+  "name": "Breakfast Salsa",
+  "categories": [
+   "breakfast"
+  ],
+  "price": 0,
+  "priceFormatted": "$0.00",
+  "calories": "0",
+  "url": "/food/sides/breakfast-salsa",
+  "primaryCategory": "sides",
+  "hasAVA": true,
+  "hasMeatless": true,
+  "isAvailableInStore": true
+ }
+]

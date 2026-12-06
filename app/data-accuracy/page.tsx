@@ -24,7 +24,7 @@ export default function DataAccuracyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Data Accuracy" }]} />
       <h1 className="text-3xl font-extrabold tracking-tight text-neutral-900">Data Accuracy</h1>
-      <p className="mt-2 text-sm text-neutral-500">Last updated: 26 November 2026</p>
+      <p className="mt-2 text-sm text-neutral-500">Last updated: 4 December 2026</p>
       <p className="mt-2 text-sm text-neutral-700">
         Reviewed by <span className="font-semibold text-neutral-900">{EDITOR_NAME}</span>, owner and
         editor of this independent menu guide.
@@ -32,12 +32,15 @@ export default function DataAccuracyPage() {
 
       <p className="mt-6">
         A menu guide is only useful if you can trust it. This page explains where our numbers come from, what their
-        limits are, and what happens when we cannot verify something. If you spot an error, the fastest way to help is
-        to report it through the{" "}
+        limits are, and what happens when we cannot verify something. If you spot an error, you can report it through
+        the{" "}
         <a href="/contact" className="font-medium text-[#5E2B97] hover:underline">
           contact page
         </a>
-        .
+        . Please note, though: there is currently no contact email address for this site, and the contact form does
+        not send your message anywhere yet, so a report sent through the form will not reach us. Until a working
+        contact address is set up, errors are caught and fixed through our own monthly re-check against Taco
+        Bell&apos;s own published sources.
       </p>
 
       <h2 className="mt-8 text-xl font-bold text-neutral-900">Where the data comes from</h2>
@@ -90,7 +93,8 @@ export default function DataAccuracyPage() {
         We never invent a value. If a price, calorie count or allergen note cannot be traced to a source, the page
         says <strong>“Not verified”</strong> instead of showing a number. A missing figure is a gap we are working to
         fill; a made-up figure would be worse than no figure at all. If you can point us to a reliable source for a
-        “Not verified” value, please do.
+        “Not verified” value, please do — but note the contact form does not send your message anywhere yet (see
+        “How errors are handled” below), so we keep checking sources ourselves in the monthly re-check as well.
       </p>
 
       <h2 className="mt-8 text-xl font-bold text-neutral-900">Verification dates and review schedule</h2>

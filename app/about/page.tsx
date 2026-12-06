@@ -17,7 +17,7 @@ const jsonLd = buildWebPageJsonLd({
   description:
     "About Taco Bell Menu Guide: an independent, free guide to the Taco Bell menu in the US.",
   datePublished: "2026-11-20",
-  dateModified: "2026-11-26",
+  dateModified: "2026-12-04",
 });
 
 // BreadcrumbList matching the visible trail below (Home > About Us).
@@ -78,8 +78,12 @@ export default function AboutPage() {
       <h2 className="mt-8 text-xl font-bold text-neutral-900">What you will find here</h2>
       <ul className="mt-3 list-disc space-y-2 pl-6 leading-relaxed text-neutral-700">
         <li>
-          <strong>The full US menu</strong> — every item we have verified, grouped by category, from tacos and
+          <strong>The full US menu</strong> — 152 unique dishes we have verified, grouped by category, from tacos and
           burritos to breakfast, combos, sides, desserts and drinks.
+        </li>
+        <li>
+          <strong>The UK menu too</strong> — 93 dishes across 13 categories, with delivery reference prices and
+          calories.
         </li>
         <li>
           <strong>Price ranges</strong> — what an item typically costs, with the honest caveat that real prices vary
@@ -161,7 +165,7 @@ export default function AboutPage() {
       </p>
 
       <p className="mt-8 border-t border-neutral-200 pt-4 text-sm text-neutral-500">
-        Last updated: 26 November 2026. Taco Bell and related marks are trademarks of Taco Bell IP Holder, LLC / Yum!
+        Last updated: 4 December 2026. Taco Bell and related marks are trademarks of Taco Bell IP Holder, LLC / Yum!
         Brands. Their use here is only to identify the restaurant whose menu this guide describes.
       </p>
     </article>

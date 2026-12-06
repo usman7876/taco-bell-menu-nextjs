@@ -39,6 +39,31 @@ const GUIDES: Array<{ href: string; title: string; description: string }> = [
     description: "Dishes under $5, cheapest first, plus full three-item meals under $5 with the arithmetic shown.",
   },
   {
+    href: "/us/under-3-dollars",
+    title: "Under $3",
+    description: "57 dishes under $3, cheapest first, with calories where verified.",
+  },
+  {
+    href: "/us/cheapest-by-category",
+    title: "Cheapest in every category",
+    description: "The cheapest dish in each of the 15 categories with a unique dish, with verified prices and calories.",
+  },
+  {
+    href: "/us/gluten-free",
+    title: "Gluten-free options",
+    description: "The 15 dishes whose verified allergen list contains no Gluten or Wheat — a guide, not a guarantee.",
+  },
+  {
+    href: "/us/kids-menu",
+    title: "Kids menu picks",
+    description: "Taco Bell has no official kids menu. These 16 small, cheap, mild dishes work well for kids.",
+  },
+  {
+    href: "/us/meal-deals-under-10-dollars",
+    title: "Meal deals under $10",
+    description: "13 combos, Luxe Boxes and party packs whose lowest listed price is under $10, with what each includes.",
+  },
+  {
     href: "/us/lowest-sodium",
     title: "Lowest sodium",
     description: "Dishes ranked by verified sodium, lowest first — sodium numbers only, no health claims.",
@@ -85,7 +110,7 @@ const TOOLS: Array<{ href: string; title: string; description: string }> = [
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
-    "All Taco Bell menu guides in one place: best value, lowest calorie, highest protein, vegetarian, breakfast, under $5 and lowest sodium.";
+    "All Taco Bell menu guides in one place: best value, lowest calorie, highest protein, vegetarian, breakfast, under $5, under $3, cheapest by category and more.";
   return pageMetadata({
     title: "Taco Bell Menu Guides — Value, Calories, Protein & More",
     description,

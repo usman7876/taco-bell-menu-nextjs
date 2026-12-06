@@ -6,7 +6,7 @@ import { ReviewedBy } from "@/components/AuthorBox";
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "Privacy policy for Taco Bell Menu Guide: what this informational site collects (very little), how the demo contact form works, and your choices.",
+    "Privacy policy for Taco Bell Menu Guide: what this site collects (very little), how the demo contact form works, and how advertising may work.",
   path: "/privacy",
   keywords: ["privacy policy", "Taco Bell Menu Guide privacy"],
 });
@@ -23,7 +23,7 @@ export default function PrivacyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Privacy Policy" }]} />
       <h1 className="text-3xl font-extrabold tracking-tight text-neutral-900">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-neutral-500">Last updated: 20 November 2026</p>
+      <p className="mt-2 text-sm text-neutral-500">Last updated: 4 December 2026</p>
 
       <p className="mt-6">
         Taco Bell Menu Guide is an independent informational website about the Taco Bell menu in the United States.
@@ -58,9 +58,39 @@ export default function PrivacyPage() {
       <h2 className="mt-8 text-xl font-bold text-neutral-900">Cookies and analytics</h2>
       <p className="mt-3">
         This site does not set advertising cookies and does not run advertising trackers. The hosting provider may keep
-        basic, anonymised server logs (for example, which pages were requested and when) for security and reliability,
+        basic, anonymized server logs (for example, which pages were requested and when) for security and reliability,
         as most web hosts do. If analytics are added in the future, this policy will be updated before they go live,
         and the update will be dated above.
+      </p>
+
+      <h2 className="mt-8 text-xl font-bold text-neutral-900">Advertising</h2>
+      <p className="mt-3">
+        This site does not show ads today, and it does not set advertising cookies or run advertising trackers. If
+        third-party advertising is added in the future — for example, Google AdSense — third-party vendors, including
+        Google, may use cookies to serve ads based on your prior visits to this website or other websites.
+        Google&apos;s use of advertising cookies enables it and its partners to serve ads to you based on your visit
+        to this site and/or other sites on the Internet.
+      </p>
+      <p className="mt-3">
+        You may opt out of personalized advertising by visiting{" "}
+        <a
+          href="https://www.google.com/settings/ads"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-[#5E2B97] hover:underline"
+        >
+          Google Ads Settings
+        </a>{" "}
+        and/or{" "}
+        <a
+          href="http://www.aboutads.info/choices"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-[#5E2B97] hover:underline"
+        >
+          www.aboutads.info/choices
+        </a>
+        . This policy will be updated before any advertising goes live, and the update will be dated above.
       </p>
 
       <h2 className="mt-8 text-xl font-bold text-neutral-900">Links to other websites</h2>
@@ -79,7 +109,7 @@ export default function PrivacyPage() {
       <p className="mt-3">
         If this policy changes, the new version will be posted on this page with a new “last updated” date. Because the
         site collects almost nothing, material changes are unlikely — but if the contact form ever starts sending
-        messages, or analytics are added, that will be stated here first.
+        messages, or analytics or advertising are added, that will be stated here first.
       </p>
 
       <h2 className="mt-8 text-xl font-bold text-neutral-900">Contact</h2>

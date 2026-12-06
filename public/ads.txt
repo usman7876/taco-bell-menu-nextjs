@@ -1,0 +1,11 @@
+# ads.txt — authorized digital sellers for this site.
+#
+# This site has no ads yet and no AdSense account connected, so there is
+# no authorized-seller line in this file on purpose. Do not add one until
+# Google AdSense has approved this site.
+#
+# After approval, add the line from the AdSense account
+# (AdSense > Account > Account information) in this exact form:
+#   google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# Replace pub-XXXXXXXXXXXXXXXX with the real publisher ID from the
+# account. Never invent or guess a publisher ID.

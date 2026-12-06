@@ -16,7 +16,7 @@
 //     states that plainly. No "most popular" ranking exists: the site has
 //     no popularity data.
 
-import { CATEGORIES, UNIQUE_MENU_ITEMS, type MenuItem } from "@/lib/data/menu";
+import { CATEGORIES, UNIQUE_MENU_ITEMS, type CategorySlug, type MenuItem } from "@/lib/data/menu";
 
 /** Midpoint of the reference price range, or null when no price is verified. */
 export function midPrice(item: MenuItem): number | null {
@@ -526,6 +526,137 @@ export function groupsRanking(): GroupsRow[] {
       a.pricePerItem - b.pricePerItem ||
       a.price - b.price ||
       a.item.name.localeCompare(b.item.name),
+  );
+  return rows;
+}
+
+// ---------------------------------------------------------------------------
+// Phase 1 programmatic SEO (added 2026-12-01): under-$3, cheapest by
+// category, gluten-free, kids picks, meal deals under $10. All five are
+// computed from the site's own already-verified data — no new external
+// data, no estimates. Rankings use UNIQUE_MENU_ITEMS (one entry per
+// dish), so a cross-listed dish is counted once, under its home entry.
+// ---------------------------------------------------------------------------
+
+/** Dishes whose LOWEST listed price is under $3, cheapest first. A dish
+ *  counts on its priceMin, so a dish whose range straddles $3 (e.g.
+ *  $2.69–$3.29) still appears here; the page states that plainly. */
+export interface UnderThreeRow {
+  item: MenuItem;
+  price: number;
+}
+export function underThreeRanking(): UnderThreeRow[] {
+  const rows: UnderThreeRow[] = [];
+  for (const item of UNIQUE_MENU_ITEMS) {
+    if (item.priceMin == null || item.priceMin >= 3) continue;
+    rows.push({ item, price: item.priceMin });
+  }
+  rows.sort(
+    (a, b) => a.price - b.price || a.item.name.localeCompare(b.item.name),
+  );
+  return rows;
+}
+
+/** The cheapest dish(es) in each category, by lowest listed price. Ties
+ *  are kept together. Categories with no unique dish are skipped:
+ *  vegetarian-options has none — every dish there is a cross-listing of a
+ *  dish whose home category is elsewhere. */
+export interface CheapestByCategoryRow {
+  category: CategorySlug;
+  items: MenuItem[];
+  price: number;
+}
+export function cheapestByCategory(): CheapestByCategoryRow[] {
+  const rows: CheapestByCategoryRow[] = [];
+  for (const category of CATEGORIES) {
+    const priced = UNIQUE_MENU_ITEMS.filter(
+      (i) => i.category === category.slug && i.priceMin != null,
+    );
+    if (priced.length === 0) continue;
+    const cheapest = Math.min(...priced.map((i) => i.priceMin as number));
+    rows.push({
+      category: category.slug,
+      items: priced
+        .filter((i) => i.priceMin === cheapest)
+        .sort((a, b) => a.name.localeCompare(b.name)),
+      price: cheapest,
+    });
+  }
+  return rows;
+}
+
+/** Dishes with a verified allergen list that contains neither Gluten nor
+ *  Wheat. This is a guide, not a guarantee: Taco Bell does not claim
+ *  "gluten-free" for any of its food, and cross-contact is possible.
+ *  Dishes WITHOUT verified allergen data (allergens: []) are excluded —
+ *  an empty list means "not verified", never "contains no allergens". */
+export function glutenFreeDishes(): MenuItem[] {
+  return UNIQUE_MENU_ITEMS.filter(
+    (i) =>
+      i.allergens.length > 0 &&
+      !i.allergens.includes("Gluten") &&
+      !i.allergens.includes("Wheat"),
+  ).sort(
+    (a, b) =>
+      (a.priceMin ?? Infinity) - (b.priceMin ?? Infinity) ||
+      a.name.localeCompare(b.name),
+  );
+}
+
+/** Dishes with verified allergen data (a non-empty list from Taco Bell's
+ *  own nutrition table). */
+export function countWithVerifiedAllergens(): number {
+  return UNIQUE_MENU_ITEMS.filter((i) => i.allergens.length > 0).length;
+}
+
+/** Small, cheap, mild dishes that work well for kids — a picked list, not
+ *  an official kids menu (Taco Bell US has none). Rules, all stated on the
+ *  page: lowest listed price under $3, 400 calories or fewer, no
+ *  spicy / Flamin' Hot / Diablo / Volcano in the name, and on the current
+ *  official menu. Drinks are not ranked here. */
+export function kidsDishes(): MenuItem[] {
+  const spicy = /spicy|flamin|diablo|volcano|fiery|hot/i;
+  const cats: CategorySlug[] = [
+    "tacos",
+    "burritos",
+    "quesadillas",
+    "specialties",
+    "sides",
+    "desserts",
+  ];
+  return UNIQUE_MENU_ITEMS.filter(
+    (i) =>
+      cats.includes(i.category) &&
+      i.priceMin != null &&
+      i.priceMin < 3 &&
+      i.calories != null &&
+      i.calories <= 400 &&
+      !spicy.test(i.name) &&
+      i.onOfficialMenu !== false,
+  ).sort(
+    (a, b) =>
+      (a.priceMin as number) - (b.priceMin as number) ||
+      a.name.localeCompare(b.name),
+  );
+}
+
+/** Combos and party packs whose LOWEST listed price is under $10,
+ *  cheapest first. A deal counts on its priceMin, so a deal whose range
+ *  goes above $10 (e.g. $9.49–$10.79) still appears here; the page states
+ *  that plainly. */
+export interface MealDealRow {
+  item: MenuItem;
+  price: number;
+}
+export function mealDealsUnderTen(): MealDealRow[] {
+  const rows: MealDealRow[] = [];
+  for (const item of UNIQUE_MENU_ITEMS) {
+    if (item.category !== "combos" && item.category !== "party-packs") continue;
+    if (item.priceMin == null || item.priceMin >= 10) continue;
+    rows.push({ item, price: item.priceMin });
+  }
+  rows.sort(
+    (a, b) => a.price - b.price || a.item.name.localeCompare(b.item.name),
   );
   return rows;
 }

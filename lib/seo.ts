@@ -7,7 +7,9 @@
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL, SITE_DESCRIPTION } from "@/lib/site";
 import type { MenuItem } from "@/lib/data/menu";
+import type { UKMenuItem } from "@/lib/data/menu-uk";
 import { canonicalSlug } from "@/lib/data/menu";
+import { ukCanonicalSlug } from "@/lib/data/menu-uk";
 import { priceRangeLabel } from "@/lib/format";
 
 export { SITE_NAME, SITE_URL, SITE_DESCRIPTION };
@@ -299,6 +301,11 @@ export interface PageMetadataOptions {
    * Defaults to DEFAULT_OG_IMAGE. Item pages pass their own item image.
    */
   image?: string;
+  /**
+   * Open Graph locale, e.g. "en_US" (default) or "en_GB" for UK pages.
+   * US pages keep the default; UK pages pass "en_GB".
+   */
+  locale?: string;
 }
 
 /**
@@ -319,6 +326,7 @@ export function pageMetadata({
   keywords,
   image = DEFAULT_OG_IMAGE,
   canonicalPath,
+  locale = "en_US",
 }: PageMetadataOptions): Metadata {
   // The canonical URL (and og:url) is the page's own URL, unless a
   // canonicalPath override is given for a near-copy page.
@@ -339,7 +347,7 @@ export function pageMetadata({
       url,
       siteName: SITE_NAME,
       type: "website",
-      locale: "en_US",
+      locale,
       images: [{ url: imageUrl }],
     },
     twitter: {
@@ -435,6 +443,8 @@ export interface JsonLdWebPageOptions {
   description: string;
   datePublished?: string;
   dateModified?: string;
+  /** Language tag, e.g. "en-US" (default) or "en-GB" for UK pages. */
+  inLanguage?: string;
 }
 
 export function buildWebPageJsonLd({
@@ -443,6 +453,7 @@ export function buildWebPageJsonLd({
   description,
   datePublished,
   dateModified,
+  inLanguage = "en-US",
 }: JsonLdWebPageOptions): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
@@ -450,7 +461,7 @@ export function buildWebPageJsonLd({
     name: title,
     description,
     url: absoluteUrl(path),
-    inLanguage: "en-US",
+    inLanguage,
     isPartOf: {
       "@type": "WebSite",
       name: SITE_NAME,
@@ -525,6 +536,68 @@ export function buildMenuItemJsonLd(item: MenuItem): Record<string, unknown> {
     offers: {
       "@type": "Offer",
       priceCurrency: "USD",
+      lowPrice: item.priceMin,
+      highPrice: item.priceMax,
+    },
+    nutrition: {
+      "@type": "NutritionInformation",
+      calories: `${item.calories} calories`,
+    },
+  };
+}
+
+/**
+ * Keep only the "number kcal" or "low–high kcal" part of a published UK
+ * calorie range, dropping trailing notes such as "(depends on filling)".
+ */
+function cleanUKCalorieRange(range: string): string {
+  const match = range.match(/^([\d,]+(?:\s*[–-]\s*[\d,]+)?\s*kcal)/);
+  return match ? match[1] : range;
+}
+
+/**
+ * Meta description for a UK item page, generated from the item's own
+ * verified data — same rules as itemMetaDescription, but with kcal and
+ * pounds and the UK menu as the tail. Always under 160 characters.
+ *
+ * `qualifier` is the short category label of a cross-listed copy
+ * ("Fan Favourite" / "Vegetarian" / "Value Menu"): the copy's description
+ * then differs from the home page's, so no two pages share one.
+ */
+export function ukItemMetaDescription(item: UKMenuItem, qualifier?: string): string {
+  const name = qualifier ? `${item.name} (${qualifier})` : item.name;
+  const calText =
+    item.calories != null
+      ? `${item.calories} kcal`
+      : item.calorieRange?.startsWith("Not verified")
+        ? "calories depend on filling"
+        : item.calorieRange
+          ? cleanUKCalorieRange(item.calorieRange)
+          : "Calories not verified";
+  const priceText = item.priceMin != null ? priceRangeLabel(item) : "Price not verified";
+  const tail = "Reference prices and calories for the UK Taco Bell menu.";
+  const full = `${name} — ${calText}, ${priceText}. ${tail}`;
+  if (full.length <= 160) return full;
+  const shortTail = "Prices and calories, UK Taco Bell.";
+  return `${name} — ${calText}, ${priceText}. ${shortTail}`;
+}
+
+/**
+ * MenuItem structured data for a UK item page. Same rule as the US
+ * version: only call when BOTH the price and a single calorie figure are
+ * verified. UK pages have no item photos, so there is no image field;
+ * the price is in GBP and the URL is the /uk/item/ page.
+ */
+export function buildUKMenuItemJsonLd(item: UKMenuItem): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "MenuItem",
+    name: item.name,
+    description: item.description,
+    url: absoluteUrl(`/uk/item/${ukCanonicalSlug(item)}`),
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "GBP",
       lowPrice: item.priceMin,
       highPrice: item.priceMax,
     },

@@ -6,6 +6,8 @@ import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
 import { countVegetarian, bestValueRanking } from "@/lib/guides";
 import { formatDate, latestVerified } from "@/lib/format";
 import { ReviewedBy } from "@/components/AuthorBox";
+import AdSlot from "@/components/AdSlot";
+import { ADSENSE_SLOTS } from "@/lib/site";
 import ItemCard from "@/components/ItemCard";
 import ItemImage from "@/components/ItemImage";
 
@@ -256,6 +258,11 @@ export default function UsHomePage() {
           <ReviewedBy />
         </div>
       </section>
+
+      {/* AdSense slot (homepage) — one slot only, after the quick-answer
+          block and before the category tiles. Renders nothing visible
+          until a publisher ID and slot ID are configured; see ADSENSE.md. */}
+      <AdSlot slotId={ADSENSE_SLOTS.home} className="mt-8" />
 
       {/* Featured items: best value, not newest — see the rule above. */}
       {featured.length > 0 ? (

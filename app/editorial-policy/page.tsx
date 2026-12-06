@@ -24,7 +24,7 @@ export default function EditorialPolicyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Editorial Policy" }]} />
       <h1 className="text-3xl font-extrabold tracking-tight text-neutral-900">Editorial Policy</h1>
-      <p className="mt-2 text-sm text-neutral-500">Last updated: 26 November 2026</p>
+      <p className="mt-2 text-sm text-neutral-500">Last updated: 4 December 2026</p>
       <p className="mt-2 text-sm text-neutral-700">
         Reviewed by <span className="font-semibold text-neutral-900">{EDITOR_NAME}</span>, owner and
         editor of this independent menu guide.
@@ -40,15 +40,16 @@ export default function EditorialPolicyPage() {
       <p className="mt-3">
         This site is an independent informational guide. It is not owned by, operated by, affiliated with, or endorsed
         by Taco Bell, Yum! Brands, or any Taco Bell franchisee. No restaurant, brand or advertiser pays to have an item
-        listed, featured, ranked higher, or described more favourably. There are no sponsored listings and no paid
-        placements anywhere on the site.
+        listed, featured, ranked higher, or described more favorably. There are no sponsored listings and no paid
+        placements anywhere on the site today.
       </p>
 
       <h2 className="mt-8 text-xl font-bold text-neutral-900">What we publish</h2>
       <p className="mt-3">
-        We publish the US Taco Bell menu as we can verify it: item names, descriptions, categories, price ranges,
-        calories, nutrition figures and allergen notes, plus deals and value-menu information. At launch the guide
-        covers the United States only, in English. We do not publish rumors about unannounced items, and we do not
+        We publish the Taco Bell menu as we can verify it: item names, descriptions, categories, price ranges,
+        calories, nutrition figures and allergen notes, plus deals and value-menu information. The guide covers the
+        United States (152 unique dishes across 16 categories) and the United Kingdom (93 dishes across 13
+        categories), in English. We do not publish rumors about unannounced items, and we do not
         publish prices or nutrition figures we cannot trace to a source.
       </p>
 

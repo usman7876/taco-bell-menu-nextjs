@@ -23,7 +23,7 @@ export default function TermsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Terms of Use" }]} />
       <h1 className="text-3xl font-extrabold tracking-tight text-neutral-900">Terms of Use</h1>
-      <p className="mt-2 text-sm text-neutral-500">Last updated: 20 November 2026</p>
+      <p className="mt-2 text-sm text-neutral-500">Last updated: 4 December 2026</p>
 
       <p className="mt-6">
         By using Taco Bell Menu Guide, you agree to these terms. If you do not agree, please do not use the site.
@@ -79,7 +79,7 @@ export default function TermsPage() {
 
       <h2 className="mt-8 text-xl font-bold text-neutral-900">6. Intellectual property</h2>
       <p className="mt-3">
-        The writing, layout and organisation of this guide are ours. Taco Bell, the Taco Bell logo, menu item names and
+        The writing, layout and organization of this guide are ours. Taco Bell, the Taco Bell logo, menu item names and
         other marks are trademarks of Taco Bell IP Holder, LLC and/or Yum! Brands. They are used here only to identify
         the restaurant and items this guide describes — a nominative use that does not imply affiliation or endorsement.
         Do not copy our content and present it as an official Taco Bell resource.

@@ -12,6 +12,8 @@ import ItemCard from "@/components/ItemCard";
 import ItemImage from "@/components/ItemImage";
 import NutritionTable from "@/components/NutritionTable";
 import { ReviewedBy } from "@/components/AuthorBox";
+import AdSlot from "@/components/AdSlot";
+import { ADSENSE_SLOTS } from "@/lib/site";
 
 export async function generateStaticParams() {
   return MENU_ITEMS.map((i) => ({ slug: i.slug }));
@@ -146,6 +148,9 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
           },
         ]
       : []),
+    // Extra FAQs from the data file (e.g. the exact questions people type
+    // into Google for this dish). Shown here and in the FAQPage JSON-LD.
+    ...(item.extraFaqs ?? []),
   ];
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -414,6 +419,13 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
           ))}
         </div>
       </section>
+
+      {/* AdSense slot (item page) — one slot only, after the main content
+          (nutrition, allergens, customization, sources, FAQ) and before
+          the "Related items" section. Not above the heading, not sticky.
+          Renders nothing visible until a publisher ID and slot ID are
+          configured; see ADSENSE.md. */}
+      <AdSlot slotId={ADSENSE_SLOTS.item} className="mt-8" />
 
       {related.length > 0 ? (
         <section aria-labelledby="related-heading" className="mt-12">

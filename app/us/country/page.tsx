@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
   // "Choose Your Country | Taco Bell Menu".
   title: "Choose Your Country",
   description:
-    "Choose your country. Only the United States menu is live; the UK, Canada and India are coming soon and their data has not been verified.",
+    "Choose your country. The United States and United Kingdom menus are live; Canada and India are coming soon and their data has not been verified.",
   path: "/us/country",
 });
 
@@ -26,9 +26,9 @@ const COUNTRIES = [
   {
     code: "UK",
     name: "United Kingdom",
-    status: "soon" as const,
-    note: "Coming soon — data not yet verified.",
-    href: null,
+    status: "live" as const,
+    note: "Full menu live — 93 dishes across 13 categories, with delivery reference prices from Just Eat, Taco Bell Holborn, checked 30 November 2026.",
+    href: "/uk",
   },
   {
     code: "CA",
@@ -51,17 +51,22 @@ export default function CountryPage() {
     {
       question: "Which countries does this site cover?",
       answer:
-        "Only the United States menu is live. The United Kingdom, Canada and India are coming soon — their data has not been verified yet, and no menu pages exist for them.",
+        "The United States and United Kingdom menus are live. Canada and India are coming soon — their data has not been verified yet, and no menu pages exist for them.",
     },
     {
-      question: "Why is there only a US menu?",
+      question: "Why is there only a US and UK menu?",
       answer:
-        "Taco Bell menus, prices and nutrition differ by country, so each country's menu has to be checked separately against that country's published sources. The US menu was checked first; the other countries follow when their data is verified.",
+        "Taco Bell menus, prices and nutrition differ by country, so each country's menu has to be checked separately against that country's published sources. The US menu was checked first, then the UK menu; the other countries follow when their data is verified.",
     },
     {
-      question: "Can I see the UK, Canada or India menu here yet?",
+      question: "Are UK prices the same as US prices?",
       answer:
-        "No — there are no menu pages for those countries yet. Until their data is verified, this site shows only the US menu.",
+        "No — the menus and prices are different, and the UK prices on this site are delivery reference prices from Just Eat, Taco Bell Holborn, London, seen 30 November 2026, because Taco Bell UK publishes no prices on its own site. Delivery prices are higher than in-store, and prices vary by location.",
+    },
+    {
+      question: "Can I see the Canada or India menu here yet?",
+      answer:
+        "No — there are no menu pages for those countries yet. Until their data is verified, this site shows only the US and UK menus.",
     },
   ];
 
@@ -74,8 +79,9 @@ export default function CountryPage() {
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Country" }]} />
       <h1 className="text-3xl font-extrabold sm:text-4xl">Choose your country</h1>
       <p className="mt-2 max-w-3xl text-[#6B6259]">
-        Taco Bell menus, prices and nutrition differ by country. Only the United States menu is
-        available right now — other countries are coming soon, and no menu pages exist for them yet.
+        Taco Bell menus, prices and nutrition differ by country. The United States and United
+        Kingdom menus are available — Canada and India are coming soon, and no menu pages exist
+        for them yet.
       </p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -102,7 +108,7 @@ export default function CountryPage() {
                 href={c.href}
                 className="mt-4 inline-flex min-h-11 items-center rounded-md bg-[#5E2B97] px-4 py-2 text-sm font-semibold text-white hover:bg-[#4A2178]"
               >
-                Browse the US menu →
+                Browse the {c.code === "UK" ? "UK" : "US"} menu →
               </Link>
             ) : (
               <p className="mt-4 text-sm font-semibold text-[#6B6259]">

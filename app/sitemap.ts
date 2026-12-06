@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { MENU_ITEMS, CATEGORIES, getItemsByCategory } from "@/lib/data/menu";
+import { UK_MENU_ITEMS, UK_CATEGORIES, getUKItemsByCategory } from "@/lib/data/menu-uk";
 import { latestVerified } from "@/lib/format";
 import { SITE_URL } from "@/lib/site";
 
-// Dynamic sitemap for the Taco Bell Menu guide (US launch only).
-// No /uk/, /ca/ or /in/ URLs: those regions are out of scope at launch.
+// Dynamic sitemap for the Taco Bell Menu guide (US + UK).
+// No /ca/ or /in/ URLs: those regions are out of scope at launch.
 //
 // lastmod (last-modified date) rules — real dates only, never the build
 // time (2026-11-26): a sitemap that stamps every page with "today" tells
@@ -24,10 +25,18 @@ import { SITE_URL } from "@/lib/site";
 //   /us/search is intentionally NOT listed: it is noindex (search results
 //   pages should not be indexed), so it must not appear in the sitemap.
 //
-// Data contract (verified against lib/data/menu.ts, 2026-11-20):
+// Data contract (verified against lib/data/menu.ts, 2026-11-20, and
+// lib/data/menu-uk.ts, 2026-11-30):
 //   CATEGORIES: Array<{ slug: CategorySlug; name: string; shortDescription: string }>
 //   MENU_ITEMS: Array<MenuItem> with slug, category: CategorySlug,
 //     lastUpdated: string (ISO date). Item pages live at /us/item/[slug].
+//   UK_CATEGORIES / UK_MENU_ITEMS: the same shapes for the UK catalogue.
+//     UK item pages live at /uk/item/[slug]. UK lastmod is 2026-11-30,
+//     the date the UK data was verified (prices: Just Eat, Taco Bell
+//     Holborn, seen 30 Nov 2026; calories: the official UK Nutritionix
+//     table). Cross-listed UK copies (fan-/veg-/value- slugs) are
+//     included: they are live pages with their own content, and their
+//     canonical points at the home item page.
 
 /** Last-change date for a content page, from its own printed date. */
 const CONTENT_LAST_UPDATED = "2026-11-20";
@@ -35,10 +44,14 @@ const CONTENT_LAST_UPDATED = "2026-11-20";
 export default function sitemap(): MetadataRoute.Sitemap {
   // Most recent verification date across the whole menu, e.g. "2026-11-20".
   const menuUpdated = latestVerified(MENU_ITEMS) ?? CONTENT_LAST_UPDATED;
+  // UK data was all verified on one day: 2026-11-30.
+  const ukUpdated = latestVerified(UK_MENU_ITEMS) ?? "2026-11-30";
 
   const staticPages: Array<{ path: string; lastModified: string }> = [
     { path: "/us", lastModified: menuUpdated },
     { path: "/us/menu", lastModified: menuUpdated },
+    { path: "/uk", lastModified: ukUpdated },
+    { path: "/uk/menu", lastModified: ukUpdated },
     { path: "/us/deals", lastModified: menuUpdated },
     { path: "/us/nutrition", lastModified: menuUpdated },
     { path: "/us/nutrition/allergens", lastModified: "2026-11-26" },
@@ -51,6 +64,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/us/vegetarian-guide", lastModified: "2026-11-26" },
     { path: "/us/breakfast-guide", lastModified: "2026-11-26" },
     { path: "/us/under-5-dollars", lastModified: "2026-11-26" },
+    // Phase 1 programmatic SEO (added 2026-12-01): under-$3, cheapest by
+    // category, gluten-free, kids picks, meal deals under $10.
+    { path: "/us/under-3-dollars", lastModified: "2026-12-01" },
+    { path: "/us/cheapest-by-category", lastModified: "2026-12-01" },
+    { path: "/us/gluten-free", lastModified: "2026-12-01" },
+    { path: "/us/kids-menu", lastModified: "2026-12-01" },
+    { path: "/us/meal-deals-under-10-dollars", lastModified: "2026-12-01" },
     { path: "/us/lowest-sodium", lastModified: "2026-11-26" },
     { path: "/us/guides", lastModified: "2026-11-27" },
     { path: "/us/hours", lastModified: "2026-11-26" },
@@ -86,9 +106,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified:
         latestVerified(getItemsByCategory(category.slug)) ?? CONTENT_LAST_UPDATED,
     })),
+    ...UK_CATEGORIES.map((category) => ({
+      url: `${SITE_URL}/uk/menu/${category.slug}`,
+      // Most recent verification date of the items in this category.
+      lastModified:
+        latestVerified(getUKItemsByCategory(category.slug)) ?? "2026-11-30",
+    })),
     ...MENU_ITEMS.map((item) => ({
       url: `${SITE_URL}/us/item/${item.slug}`,
       lastModified: item.lastUpdated ? item.lastUpdated : CONTENT_LAST_UPDATED,
+    })),
+    ...UK_MENU_ITEMS.map((item) => ({
+      url: `${SITE_URL}/uk/item/${item.slug}`,
+      lastModified: item.lastUpdated ? item.lastUpdated : "2026-11-30",
     })),
   ];
 }

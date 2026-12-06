@@ -53,6 +53,7 @@ export const CATEGORIES: {
       { question: 'What is the cheapest Taco Bell burrito?', answer: 'The Cheesy Bean and Rice Burrito, at $1.49 to $1.99. The Bean Burrito is next, at $1.99 to $2.19.' },
       { question: 'Which Taco Bell burrito has the most calories?', answer: 'Of the burritos with a listed calorie figure, the Flamin\u2019 Hot Grilled Cheese Burrito lists the most, at 720 calories. It is a limited-time item, so availability may end without notice.' },
       { question: 'Are any Taco Bell burritos vegetarian?', answer: 'Three of the 12 are listed as vegetarian: the Bean Burrito, the Cheesy Bean and Rice Burrito, and the Black Bean Grilled Cheese Burrito.' },
+      { question: 'Does Taco Bell have a bean and cheese burrito?', answer: 'Yes. The Bean Burrito is refried beans, red sauce, diced onions and cheddar rolled in a flour tortilla, $1.99 to $2.19 with 350 to 360 calories. The Cheesy Bean and Rice Burrito is the cheesier option: refried beans and seasoned rice with nacho cheese sauce, $1.49 to $1.99 and 400 calories. Both are listed as vegetarian.' },
     ] },
   { slug: 'quesadillas', name: 'Quesadillas', shortDescription: 'Grilled flour tortillas filled with a three-cheese blend, chicken, steak or slow-roasted Cantina Chicken.',
     intro: 'The Taco Bell quesadillas menu lists five quesadillas, from the $4.79 Cheese Quesadilla to the $7.29 Cantina Chicken Rolled Quesadilla. Calories run from 440 to 650, and each one is built on a grilled flour tortilla with a three-cheese blend. One quesadilla has no verified price yet: the Cantina Chicken Quesadilla.',
@@ -121,8 +122,12 @@ export const CATEGORIES: {
     intro: 'The Taco Bell drinks menu lists 39 drinks in the US, from $1.99 to $4.49, with listed calories from 0 to 420 depending on size. The range includes MTN DEW Baja Blast in regular, zero-sugar and Freeze versions, plus Refrescas, Agua Refrescas, energy drinks and hot and iced coffee. The Strawberry Dream Refresca is $4.19 and lists 320 calories.',
     faqs: [
       { question: 'Does Taco Bell have Baja Blast?', answer: 'Yes \u2014 MTN DEW Baja Blast is listed in regular, zero-sugar and Freeze versions, alongside Baja Midnight. The regular Baja Blast is $2.69 to $3.29 and lists 280 calories.' },
+      { question: 'Does Taco Bell have Pepsi Zero Sugar?', answer: 'Yes. Pepsi Zero Sugar is on the Taco Bell drinks menu as a fountain drink. A medium costs $2.69 and lists 0 calories. Diet Pepsi also lists 0 calories, and MTN DEW Baja Blast Zero Sugar lists 15 calories.' },
       { question: 'What is the lowest-calorie Taco Bell drink?', answer: 'Diet Pepsi and Pepsi Zero Sugar both list 0 calories. MTN DEW Baja Blast Zero Sugar lists 15 calories.' },
       { question: 'How much is a Taco Bell Refresca?', answer: 'The Strawberry Dream Refresca is $4.19 and lists 320 calories. The Pineapple Dragonfruit Dream Refresca is also $4.19 and lists 330 calories.' },
+      { question: 'Does Taco Bell have Diet Pepsi?', answer: 'Yes. Diet Pepsi is on the Taco Bell drinks menu as a fountain drink. A medium costs $3.19 and lists 0 calories.' },
+      { question: 'Does Taco Bell have sugar-free drinks?', answer: 'Yes. Pepsi Zero Sugar, Diet Pepsi, MTN DEW Zero and Lipton Unsweetened Iced Tea all list 0 calories, and MTN DEW Baja Blast Zero Sugar lists 15 calories (medium sizes). Baja Midnight Zero Sugar is also on the menu, but its calories are not verified on this site.' },
+      { question: 'Does Taco Bell have Dr Pepper?', answer: 'No \u2014 Dr Pepper is not listed on the Taco Bell drinks menu on tacobell.com. Taco Bell serves Pepsi products, including Pepsi Zero Sugar, Diet Pepsi and MTN DEW Baja Blast.' },
     ] },
   { slug: 'vegetarian-options', name: 'Vegetarian Options', shortDescription: 'AVA-certified vegetarian picks from across the menu, all lacto-ovo.',
     intro: 'The Taco Bell vegetarian menu lists seven vegetarian dishes, from the $1.39 Cheesy Roll Up to the $7.99 Veggie Bowl, with listed calories from 170 to 520. Every dish here is listed as vegetarian, and each one also appears in its home category \u2014 these are the same dishes, not separate items. The range covers tacos, burritos, a Crunchwrap, a Mexican Pizza, a bowl and the Cheesy Roll Up.',
@@ -172,8 +177,8 @@ export type MenuItem = {
   description: string;
   priceMin: number | null;
   priceMax: number | null;
-  currency: 'USD';
-  country: 'US';
+  currency: 'USD' | 'GBP';
+  country: 'US' | 'UK';
   calories: number | null;
   servingInfo: string | null;
   ingredients: string[];
@@ -199,6 +204,9 @@ export type MenuItem = {
   calorieRange?: string | null;
   /** What's inside a combo / box / party pack, as listed on tacobell.com (main items only; combos also include a side and a drink). */
   contents?: string[];
+  /** Extra FAQs shown on this item's page (visible + FAQPage JSON-LD), used
+   *  to answer the exact questions people type into Google for this dish. */
+  extraFaqs?: { question: string; answer: string }[];
 };
 
 const OFFICIAL_FOOD = 'https://www.tacobell.com/food';
@@ -229,6 +237,10 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: ['seasoned beef', 'shredded lettuce', 'cheddar cheese', 'crunchy corn taco shell'],
     allergens: ['Milk', 'Soy'], nutrition: N(7, 9, 4, 13, 3, 0, 310), vegetarian: false,
     customization: ['Fresco style', 'Add sour cream and tomatoes (Supreme)', 'Swap beef for black beans'],
+    extraFaqs: [
+      { question: 'How many calories are in a Crunchy Taco?', answer: 'A Crunchy Taco lists 170 calories for one taco.' },
+      { question: 'How much is a Crunchy Taco?', answer: 'A Crunchy Taco costs $1.99 to $2.19, as listed on tacobell.com on 26 November 2026. Prices vary by location.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: false,
     sourceUrl: 'https://www.tacobell.com/food/tacos/crunchy-taco', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-26', nutritionSourceUrl: 'https://nutritionix.com/taco-bell/menu/view-label/item/166772/notFromAllergenPage', nutritionVerificationDate: '2026-11-26',
   },
@@ -279,6 +291,10 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: ['seasoned beef', 'shredded lettuce', 'cheddar cheese', 'Nacho Cheese Doritos taco shell'],
     allergens: ['Milk', 'MSG', 'Soy'], nutrition: N(7, 10, 4, 13, 3, null, 370), vegetarian: false,
     customization: ['Add sour cream and tomatoes (Supreme)', 'Fresco style'],
+    extraFaqs: [
+      { question: 'How many calories are in a Nacho Cheese Doritos Locos Taco?', answer: 'A Nacho Cheese Doritos Locos Taco lists 170 calories for one taco.' },
+      { question: 'How much is a Nacho Cheese Doritos Locos Taco?', answer: 'A Nacho Cheese Doritos Locos Taco costs $2.69 to $3.39, as listed on tacobell.com on 26 November 2026. Prices vary by location.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: false,
     sourceUrl: 'https://www.tacobell.com/food/tacos/nacho-cheese-doritos-locos-tacos', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-26', nutritionSourceUrl: 'https://nutritionix.com/taco-bell/menu/view-label/item/166781/notFromAllergenPage', nutritionVerificationDate: '2026-11-26',
   },
@@ -327,6 +343,11 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: ['crispy potato bites', 'shredded lettuce', 'cheddar cheese', 'chipotle sauce', 'flour tortilla'],
     allergens: ['Eggs', 'Gluten', 'Milk', 'Wheat'], nutrition: N(5, 11, 3, 28, 2, 1, 470), vegetarian: true,
     customization: ['Add black beans', 'Fresco style', 'Extra chipotle sauce'],
+    extraFaqs: [
+      { question: 'How many calories are in a Spicy Potato Soft Taco?', answer: 'A Spicy Potato Soft Taco lists 240 calories.' },
+      { question: 'How much is a Spicy Potato Soft Taco?', answer: 'A Spicy Potato Soft Taco costs $1.39 to $1.79, as listed on tacobell.com on 26 November 2026. Prices vary by location.' },
+      { question: 'Is the Spicy Potato Soft Taco vegetarian?', answer: 'Yes \u2014 the Spicy Potato Soft Taco is crispy potato bites, shredded lettuce, cheddar cheese and chipotle sauce in a flour tortilla, and is listed as vegetarian.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: false,
     sourceUrl: 'https://www.tacobell.com/food/luxe-value-menu/spicy-potato-soft-taco', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-26', nutritionSourceUrl: 'https://nutritionix.com/taco-bell/menu/view-label/item/360539/notFromAllergenPage', nutritionVerificationDate: '2026-11-26',
   },
@@ -341,6 +362,11 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: ['refried beans', 'red sauce', 'diced onions', 'cheddar cheese', 'flour tortilla'],
     allergens: ['Gluten', 'Milk', 'Wheat'], nutrition: N(13, 10, 4.5, 54, 8, 3, 1080), vegetarian: true,
     customization: ['Add seasoned rice', 'Add sour cream', 'Fresco style'],
+    extraFaqs: [
+      { question: 'Is the Bean Burrito a bean and cheese burrito?', answer: 'Yes. The Bean Burrito is refried beans, red sauce, diced onions and cheddar rolled in a flour tortilla. It costs $1.99 to $2.19, lists 350 to 360 calories, and is listed as vegetarian.' },
+      { question: 'How many calories are in a Bean Burrito?', answer: 'A Bean Burrito lists 350 to 360 calories.' },
+      { question: 'How much is a Bean Burrito?', answer: 'A Bean Burrito costs $1.99 to $2.19, as listed on tacobell.com on 26 November 2026. Prices vary by location.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: false,
     sourceUrl: 'https://www.tacobell.com/food/burritos/bean-burrito', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-26', nutritionSourceUrl: 'https://nutritionix.com/taco-bell/menu/view-label/item/288828/notFromAllergenPage', nutritionVerificationDate: '2026-11-26',
   },
@@ -353,6 +379,11 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: ['refried beans', 'seasoned rice', 'nacho cheese sauce', 'creamy jalapeño sauce', 'flour tortilla'],
     allergens: ['Eggs', 'Gluten', 'Milk', 'Wheat'], nutrition: N(9, 16, 3.5, 56, 6, 3, 950), vegetarian: true,
     customization: ['Add sour cream', 'Add onions', 'Fresco style'],
+    extraFaqs: [
+      { question: 'How many calories are in a Cheesy Bean and Rice Burrito?', answer: 'A Cheesy Bean and Rice Burrito lists 400 calories.' },
+      { question: 'How much is a Cheesy Bean and Rice Burrito?', answer: 'A Cheesy Bean and Rice Burrito costs $1.49 to $1.99, as listed on tacobell.com on 26 November 2026. Prices vary by location.' },
+      { question: 'Is the Cheesy Bean and Rice Burrito vegetarian?', answer: 'Yes \u2014 the Cheesy Bean and Rice Burrito is refried beans and seasoned rice with nacho cheese sauce and Creamy Jalape\u00f1o sauce, and is listed as vegetarian.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: false,
     sourceUrl: 'https://www.tacobell.com/food/luxe-value-menu/cheesy-bean-and-rice-burrito', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-26', nutritionSourceUrl: 'https://nutritionix.com/taco-bell/menu/view-label/item/292244/notFromAllergenPage', nutritionVerificationDate: '2026-11-26',
   },
@@ -366,6 +397,10 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: ['seasoned beef', 'refried beans', 'reduced-fat sour cream', 'cheddar cheese', 'nacho cheese sauce', 'flour tortilla'],
     allergens: ['Gluten', 'Milk', 'Soy', 'Wheat'], nutrition: N(17, 18, 8, 65, 7, 4, 1290), vegetarian: false,
     customization: ['Add seasoned rice', 'Swap beef for black beans', 'Fresco style'],
+    extraFaqs: [
+      { question: 'How many calories are in a Beefy 5-Layer Burrito?', answer: 'A Beefy 5-Layer Burrito lists 490 to 500 calories.' },
+      { question: 'How much is a Beefy 5-Layer Burrito?', answer: 'A Beefy 5-Layer Burrito costs $3.79 to $4.29, as listed on tacobell.com on 26 November 2026. Prices vary by location.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: false,
     sourceUrl: 'https://www.tacobell.com/food/burritos/beefy-5-layer-burrito', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-26', nutritionSourceUrl: 'https://nutritionix.com/taco-bell/menu/view-label/item/166718/notFromAllergenPage', nutritionVerificationDate: '2026-11-26',
   },
@@ -378,6 +413,10 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: ['seasoned beef', 'refried beans', 'red sauce', 'shredded lettuce', 'diced tomatoes', 'diced onions', 'cheddar cheese', 'reduced-fat sour cream', 'flour tortilla'],
     allergens: ['Gluten', 'Milk', 'Soy', 'Wheat'], nutrition: N(16, 14, 6, 52, 8, 4, 1160), vegetarian: false,
     customization: ['Swap beef for chicken or steak', 'Swap beef for black beans', 'Fresco style'],
+    extraFaqs: [
+      { question: 'How many calories are in a Burrito Supreme?', answer: 'A Burrito Supreme lists 390 calories.' },
+      { question: 'How much is a Burrito Supreme?', answer: 'A Burrito Supreme costs $4.79 to $5.99, as listed on tacobell.com on 26 November 2026. Prices vary by location.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: false,
     sourceUrl: 'https://www.tacobell.com/food/burritos/burrito-supreme', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-26', nutritionSourceUrl: 'https://nutritionix.com/taco-bell/menu/view-label/item/166727/notFromAllergenPage', nutritionVerificationDate: '2026-11-26',
   },
@@ -390,6 +429,10 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: ['seasoned beef', 'seasoned rice', 'three-cheese blend', 'nacho cheese sauce', 'reduced-fat sour cream', 'flour tortilla', 'grilled cheese coating'],
     allergens: ['Eggs', 'Gluten', 'Milk', 'Soy', 'Wheat'], nutrition: N(25, 36, 15, 68, 7, 4, 1480), vegetarian: false,
     customization: ['Add chipotle sauce', 'Swap beef for chicken'],
+    extraFaqs: [
+      { question: 'How many calories are in a Grilled Cheese Burrito?', answer: 'A Grilled Cheese Burrito lists 690 calories.' },
+      { question: 'How much is a Grilled Cheese Burrito?', answer: 'A Grilled Cheese Burrito costs $5.89 to $6.19, as listed on tacobell.com on 26 November 2026. Prices vary by location.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: false,
     sourceUrl: 'https://www.tacobell.com/food/burritos/grilled-cheese-burrito', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-26', nutritionSourceUrl: 'https://nutritionix.com/taco-bell/menu/view-label/item/277318/notFromAllergenPage', nutritionVerificationDate: '2026-11-26',
   },
@@ -499,6 +542,10 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: ['grilled chicken', 'three-cheese blend', 'creamy jalapeño sauce', 'flour tortilla'],
     allergens: ['Eggs', 'Gluten', 'Milk', 'Wheat'], nutrition: N(26, 23, 11, 44, 4, 3, 1240), vegetarian: false,
     customization: ['Add chipotle sauce', 'Swap chicken for steak'],
+    extraFaqs: [
+      { question: 'How many calories are in a Chicken Quesadilla?', answer: 'A Chicken Quesadilla lists 490 calories.' },
+      { question: 'How much is a Chicken Quesadilla?', answer: 'A Chicken Quesadilla costs $5.89 to $6.59, as listed on tacobell.com on 26 November 2026. Prices vary by location.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: false,
     sourceUrl: 'https://www.tacobell.com/food/quesadillas/chicken-quesadilla', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-26', nutritionSourceUrl: 'https://nutritionix.com/taco-bell/menu/view-label/item/166758/notFromAllergenPage', nutritionVerificationDate: '2026-11-26',
   },
@@ -548,6 +595,11 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: ['seasoned beef', 'refried beans', 'pizza sauce', 'three-cheese blend', 'diced tomatoes', 'fried flour tortillas'],
     allergens: ['Gluten', 'Milk', 'Soy', 'Wheat'], nutrition: N(19, 27, 8, 51, 8, 3, 1000), vegetarian: false,
     customization: ['Swap beef for black beans (Veggie Mexican Pizza)', 'Add jalapeños'],
+    extraFaqs: [
+      { question: 'How many calories are in a Mexican Pizza?', answer: 'A Mexican Pizza lists 530 calories.' },
+      { question: 'How much is a Mexican Pizza?', answer: 'A Mexican Pizza costs $5.89 to $6.49, as listed on tacobell.com on 26 November 2026. Prices vary by location.' },
+      { question: 'Is the Mexican Pizza vegetarian?', answer: 'No \u2014 the standard Mexican Pizza has seasoned beef. Swapping the beef for black beans (the Veggie Mexican Pizza) is a listed option.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: false,
     sourceUrl: 'https://www.tacobell.com/food/specialties/mexican-pizza', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-26', nutritionSourceUrl: 'https://nutritionix.com/taco-bell/menu/view-label/item/166804/notFromAllergenPage', nutritionVerificationDate: '2026-11-26',
   },
@@ -573,6 +625,10 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: ['seasoned beef', 'shredded lettuce', 'cheddar cheese', 'crunchy taco shell', 'flatbread', 'melted cheese', 'spicy ranch sauce'],
     allergens: ['Eggs', 'Gluten', 'Milk', 'Soy', 'Wheat'], nutrition: N(20, 26, 10, 44, 6, 4, 830), vegetarian: false,
     customization: ['Swap beef for black beans', 'Add chipotle sauce'],
+    extraFaqs: [
+      { question: 'How many calories are in a Cheesy Gordita Crunch?', answer: 'A Cheesy Gordita Crunch lists 480 to 500 calories.' },
+      { question: 'How much is a Cheesy Gordita Crunch?', answer: 'A Cheesy Gordita Crunch costs $4.79 to $5.79, as listed on tacobell.com on 26 November 2026. Prices vary by location.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: false,
     sourceUrl: 'https://www.tacobell.com/food/specialties/cheesy-gordita-crunch', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-26', nutritionSourceUrl: 'https://nutritionix.com/taco-bell/menu/view-label/item/354902/notFromAllergenPage', nutritionVerificationDate: '2026-11-26',
   },
@@ -598,6 +654,11 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: ['seasoned fries', 'nacho cheese sauce'],
     allergens: ['Gluten', 'Milk', 'Wheat'], nutrition: N(4, 21, 2, 36, 3, 1, 790), vegetarian: true,
     customization: ['Add jalapeños', 'Swap nacho cheese sauce for guacamole'],
+    extraFaqs: [
+      { question: 'How many calories are in Nacho Fries?', answer: 'Nacho Fries list 320 to 350 calories for a regular order.' },
+      { question: 'How much are Nacho Fries?', answer: 'Nacho Fries cost $2.49 to $2.89, as listed on tacobell.com on 26 November 2026. Prices vary by location.' },
+      { question: 'Are Nacho Fries vegetarian?', answer: 'Yes \u2014 Nacho Fries are seasoned fries with nacho cheese sauce, and are listed as vegetarian.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: false,
     sourceUrl: 'https://www.tacobell.com/food/deals-and-combos/nacho-fries', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-26', nutritionSourceUrl: 'https://nutritionix.com/taco-bell/menu/view-label/item/244268/notFromAllergenPage', nutritionVerificationDate: '2026-11-26',
   },
@@ -684,6 +745,11 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: ['seasoned beef', 'nacho cheese sauce', 'crunchy tostada shell', 'shredded lettuce', 'diced tomatoes', 'reduced-fat sour cream', 'flour tortilla'],
     allergens: ['Gluten', 'Milk', 'Soy', 'Wheat'], nutrition: N(15, 20, 7, 74, 6, 6, 1210), vegetarian: false,
     customization: ['Swap beef for black beans', 'Swap beef for chicken', 'Fresco style'],
+    extraFaqs: [
+      { question: 'How many calories are in a Crunchwrap Supreme?', answer: 'A Crunchwrap Supreme lists 530 calories for one crunchwrap.' },
+      { question: 'How much is a Crunchwrap Supreme?', answer: 'A Crunchwrap Supreme costs $6.59 to $6.99, as listed on tacobell.com on 26 November 2026. Prices vary by location.' },
+      { question: 'What is in a Crunchwrap Supreme?', answer: 'Seasoned beef, nacho cheese sauce, a crunchy tostada shell, shredded lettuce, diced tomatoes and reduced-fat sour cream, wrapped in a flour tortilla.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: false,
     sourceUrl: 'https://www.tacobell.com/food/specialties/crunchwrap-supreme', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-26', nutritionSourceUrl: 'https://nutritionix.com/taco-bell/menu/view-label/item/166771/notFromAllergenPage', nutritionVerificationDate: '2026-11-26',
   },
@@ -733,6 +799,10 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: ['seasoned beef', 'shredded lettuce', 'diced tomatoes', 'mozzarella, pepperjack and cheddar cheese blend', 'reduced-fat sour cream', 'fried flatbread shell'],
     allergens: ['Gluten', 'Milk', 'Soy', 'Wheat'], nutrition: N(12, 20, 5, 32, 4, 3, 570), vegetarian: false,
     customization: ['Swap beef for black beans', 'Swap beef for chicken', 'Fresco style'],
+    extraFaqs: [
+      { question: 'How many calories are in a Chalupa Supreme?', answer: 'A Chalupa Supreme lists 350 calories.' },
+      { question: 'How much is a Chalupa Supreme?', answer: 'A Chalupa Supreme costs $4.99 to $5.79, as listed on tacobell.com on 26 November 2026. Prices vary by location.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: false,
     sourceUrl: 'https://www.tacobell.com/food/specialties/chalupa-supreme', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-26', nutritionSourceUrl: 'https://nutritionix.com/taco-bell/menu/view-label/item/166739/notFromAllergenPage', nutritionVerificationDate: '2026-11-26',
   },
@@ -782,6 +852,10 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: ['tortilla chips', 'seasoned beef', 'refried beans', 'nacho cheese sauce', 'reduced-fat sour cream', 'diced tomatoes', 'guacamole'],
     allergens: ['Gluten', 'Milk', 'Soy'], nutrition: N(17, 38, 6, 81, 13, 4, 1180), vegetarian: false,
     customization: ['Swap beef for chicken or steak', 'Swap beef for black beans', 'Fresco style'],
+    extraFaqs: [
+      { question: 'How many calories are in Nachos BellGrande?', answer: 'Nachos BellGrande lists 730 calories for one basket.' },
+      { question: 'How much is Nachos BellGrande?', answer: 'Nachos BellGrande costs $6.79 to $6.99, as listed on tacobell.com on 26 November 2026. Prices vary by location.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: false,
     sourceUrl: 'https://www.tacobell.com/food/nachos/nachos-bellgrande', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-26', nutritionSourceUrl: 'https://nutritionix.com/taco-bell/menu/view-label/item/354931/notFromAllergenPage', nutritionVerificationDate: '2026-11-26',
   },
@@ -1109,6 +1183,10 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: ['Fritos corn chips', 'Flamin\u2019 Hot seasoning'],
     allergens: [], nutrition: N(), vegetarian: false,
     customization: [],
+    extraFaqs: [
+      { question: 'How much is Fritos Flamin\u2019 Hot?', answer: 'Fritos Flamin\u2019 Hot costs $0.50, as listed on tacobell.com on 26 November 2026. Prices vary by location.' },
+      { question: 'How many calories are in Fritos Flamin\u2019 Hot?', answer: 'Fritos Flamin\u2019 Hot lists 80 calories for one order.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: true,
     sourceUrl: 'https://www.tacobell.com/food/sides/fritos-flamin-hot', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-26',
   },
@@ -1122,6 +1200,11 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: ['fried dough twists', 'cinnamon sugar'],
     allergens: ['Gluten', 'Wheat'], nutrition: N(2, 6, 0, 27, null, 11, 150), vegetarian: true,
     customization: [],
+    extraFaqs: [
+      { question: 'How many calories are in Cinnamon Twists?', answer: 'Cinnamon Twists list 170 calories for one order.' },
+      { question: 'How much are Cinnamon Twists?', answer: 'Cinnamon Twists cost $1.59 to $1.89, as listed on tacobell.com on 26 November 2026. Prices vary by location.' },
+      { question: 'Are Cinnamon Twists vegetarian?', answer: 'Yes \u2014 Cinnamon Twists are fried dough twists with cinnamon sugar, and are listed as vegetarian.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: false,
     sourceUrl: 'https://www.tacobell.com/food/sweets/cinnamon-twists', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-26', nutritionSourceUrl: 'https://nutritionix.com/taco-bell/menu/view-label/item/166768/notFromAllergenPage', nutritionVerificationDate: '2026-11-26',
   },
@@ -1183,6 +1266,10 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: ['carbonated water', 'sugar', 'natural flavors'],
     allergens: [], nutrition: N(0, 0, 0, 74, 0, 74, 80), vegetarian: true,
     customization: ['Make it a Freeze', 'Make it a dirty soda'],
+    extraFaqs: [
+      { question: 'How many calories are in a Baja Blast?', answer: 'A medium MTN DEW Baja Blast (20 fl oz) lists 280 calories. Calories vary by size.' },
+      { question: 'How much is a Baja Blast?', answer: 'A Baja Blast costs $2.69 to $3.29, as listed on tacobell.com on 26 November 2026. Prices vary by location.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: false,
     sourceUrl: 'https://www.tacobell.com/food/drinks/mtn-dew-baja-blast', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-26', nutritionSourceUrl: 'https://nutritionix.com/taco-bell/menu/view-label/ingredient/33467/notFromAllergenPage', nutritionVerificationDate: '2026-11-26',
   },
@@ -1207,6 +1294,10 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: ['carbonated water', 'sugar', 'natural flavors', 'ice'],
     allergens: [], nutrition: N(0, 0, 0, 51, 0, 51, 55), vegetarian: true,
     customization: [],
+    extraFaqs: [
+      { question: 'How many calories are in a Baja Blast Freeze?', answer: 'A regular MTN DEW Baja Blast Freeze lists 190 calories. Calories vary by size.' },
+      { question: 'How much is a Baja Blast Freeze?', answer: 'A Baja Blast Freeze costs $3.89 to $4.39, as listed on tacobell.com on 26 November 2026. Prices vary by location.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: false,
     sourceUrl: 'https://www.tacobell.com/food/drinks/mountain-dew-baja-blast-freeze', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-26', nutritionSourceUrl: 'https://nutritionix.com/taco-bell/menu/view-label/item/195504/notFromAllergenPage', nutritionVerificationDate: '2026-11-26',
   },
@@ -1475,6 +1566,9 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: [],
     allergens: [], nutrition: N(0, 0, 0, 0, 0, 0, 105), vegetarian: true,
     customization: [],
+    extraFaqs: [
+      { question: 'Does Taco Bell have Pepsi Zero Sugar?', answer: 'Yes. Pepsi Zero Sugar is on the Taco Bell drinks menu as a fountain drink. A medium costs $2.69 and lists 0 calories. Diet Pepsi also lists 0 calories, and MTN DEW Baja Blast Zero Sugar lists 15 calories.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: true,
     sourceUrl: 'https://www.tacobell.com/food/drinks/pepsi-zero-sugar', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-26', nutritionSourceUrl: 'https://nutritionix.com/taco-bell/menu/view-label/ingredient/33712/notFromAllergenPage', nutritionVerificationDate: '2026-11-26',
   },
@@ -1718,6 +1812,10 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: ['three-cheese blend', 'flour tortilla'],
     allergens: ['Gluten', 'Milk', 'Wheat'], nutrition: N(8, 8, 5, 18, 1, 1, 420), vegetarian: true,
     customization: ['Add creamy jalapeño sauce'],
+    extraFaqs: [
+      { question: 'How many calories are in a Cheesy Roll Up?', answer: 'A Cheesy Roll Up lists 170 to 180 calories.' },
+      { question: 'How much is a Cheesy Roll Up?', answer: 'A Cheesy Roll Up costs $1.39 to $1.79, as listed on tacobell.com on 26 November 2026. Prices vary by location.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: false,
     sourceUrl: 'https://www.tacobell.com/food/specialties/cheesy-roll-up', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-26', nutritionSourceUrl: 'https://nutritionix.com/taco-bell/menu/view-label/item/288830/notFromAllergenPage', nutritionVerificationDate: '2026-11-26',
   },
@@ -2132,6 +2230,10 @@ export const MENU_ITEMS: MenuItem[] = [
     ingredients: ['12 soft tacos'],
     allergens: [], nutrition: N(), vegetarian: false,
     customization: [],
+    extraFaqs: [
+      { question: 'How much is a Soft Taco Party Pack?', answer: 'A Soft Taco Party Pack costs $20.99 to $24.99, as listed on tacobell.com on 26 November 2026. Prices vary by location.' },
+      { question: 'How many calories are in a Soft Taco Party Pack?', answer: 'The pack lists 180 calories per taco, for 12 soft tacos.' },
+    ],
     availability: STD, isLimitedTime: false, isNew: false,
     sourceUrl: 'https://www.tacobell.com/food/party-packs/soft-taco-party-pack', sourceType: 'official', verificationDate: '2026-11-26', lastUpdated: '2026-11-20',
   },

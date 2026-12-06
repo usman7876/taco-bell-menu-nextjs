@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/data/menu";
+import { UK_CATEGORIES } from "@/lib/data/menu-uk";
 
 export default function Footer() {
   return (
@@ -8,9 +9,15 @@ export default function Footer() {
         <div>
           <p className="text-lg font-extrabold text-[#5E2B97]">Taco Bell Menu</p>
           <p className="mt-2 text-sm text-[#6B6259]">
-            An independent reference guide to the Taco Bell menu in the United States — reference
-            prices, calories, nutrition, allergens and vegetarian options. Not affiliated with
-            Taco Bell Corp. or Yum! Brands. Prices vary by location; always check in store.
+            An independent reference guide to the Taco Bell menu in the United States and the
+            United Kingdom — reference prices, calories, nutrition, allergens and vegetarian
+            options. Not affiliated with Taco Bell Corp. or Yum! Brands. Prices vary by location;
+            always check in store.
+          </p>
+          <p className="mt-3 text-sm text-[#6B6259]">
+            <Link href="/uk" className="font-semibold text-[#5E2B97] hover:underline">UK menu →</Link>
+            {" · "}
+            <Link href="/uk/menu" className="font-semibold text-[#5E2B97] hover:underline">Full UK menu →</Link>
           </p>
         </div>
         <div>
@@ -26,6 +33,14 @@ export default function Footer() {
             <li><Link href="/us/meal-builder" className="hover:text-[#5E2B97] hover:underline">Meal Builder</Link></li>
             <li><Link href="/us/changes" className="hover:text-[#5E2B97] hover:underline">What Changed</Link></li>
             <li><Link href="/us/country" className="hover:text-[#5E2B97] hover:underline">Country Selection</Link></li>
+            <li><Link href="/uk" className="hover:text-[#5E2B97] hover:underline">UK Menu</Link></li>
+            <li><Link href="/uk/menu" className="hover:text-[#5E2B97] hover:underline">Full UK Menu</Link></li>
+            {UK_CATEGORIES.slice(0, 5).map((c) => (
+              <li key={c.slug}>
+                <Link href={`/uk/menu/${c.slug}`} className="hover:text-[#5E2B97] hover:underline">UK: {c.name}</Link>
+              </li>
+            ))}
+            <li><Link href="/uk/menu" className="font-semibold text-[#5E2B97] hover:underline">All {UK_CATEGORIES.length} UK categories →</Link></li>
             {CATEGORIES.slice(0, 5).map((c) => (
               <li key={c.slug}>
                 <Link href={`/us/menu/${c.slug}`} className="hover:text-[#5E2B97] hover:underline">{c.name}</Link>

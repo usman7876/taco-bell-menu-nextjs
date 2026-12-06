@@ -1,0 +1,91 @@
+# AdSense — how to activate ads on this site
+
+This site has **no ads today** and **no AdSense account connected**. The ad
+slots are already built into the pages, but they show nothing and load no ad
+code until the steps below are done. Nothing on the site changes for visitors
+until then.
+
+## What is already in place
+
+- `components/AdSlot.tsx` — one reusable ad slot component. It reads the
+  publisher ID from `lib/site.ts` and takes its ad-unit (slot) ID as a prop.
+- One slot on each of three page types, and nowhere else:
+  - Homepage (`app/us/page.tsx`) — after the "Taco Bell menu at a glance"
+    block, before the category tiles.
+  - Category pages (`app/us/menu/[category]/page.tsx`) — after the answer
+    table, before the item cards.
+  - Item pages (`app/us/item/[slug]/page.tsx`) — after the main content
+    (nutrition, allergens, customization, sources, FAQ), before
+    "Related items".
+- `public/ads.txt` — currently contains only a comment. The real
+  authorized-seller line is added after approval (see below).
+
+## Step 1 — Get approved by AdSense
+
+Apply at [Google AdSense](https://www.google.com/adsense/) with the live
+site. Wait for approval before doing anything else on this page.
+
+## Step 2 — Add the publisher ID and slot IDs in Vercel
+
+In the Vercel dashboard, open this project → Settings → Environment
+Variables, and add these four variables (Production scope):
+
+| Variable | Where it comes from |
+| --- | --- |
+| `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID` | AdSense → Account → Account information → Publisher ID. It looks like `ca-pub-XXXXXXXXXXXXXXXX`. The `ca-pub-` prefix may be left off; the site adds it automatically. |
+| `NEXT_PUBLIC_ADSENSE_SLOT_HOME` | AdSense → Ads → Ad units → create one ad unit for the homepage, copy its "Ad unit ID" (a number like `1234567890`). |
+| `NEXT_PUBLIC_ADSENSE_SLOT_CATEGORY` | Same, one ad unit for category pages. |
+| `NEXT_PUBLIC_ADSENSE_SLOT_ITEM` | Same, one ad unit for item pages. |
+
+Then redeploy the site (Vercel → Deployments → Redeploy). Environment
+variables only take effect on a new deployment — changing them alone does
+not update the live site.
+
+No code changes are needed: the component reads these variables and the
+AdSense script is loaded automatically once the publisher ID is set.
+
+## Step 3 — Add the ads.txt line
+
+After approval, AdSense shows the site's authorized-seller line under
+Account → Account information. Open `public/ads.txt`, and add that line —
+it looks like this (replace `pub-XXXXXXXXXXXXXXXX` with the real publisher
+ID from the account; never invent or guess one):
+
+```
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+```
+
+Then deploy. AdSense checks `https://<your-domain>/ads.txt` and marks the
+site as authorized once the line matches the account.
+
+## How to check it worked
+
+1. Open the homepage, a category page, and an item page.
+2. Ads should appear in the reserved space on each page (one ad per page).
+   AdSense can take some time to start serving ads after setup, so an empty
+   space on the first check does not necessarily mean something is broken.
+3. In the browser, open View Source and confirm the AdSense script
+   (`pagead2.googlesyndication.com/pagead/js/adsbygoogle.js`) is loaded —
+   it is only loaded once a publisher ID is configured.
+
+## How it behaves while ads are off
+
+- No publisher ID configured → the slot renders an empty reserved space
+  with no box, border, background, text, or "Advertisement" label. Nothing
+  visible, no ad code loaded, no third-party requests.
+- The reserved space is `min-height: 100px` on mobile and `250px` on
+  desktop, so when ads are switched on later the ad fills space that is
+  already there instead of pushing the page content down. While ads are
+  off, that space is blank vertical whitespace between sections. A
+  responsive ad can still end up taller than the reserved height, so a
+  small shift on activation is possible, but the common case is covered.
+
+## Rules for this site
+
+- Never invent a publisher ID, slot ID, account detail, or date. Every ID
+  comes from the real AdSense account.
+- One ad slot per page type only. No popups, no sticky ads, no
+  interstitials, no ads above a page's main heading.
+- AdSense approval is a separate step from the site itself: adding the IDs
+  above does not make the site approved, and ads will not serve until
+  Google approves the site.

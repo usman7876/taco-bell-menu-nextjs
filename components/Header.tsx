@@ -11,19 +11,23 @@ const NAV = [
   { href: "/us/deals", label: "Deals & Value" },
   { href: "/us/nutrition", label: "Nutrition" },
   { href: "/us/compare", label: "Compare" },
+  { href: "/uk", label: "UK Menu" },
   { href: "/us/country", label: "Countries" },
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  // The logo badge and link follow the country the visitor is browsing:
+  // "UK" on /uk pages, "US" everywhere else.
+  const isUk = pathname?.startsWith("/uk") ?? false;
 
   return (
     <header className="sticky top-0 z-30 border-b border-[#E7DED2] bg-white">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3">
-        <Link href="/us" className="flex items-baseline gap-2" aria-label="Taco Bell Menu — US homepage">
+        <Link href={isUk ? "/uk" : "/us"} className="flex items-baseline gap-2" aria-label={isUk ? "Taco Bell Menu — UK homepage" : "Taco Bell Menu — US homepage"}>
           <span className="text-2xl font-extrabold tracking-tight text-[#5E2B97]">Taco Bell Menu</span>
-          <span className="rounded-sm bg-[#F3EEFB] px-1.5 py-0.5 text-xs font-bold text-[#5E2B97]">US</span>
+          <span className="rounded-sm bg-[#F3EEFB] px-1.5 py-0.5 text-xs font-bold text-[#5E2B97]">{isUk ? "UK" : "US"}</span>
         </Link>
         <div className="order-3 w-full sm:order-none sm:w-auto sm:min-w-56 sm:flex-1">
           <SearchBox />

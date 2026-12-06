@@ -8,6 +8,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import CategoryAnswerTable from "@/components/CategoryAnswerTable";
 import MenuBrowser from "@/components/MenuBrowser";
 import { ReviewedBy } from "@/components/AuthorBox";
+import AdSlot from "@/components/AdSlot";
+import { ADSENSE_SLOTS } from "@/lib/site";
 
 export async function generateStaticParams() {
   return CATEGORIES.map((c) => ({ category: c.slug }));
@@ -180,6 +182,11 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           <CategoryAnswerTable items={items} categoryName={cat.name} lastVerified={updated} />
         </div>
       </section>
+
+      {/* AdSense slot (category page) — one slot only, after the answer
+          table and before the item cards. Renders nothing visible until a
+          publisher ID and slot ID are configured; see ADSENSE.md. */}
+      <AdSlot slotId={ADSENSE_SLOTS.category} className="mt-8" />
 
       <h2 className="sr-only">{cat.name} items</h2>
       <div className="mt-8">

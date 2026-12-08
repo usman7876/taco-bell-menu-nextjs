@@ -19,7 +19,7 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  verification: { google: "vTvsFSUHPkhPxNjtTIiolomRN100Wr9e48qAsvNhjFU" },
+    verification: { google: ["vTvsFSUHPkhPxNjtTIiolomRN100Wr9e48qAsvNhjFU", "WOHXy9scvDeF-D14mTV16ySdTi2-pNSa1MLlbWaOaFQ"] },
   title: { default: SITE_NAME, template: "%s | Taco Bell Menu" },
   description: SITE_DESCRIPTION,
   openGraph: {

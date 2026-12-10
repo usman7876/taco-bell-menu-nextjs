@@ -238,6 +238,26 @@ export const KEYWORD_MAP: KeywordMapping[] = [
     canonicalPath: "/us/changes",
     note: "Owned by the changes log (2026-11-26): a dated list of every change to this site, with sources.",
   },
+  {
+    keyword: "Taco Bell vs Chipotle",
+    canonicalPath: "/us/vs-chipotle",
+    note: "Owned by the comparison page (2026-12-11): verified prices and preset-build calories from both chains; Chipotle publishes no national prices.",
+  },
+  {
+    keyword: "Taco Bell Halal",
+    canonicalPath: "/us/halal",
+    note: "Owned by the halal page (2026-12-11): no halal certification is published for the US menu, so the page is a not-verified answer plus vegetarian ordering guidance.",
+  },
+  {
+    keyword: "Taco Bell Keto Menu",
+    canonicalPath: "/us/keto",
+    note: "Owned by the keto page (2026-12-11): dishes ranked by verified carbs, lowest first; no dish is called keto.",
+  },
+  {
+    keyword: "Taco Bell Discontinued Items",
+    canonicalPath: "/us/discontinued",
+    note: "Owned by the discontinued page (2026-12-11): items absent from the official menu in our own checks of 20 and 26 Nov and 1 Dec 2026; no discontinuation announcement is claimed.",
+  },
 ];
 
 // Product-level guidance: individual dishes own "[Item name] Taco Bell

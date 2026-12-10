@@ -72,7 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/us/kids-menu", lastModified: "2026-12-01" },
     { path: "/us/meal-deals-under-10-dollars", lastModified: "2026-12-01" },
     { path: "/us/lowest-sodium", lastModified: "2026-11-26" },
-    { path: "/us/guides", lastModified: "2026-11-27" },
+    { path: "/us/guides", lastModified: "2026-12-11" },
     { path: "/us/hours", lastModified: "2026-11-26" },
     { path: "/us/delivery", lastModified: "2026-11-26" },
     { path: "/us/vegan-guide", lastModified: "2026-11-26" },
@@ -80,6 +80,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Phase 7 pages (added 2026-11-26): meal builder and changes log.
     { path: "/us/meal-builder", lastModified: "2026-11-26" },
     { path: "/us/changes", lastModified: "2026-11-27" },
+    // Informational pages (added 2026-12-11): vs-chipotle, halal, keto, discontinued.
+    { path: "/us/vs-chipotle", lastModified: "2026-12-11" },
+    { path: "/us/halal", lastModified: "2026-12-11" },
+    { path: "/us/keto", lastModified: "2026-12-11" },
+    { path: "/us/discontinued", lastModified: "2026-12-11" },
     // Country chooser: a real indexed page (added to the sitemap
     // 27 Nov 2026 — it had been left out). /us/compare stays out: it
     // is noindex, so it must not appear in the sitemap.

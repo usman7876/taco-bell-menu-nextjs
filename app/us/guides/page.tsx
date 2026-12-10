@@ -73,6 +73,11 @@ const GUIDES: Array<{ href: string; title: string; description: string }> = [
     title: "Meal builder: build a meal for your budget",
     description: "Type an amount in dollars and see main + side + drink combos that fit, with the arithmetic shown.",
   },
+  {
+    href: "/us/keto",
+    title: "Keto: lowest-carb options",
+    description: "Dishes ranked by verified carbs, lowest first — no dish is called keto.",
+  },
 ];
 
 const TOOLS: Array<{ href: string; title: string; description: string }> = [
@@ -105,6 +110,21 @@ const TOOLS: Array<{ href: string; title: string; description: string }> = [
     href: "/us/changes",
     title: "What changed on this site",
     description: "A dated log of every change: new dishes, corrected prices and calories, and new pages.",
+  },
+  {
+    href: "/us/vs-chipotle",
+    title: "Taco Bell vs Chipotle",
+    description: "Prices, calories and value compared from verified data — Chipotle publishes no national prices.",
+  },
+  {
+    href: "/us/halal",
+    title: "Is Taco Bell halal?",
+    description: "No halal certification is published for the US menu. What that means and what to order instead.",
+  },
+  {
+    href: "/us/discontinued",
+    title: "Discontinued items",
+    description: "What left the menu, from our own checks of tacobell.com — no rumours, no announcements claimed.",
   },
 ];
 

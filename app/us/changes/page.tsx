@@ -31,6 +31,14 @@ interface ChangeEntry {
 
 const CHANGES: ChangeEntry[] = [
   {
+    date: "2026-12-11",
+    title: "Editor byline updated to the guide team",
+    details:
+      "The “Reviewed by” line and the editor box now name the Taco Bell Menu Guide team instead of an individual editor, at the site owner's request. The checking process itself is unchanged: menu data is still checked against Taco Bell's own published sources before prices, calories and allergen notes are published. The About page's structured data was updated to match, from a person to the guide as an organisation.",
+    links: [{ href: "/about", label: "About this guide" }],
+    source: "Site owner instruction, 11 December 2026.",
+  },
+  {
     date: "2026-11-27",
     title: "Final audit: FAQs added to seven pages, menu counts explained, one log correction",
     details:
@@ -121,7 +129,7 @@ const CHANGES: ChangeEntry[] = [
     date: "2026-11-26",
     title: "Phase 5: editor box, trust pages filled, source links on category pages",
     details:
-      "Added the editor box (“Reviewed by Muhammad Usman Ali”) to the homepage, category pages and dish pages. Filled the About, Contact, Privacy, Terms, Disclaimer, Editorial Policy and Data Accuracy pages with real details about this site instead of placeholder text. Added source links to category pages so visitors can check the figures against Taco Bell's own pages.",
+      "Added the editor box (a “Reviewed by” line) to the homepage, category pages and dish pages. Filled the About, Contact, Privacy, Terms, Disclaimer, Editorial Policy and Data Accuracy pages with real details about this site instead of placeholder text. Added source links to category pages so visitors can check the figures against Taco Bell's own pages.",
     source: "components/AuthorBox.tsx and the trust pages under app/, 26 November 2026.",
   },
   {

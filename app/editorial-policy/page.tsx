@@ -24,10 +24,10 @@ export default function EditorialPolicyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Editorial Policy" }]} />
       <h1 className="text-3xl font-extrabold tracking-tight text-neutral-900">Editorial Policy</h1>
-      <p className="mt-2 text-sm text-neutral-500">Last updated: 4 December 2026</p>
+      <p className="mt-2 text-sm text-neutral-500">Last updated: 11 December 2026</p>
       <p className="mt-2 text-sm text-neutral-700">
-        Reviewed by <span className="font-semibold text-neutral-900">{EDITOR_NAME}</span>, owner and
-        editor of this independent menu guide.
+        Reviewed by <span className="font-semibold text-neutral-900">{EDITOR_NAME}</span>, the
+        editors of this independent menu guide.
       </p>
 
       <p className="mt-6">

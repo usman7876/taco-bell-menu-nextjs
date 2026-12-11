@@ -23,8 +23,8 @@ export const SITE_LAST_UPDATED = "Not verified";
  * credentials or photo are claimed for him: he owns and edits the site
  * and reviews the data.
  */
-export const EDITOR_NAME = "Muhammad Usman Ali";
-export const EDITOR_ROLE = "Owner and editor of this independent menu guide";
+export const EDITOR_NAME = "Taco Bell Menu Guide Team";
+export const EDITOR_ROLE = "Editors of this independent menu guide";
 
 /**
  * Google AdSense (see ADSENSE.md in the project root).

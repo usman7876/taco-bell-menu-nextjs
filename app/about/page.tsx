@@ -28,13 +28,12 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
 
 // The named editor. Only what is true is stated: he owns and edits the
 // site and reviews its data. No biography, credentials or photo are claimed.
-const personJsonLd = {
+const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Muhammad Usman Ali",
-  jobTitle: "Owner and editor",
+  "@type": "Organization",
+  name: "Taco Bell Menu Guide",
   description:
-    "Owner and editor of Taco Bell Menu Guide, an independent menu guide. He checks the menu data against Taco Bell's own published sources and reviews prices, calories and allergen notes before they are published.",
+    "Taco Bell Menu Guide is an independent menu guide. Its team checks the menu data against Taco Bell's own published sources and reviews prices, calories and allergen notes before they are published.",
 };
 
 export default function AboutPage() {
@@ -50,7 +49,7 @@ export default function AboutPage() {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
       />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "About Us" }]} />
       <h1 className="text-3xl font-extrabold tracking-tight text-neutral-900">

@@ -203,7 +203,7 @@ export default function ChangesPage() {
         noted. Nothing here is guessed: if a change cannot be verified, it is not listed.
       </p>
       <p className="mt-2 text-sm text-[#6B6259]">
-        Last updated: {formatDate("2026-11-27")}
+        Last updated: {formatDate("2026-12-11")}
       </p>
 
       <ol className="mt-8 space-y-6">

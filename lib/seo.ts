@@ -542,8 +542,11 @@ export function buildFaqJsonLd(faqs: FaqEntry[]): Record<string, unknown> {
  * unverified — a price with only a calorie range, a calorie figure with
  * no verified price, or neither — the item page gets NO MenuItem block
  * at all: a range or a "Not verified" value must never go into schema.
- * The price is the verified reference range (lowPrice/highPrice in USD);
- * calories are the single verified figure, as "530 calories".
+ * Calories are the single verified figure, as "530 calories".
+ *
+ * No "offers" block: this site sells nothing and takes no orders, so an
+ * Offer with prices would falsely imply commerce. Reference prices stay
+ * visible on the page itself, labelled as varying by location.
  */
 export function buildMenuItemJsonLd(item: MenuItem): Record<string, unknown> {
   return {
@@ -553,12 +556,6 @@ export function buildMenuItemJsonLd(item: MenuItem): Record<string, unknown> {
     description: item.description,
     image: absoluteUrl(`/images/items/${canonicalSlug(item)}.jpg`),
     url: absoluteUrl(`/us/item/${canonicalSlug(item)}`),
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "USD",
-      lowPrice: item.priceMin,
-      highPrice: item.priceMax,
-    },
     nutrition: {
       "@type": "NutritionInformation",
       calories: `${item.calories} calories`,
@@ -605,8 +602,8 @@ export function ukItemMetaDescription(item: UKMenuItem, qualifier?: string): str
 /**
  * MenuItem structured data for a UK item page. Same rule as the US
  * version: only call when BOTH the price and a single calorie figure are
- * verified. UK pages have no item photos, so there is no image field;
- * the price is in GBP and the URL is the /uk/item/ page.
+ * verified. UK pages have no item photos, so there is no image field.
+ * No "offers" block, same as the US version: the site sells nothing.
  */
 export function buildUKMenuItemJsonLd(item: UKMenuItem): Record<string, unknown> {
   return {
@@ -615,12 +612,6 @@ export function buildUKMenuItemJsonLd(item: UKMenuItem): Record<string, unknown>
     name: item.name,
     description: item.description,
     url: absoluteUrl(`/uk/item/${ukCanonicalSlug(item)}`),
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "GBP",
-      lowPrice: item.priceMin,
-      highPrice: item.priceMax,
-    },
     nutrition: {
       "@type": "NutritionInformation",
       calories: `${item.calories} calories`,

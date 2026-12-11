@@ -19,10 +19,10 @@ export function AuthorBox() {
       <p className="mt-3 text-lg font-extrabold text-[#5E2B97]">{EDITOR_NAME}</p>
       <p className="mt-1 text-sm font-semibold text-neutral-900">{EDITOR_ROLE}</p>
       <p className="mt-3 leading-relaxed text-neutral-700">
-        Muhammad Usman Ali owns and edits Taco Bell Menu Guide. He checks the menu data against
-        Taco Bell&apos;s own published sources, reviews prices, calories and allergen notes before
-        they are published, and corrects them when the official sources change. He is not employed
-        by Taco Bell and has no connection to Taco Bell Corp. or Yum! Brands.
+        The Taco Bell Menu Guide team checks the menu data against Taco Bell&apos;s own published
+        sources, reviews prices, calories and allergen notes before they are published, and
+        corrects them when the official sources change. The team is not employed by Taco Bell and
+        has no connection to Taco Bell Corp. or Yum! Brands.
       </p>
       <p className="mt-3 text-sm leading-relaxed text-neutral-700">
         <Link href="/editorial-policy" className="font-medium text-[#5E2B97] hover:underline">

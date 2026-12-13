@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { MENU_ITEMS, CATEGORIES, getItemsByCategory } from "@/lib/data/menu";
+import { VS_PAIRS } from "@/lib/vs-pairs";
 import { UK_MENU_ITEMS, UK_CATEGORIES, getUKItemsByCategory } from "@/lib/data/menu-uk";
 import { latestVerified } from "@/lib/format";
 import { SITE_URL } from "@/lib/site";
@@ -72,7 +73,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/us/kids-menu", lastModified: "2026-12-01" },
     { path: "/us/meal-deals-under-10-dollars", lastModified: "2026-12-01" },
     { path: "/us/lowest-sodium", lastModified: "2026-11-26" },
-    { path: "/us/guides", lastModified: "2026-12-11" },
+    { path: "/us/guides", lastModified: "2026-12-13" },
     { path: "/us/hours", lastModified: "2026-11-26" },
     { path: "/us/delivery", lastModified: "2026-11-26" },
     { path: "/us/vegan-guide", lastModified: "2026-11-26" },
@@ -85,6 +86,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/us/halal", lastModified: "2026-12-11" },
     { path: "/us/keto", lastModified: "2026-12-11" },
     { path: "/us/discontinued", lastModified: "2026-12-11" },
+    // Batch 1A page expansion (added 2026-12-12): dairy-free and
+    // high-protein-low-calorie guides; the 10 item-vs-item pages are
+    // appended from VS_PAIRS below. /us/compare (the tool) stays out:
+    // it is noindex. The pair pages under it are indexable.
+    { path: "/us/dairy-free", lastModified: "2026-12-12" },
+    { path: "/us/high-protein-low-calorie", lastModified: "2026-12-12" },
+    // Batch 2 page expansion (added 2026-12-13): sauces, catering,
+    // highest-calorie and most-sodium guides, plus the two UK guides.
+    { path: "/us/sauces", lastModified: "2026-12-13" },
+    { path: "/us/catering", lastModified: "2026-12-13" },
+    { path: "/us/highest-calorie", lastModified: "2026-12-13" },
+    { path: "/us/most-sodium", lastModified: "2026-12-13" },
+    { path: "/uk/vegan-guide", lastModified: "2026-12-13" },
+    { path: "/uk/prices-explained", lastModified: "2026-12-13" },
+    // Batch 3 page expansion (added 2026-12-13): rewards and gift-card
+    // explainers, new-items tracker, allergen finder tool; the 10 new
+    // item-vs-item pages are appended from VS_PAIRS below.
+    { path: "/us/rewards", lastModified: "2026-12-13" },
+    { path: "/us/gift-cards", lastModified: "2026-12-13" },
+    { path: "/us/new-items", lastModified: "2026-12-13" },
+    { path: "/us/allergen-finder", lastModified: "2026-12-13" },
     // Country chooser: a real indexed page (added to the sitemap
     // 27 Nov 2026 — it had been left out). /us/compare stays out: it
     // is noindex, so it must not appear in the sitemap.
@@ -124,6 +146,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...UK_MENU_ITEMS.map((item) => ({
       url: `${SITE_URL}/uk/item/${item.slug}`,
       lastModified: item.lastUpdated ? item.lastUpdated : "2026-11-30",
+    })),
+    // Item-vs-item comparison pages (Batch 1A 2026-12-12, Batch 3
+    // 2026-12-13). Each pair carries its own added date.
+    ...VS_PAIRS.map((p) => ({
+      url: `${SITE_URL}/us/compare/${p.pair}`,
+      lastModified: p.added,
     })),
   ];
 }

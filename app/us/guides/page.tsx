@@ -78,6 +78,36 @@ const GUIDES: Array<{ href: string; title: string; description: string }> = [
     title: "Keto: lowest-carb options",
     description: "Dishes ranked by verified carbs, lowest first — no dish is called keto.",
   },
+  {
+    href: "/us/dairy-free",
+    title: "Dairy-free options",
+    description: "Dishes whose verified allergen list contains no Milk — an honestly short list, and what it means.",
+  },
+  {
+    href: "/us/high-protein-low-calorie",
+    title: "High-protein, low-calorie",
+    description: "Dishes ranked by protein per 100 calories, from verified protein and calorie figures.",
+  },
+  {
+    href: "/us/sauces",
+    title: "Sauces: the full list",
+    description: "All 18 sauces, dips and packets ranked by calories — 5 free packets at 0 calories, paid add-ons from $0.29.",
+  },
+  {
+    href: "/us/catering",
+    title: "Catering & party packs",
+    description: "No national catering menu exists. All 12 party packs and group meals with reference prices and per-taco costs.",
+  },
+  {
+    href: "/us/highest-calorie",
+    title: "Highest-calorie items",
+    description: "Every dish with a verified calorie figure ranked highest first — 107 dishes.",
+  },
+  {
+    href: "/us/most-sodium",
+    title: "Most sodium",
+    description: "Dishes ranked by verified sodium, highest first — sodium verified for 98 of 152 dishes.",
+  },
 ];
 
 const TOOLS: Array<{ href: string; title: string; description: string }> = [
@@ -125,6 +155,26 @@ const TOOLS: Array<{ href: string; title: string; description: string }> = [
     href: "/us/discontinued",
     title: "Discontinued items",
     description: "What left the menu, from our own checks of tacobell.com — no rumours, no announcements claimed.",
+  },
+  {
+    href: "/us/allergen-finder",
+    title: "Allergen finder",
+    description: "Pick an allergen and see which dishes have a verified allergen list without it — unverified dishes are never shown as safe.",
+  },
+  {
+    href: "/us/new-items",
+    title: "New items tracker",
+    description: "What appeared on the official menu between our dated checks — and what quietly left, with exact dates.",
+  },
+  {
+    href: "/us/rewards",
+    title: "Taco Bell Rewards explained",
+    description: "Hot and Fire! tiers, 10–11 points per dollar, a free item every 250 points, and when points expire.",
+  },
+  {
+    href: "/us/gift-cards",
+    title: "Gift cards explained",
+    description: "Where Taco Bell gift cards and eGift cards are sold, minimums, where each kind works, and how to check a balance.",
   },
 ];
 

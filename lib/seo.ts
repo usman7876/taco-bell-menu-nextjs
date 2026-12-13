@@ -258,6 +258,41 @@ export const KEYWORD_MAP: KeywordMapping[] = [
     canonicalPath: "/us/discontinued",
     note: "Owned by the discontinued page (2026-12-11): items absent from the official menu in our own checks of 20 and 26 Nov and 1 Dec 2026; no discontinuation announcement is claimed.",
   },
+  {
+    keyword: "Taco Bell Dairy Free",
+    canonicalPath: "/us/dairy-free",
+    note: "Owned by the dairy-free guide (2026-12-12): dishes whose verified allergen list contains no Milk. The list is honestly short — Milk is in almost every verified allergen list — and absence from it means not verified, never confirmed dairy.",
+  },
+  {
+    keyword: "High Protein Low Calorie Taco Bell",
+    canonicalPath: "/us/high-protein-low-calorie",
+    note: "Owned by the protein-density ranking (2026-12-12): verified protein per 100 verified calories. Distinct from 'Taco Bell Highest Protein' (protein per dollar) so the two rankings do not compete.",
+  },
+  {
+    keyword: "Taco Bell Item Comparisons",
+    canonicalPath: "/us/guides",
+    note: "Cluster entry for the item-vs-item pages under /us/compare/<a>-vs-<b> (Batch 1A, 2026-12-12). Each pair page owns its own '[item] vs [item]' query through its title; this entry records the cluster so no category or guide page targets a pair query. The compare tool at /us/compare stays noindex.",
+  },
+  {
+    keyword: "Taco Bell Rewards",
+    canonicalPath: "/us/rewards",
+    note: "Owned by the rewards explainer (2026-12-13): tiers, points and expiry from Taco Bell's official rewards page and FAQ, cited and dated. Informational only — no account features, joining happens on tacobell.com.",
+  },
+  {
+    keyword: "Taco Bell Gift Cards",
+    canonicalPath: "/us/gift-cards",
+    note: "Owned by the gift-card explainer (2026-12-13): where cards are sold, minimums/maximums, redemption channels and balance routes from Taco Bell's official gift-card FAQ. No purchase or balance checker here — explain and link out only.",
+  },
+  {
+    keyword: "Taco Bell New Items",
+    canonicalPath: "/us/new-items",
+    note: "Owned by the new-items tracker (2026-12-13), cluster 10 of the keyword map: what appeared or disappeared between our own dated checks of the official menu. No announcement is claimed; the discontinued page owns the removal cluster.",
+  },
+  {
+    keyword: "Taco Bell Allergen Finder",
+    canonicalPath: "/us/allergen-finder",
+    note: "Owned by the allergen finder tool (2026-12-13): pick an allergen, see dishes whose verified allergen list does not contain it. Dishes without verified allergen data are shown as not verified, never as safe. The allergen guide at /us/nutrition/allergens keeps the full table.",
+  },
 ];
 
 // Product-level guidance: individual dishes own "[Item name] Taco Bell

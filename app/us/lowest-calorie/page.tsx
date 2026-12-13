@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CATEGORIES, UNIQUE_MENU_ITEMS } from "@/lib/data/menu";
 import { lowestCalorieRanking } from "@/lib/guides";
 import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
@@ -120,6 +121,18 @@ export default function LowestCaloriePage() {
           ))}
         </div>
       </section>
+
+      <p className="mt-12 max-w-3xl rounded-md border border-[#E7DED2] bg-white p-5 text-sm text-[#6B6259]">
+        For the other end of the menu, see the{" "}
+        <Link href="/us/highest-calorie" className="font-semibold text-[#5E2B97] hover:underline">
+          highest-calorie ranking
+        </Link>
+        . More rankings are on the{" "}
+        <Link href="/us/guides" className="font-semibold text-[#5E2B97] hover:underline">
+          guides page
+        </Link>
+        .
+      </p>
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

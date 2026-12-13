@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { MENU_ITEMS, CATEGORIES, canonicalSlug, getItemBySlug, getRelatedItems } from "@/lib/data/menu";
 import { buildBreadcrumbJsonLd, buildMenuItemJsonLd, itemMetaDescription, pageMetadata } from "@/lib/seo";
 import { calorieComparisons } from "@/lib/item-comparisons";
+import { vsPairsForItem } from "@/lib/vs-pairs";
 import { editorialFor } from "@/lib/editorial";
 import EditorialBlock from "@/components/EditorialBlock";
 import { caloriesLabel, formatDate, priceRangeLabel } from "@/lib/format";
@@ -426,6 +427,26 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
           Renders nothing visible until a publisher ID and slot ID are
           configured; see ADSENSE.md. */}
       <AdSlot slotId={ADSENSE_SLOTS.item} className="mt-8" />
+
+      {vsPairsForItem(canonicalSlug(item)).length > 0 ? (
+        <section aria-labelledby="compare-heading" className="mt-12">
+          <h2 id="compare-heading" className="text-2xl font-extrabold">
+            Compare {item.name} with…
+          </h2>
+          <ul className="mt-4 space-y-2">
+            {vsPairsForItem(canonicalSlug(item)).map((p) => (
+              <li key={p.pair}>
+                <Link
+                  href={`/us/compare/${p.pair}`}
+                  className="font-semibold text-[#5E2B97] hover:underline"
+                >
+                  {p.itemA.name} vs {p.itemB.name} — price, calories &amp; nutrition compared
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {related.length > 0 ? (
         <section aria-labelledby="related-heading" className="mt-12">

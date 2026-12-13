@@ -660,3 +660,117 @@ export function mealDealsUnderTen(): MealDealRow[] {
   );
   return rows;
 }
+
+// ---------------------------------------------------------------------------
+// Batch 1A page expansion (added 2026-12-12): dairy-free guide and
+// high-protein-low-calorie ranking. Same rules as every guide above:
+// UNIQUE_MENU_ITEMS only, verified figures only, gaps stated plainly.
+// ---------------------------------------------------------------------------
+
+/** Dishes with a verified allergen list that does not contain Milk.
+ *  A guide, not a guarantee: cross-contact is possible, and dishes
+ *  WITHOUT verified allergen data (allergens: []) are excluded — an
+ *  empty list means "not verified", never "contains no milk". */
+export function dairyFreeDishes(): MenuItem[] {
+  return UNIQUE_MENU_ITEMS.filter(
+    (i) => i.allergens.length > 0 && !i.allergens.includes("Milk"),
+  ).sort(
+    (a, b) =>
+      (a.priceMin ?? Infinity) - (b.priceMin ?? Infinity) ||
+      a.name.localeCompare(b.name),
+  );
+}
+
+/** Protein density: verified protein grams per 100 verified calories. */
+export interface HighProteinLowCalorieRow {
+  item: MenuItem;
+  protein: number;
+  calories: number;
+  /** Protein grams per 100 calories: protein / calories * 100. */
+  proteinPer100Cal: number;
+}
+
+/**
+ * Dishes ranked by protein per 100 calories, highest first. Only dishes
+ * with BOTH a verified protein figure and a verified single calorie
+ * figure are ranked — combos and party packs publish calorie ranges, so
+ * they are left out, and the page states the counts plainly. No health
+ * claims: this is protein density arithmetic only.
+ */
+export function highProteinLowCalorieRanking(): HighProteinLowCalorieRow[] {
+  const rows: HighProteinLowCalorieRow[] = [];
+  for (const item of UNIQUE_MENU_ITEMS) {
+    const protein = item.nutrition.protein;
+    if (protein == null || item.calories == null || item.calories <= 0) continue;
+    rows.push({
+      item,
+      protein,
+      calories: item.calories,
+      proteinPer100Cal: (protein / item.calories) * 100,
+    });
+  }
+  rows.sort(
+    (a, b) =>
+      b.proteinPer100Cal - a.proteinPer100Cal ||
+      b.protein - a.protein ||
+      a.item.name.localeCompare(b.item.name),
+  );
+  return rows;
+}
+
+// ---------------------------------------------------------------------------
+// Highest calorie (/us/highest-calorie) and most sodium (/us/most-sodium)
+// — Batch 2 curiosity rankings, added 2026-12-13. Same rules as the
+// lowest-calorie / lowest-sodium rankings above: only dishes with a
+// verified single figure are ranked, combos/boxes/party packs publish
+// calorie ranges so they are not ranked, and the pages state the counts
+// and exclusions plainly. No health claims anywhere.
+// ---------------------------------------------------------------------------
+
+/** Dishes ranked by verified calories, highest first. */
+export interface HighestCalorieRow {
+  item: MenuItem;
+  calories: number;
+}
+
+export function highestCalorieRanking(): HighestCalorieRow[] {
+  const rows: HighestCalorieRow[] = [];
+  for (const item of UNIQUE_MENU_ITEMS) {
+    if (item.calories == null) continue;
+    rows.push({ item, calories: item.calories });
+  }
+  rows.sort(
+    (a, b) =>
+      b.calories - a.calories ||
+      (midPrice(a.item) ?? Infinity) - (midPrice(b.item) ?? Infinity) ||
+      a.item.name.localeCompare(b.item.name),
+  );
+  return rows;
+}
+
+/**
+ * Dishes ranked by verified sodium, highest first. Sodium is verified
+ * only for the dishes filled from Taco Bell's Nutritionix table, so
+ * dishes without a verified sodium figure are not ranked — the page
+ * states the count plainly (countWithVerifiedSodium above).
+ */
+export interface MostSodiumRow {
+  item: MenuItem;
+  sodium: number;
+}
+
+export function mostSodiumRanking(): MostSodiumRow[] {
+  const rows: MostSodiumRow[] = [];
+  for (const item of UNIQUE_MENU_ITEMS) {
+    const sodium = item.nutrition.sodium;
+    if (sodium == null) continue;
+    rows.push({ item, sodium });
+  }
+  rows.sort(
+    (a, b) =>
+      b.sodium - a.sodium ||
+      (midPrice(a.item) ?? Infinity) - (midPrice(b.item) ?? Infinity) ||
+      a.item.name.localeCompare(b.item.name),
+  );
+  return rows;
+}

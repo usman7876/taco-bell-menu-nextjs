@@ -157,6 +157,17 @@ export default function UkHomePage() {
 
       <UkPriceNote />
 
+      <p className="mt-4 text-sm text-[#6B6259]">
+        UK guides:{" "}
+        <Link href="/uk/vegan-guide" className="font-semibold text-[#5E2B97] hover:underline">
+          vegan options, explained honestly
+        </Link>{" "}
+        ·{" "}
+        <Link href="/uk/prices-explained" className="font-semibold text-[#5E2B97] hover:underline">
+          why UK prices here are reference prices
+        </Link>
+      </p>
+
       {/* Quick answers */}
       <section aria-labelledby="quick-answers-heading" className="mt-8 rounded-md border border-[#E7DED2] bg-white p-5">
         <h2 id="quick-answers-heading" className="text-xl font-extrabold">Taco Bell UK menu at a glance</h2>

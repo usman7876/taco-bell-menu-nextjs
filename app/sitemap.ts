@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
-import { MENU_ITEMS, CATEGORIES, getItemsByCategory } from "@/lib/data/menu";
+import { MENU_ITEMS, UNIQUE_MENU_ITEMS, CATEGORIES, getItemsByCategory } from "@/lib/data/menu";
 import { VS_PAIRS } from "@/lib/vs-pairs";
-import { UK_MENU_ITEMS, UK_CATEGORIES, getUKItemsByCategory } from "@/lib/data/menu-uk";
+import { UK_MENU_ITEMS, UNIQUE_UK_MENU_ITEMS, UK_CATEGORIES, getUKItemsByCategory } from "@/lib/data/menu-uk";
 import { latestVerified } from "@/lib/format";
 import { SITE_URL } from "@/lib/site";
 
@@ -35,9 +35,13 @@ import { SITE_URL } from "@/lib/site";
 //     UK item pages live at /uk/item/[slug]. UK lastmod is 2026-11-30,
 //     the date the UK data was verified (prices: Just Eat, Taco Bell
 //     Holborn, seen 30 Nov 2026; calories: the official UK Nutritionix
-//     table). Cross-listed UK copies (fan-/veg-/value- slugs) are
-//     included: they are live pages with their own content, and their
-//     canonical points at the home item page.
+//     table).
+//   Cross-listed copies (US veg-/value-, UK fan-/veg-/value- slugs) are
+//     EXCLUDED (2026-12-13 audit fix): their canonical points at the home
+//     item page, so listing them here only wastes crawl and manual
+//     indexing quota. The copy pages stay live for category browsing;
+//     only the unique-dish lists (UNIQUE_MENU_ITEMS /
+//     UNIQUE_UK_MENU_ITEMS) are sitemapped. Sitemap total: 345 URLs.
 
 /** Last-change date for a content page, from its own printed date. */
 const CONTENT_LAST_UPDATED = "2026-11-20";
@@ -139,11 +143,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified:
         latestVerified(getUKItemsByCategory(category.slug)) ?? "2026-11-30",
     })),
-    ...MENU_ITEMS.map((item) => ({
+    ...UNIQUE_MENU_ITEMS.map((item) => ({
       url: `${SITE_URL}/us/item/${item.slug}`,
       lastModified: item.lastUpdated ? item.lastUpdated : CONTENT_LAST_UPDATED,
     })),
-    ...UK_MENU_ITEMS.map((item) => ({
+    ...UNIQUE_UK_MENU_ITEMS.map((item) => ({
       url: `${SITE_URL}/uk/item/${item.slug}`,
       lastModified: item.lastUpdated ? item.lastUpdated : "2026-11-30",
     })),

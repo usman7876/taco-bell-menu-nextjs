@@ -3,6 +3,7 @@ import { pageMetadata, buildWebPageJsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd
 import { UNIQUE_MENU_ITEMS } from "@/lib/data/menu";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 export const metadata = pageMetadata({
   title: "Taco Bell Allergen Information (US)",
@@ -276,6 +277,8 @@ export default function AllergenGuidePage() {
         </Link>{" "}
         for customizing vegetarian dishes.
       </p>
+
+      <RelatedGuides current="/us/nutrition/allergens" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

@@ -58,14 +58,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // "Calories" right behind it. Very long dish names still run past 60
   // characters on their own — that cannot be fixed without cutting the
   // dish name itself, so those titles stay long.
-  const baseTitle =
-    item.name.length <= 40
-      ? `${item.name} — Taco Bell Price & Calories`
-      : `${item.name} — Price & Calories`;
+  // Tiered suffix (2026-12-13 audit): keep the rendered title within
+  // the ~60 characters Google displays where the dish name allows it.
+  // Short names keep the full "Taco Bell Price & Calories" phrase;
+  // longer names drop words from the suffix, never from the dish name.
+  const titleWithSuffix = (name: string): string =>
+    `${name} — Taco Bell Price & Calories`.length <= 60
+      ? `${name} — Taco Bell Price & Calories`
+      : `${name} — Price & Calories`.length <= 60
+        ? `${name} — Price & Calories`
+        : `${name} — Taco Bell`;
   const title =
     mainEntry && category
-      ? `${item.name} (${copyLabel}) — Taco Bell Price & Calories`
-      : baseTitle;
+      ? titleWithSuffix(`${item.name} (${copyLabel})`)
+      : titleWithSuffix(item.name);
   // Shared helper (lib/seo.ts) builds the metadata: the description is
   // generated from this item's own verified calories and price range, and
   // og:title is set to the same absolute title, so the shared-link title
@@ -93,7 +99,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
   const item = getItemBySlug(slug);
   if (!item) notFound();
   const category = CATEGORIES.find((c) => c.slug === item.category);
-  const related = getRelatedItems(item, 4);
+  const related = getRelatedItems(item, 6);
   // Similar / lower-calorie dishes, computed from the site's own verified
   // calorie data (see lib/item-comparisons.ts). No hand-written content.
   const comparison = calorieComparisons(item);

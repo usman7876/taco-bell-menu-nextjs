@@ -5,6 +5,7 @@ import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
 import { formatDate, priceRangeLabel, caloriesLabel } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
@@ -275,6 +276,8 @@ export default function NewItemsPage() {
         reference prices that vary by location. Menu presence is reported as of the check
         dates above; restaurants are franchised and participation varies.
       </p>
+
+      <RelatedGuides current="/us/new-items" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

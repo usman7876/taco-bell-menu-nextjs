@@ -7,10 +7,11 @@ import { formatDate, latestVerified, priceRangeLabel } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import GuideTable from "@/components/GuideTable";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
-    "Every vegetarian dish on the US Taco Bell menu, with verified prices and calories, grouped by category.";
+    "Every vegetarian dish on the US Taco Bell menu, with verified prices and calories, grouped by category. Vegetarian status comes from Taco Bell's own menu data.";
   return pageMetadata({
     title: "Taco Bell Vegetarian Guide — Every Vegetarian Dish & Price",
     description,
@@ -158,6 +159,8 @@ export default function VegetarianGuidePage() {
           ))}
         </div>
       </section>
+
+      <RelatedGuides current="/us/vegetarian-guide" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

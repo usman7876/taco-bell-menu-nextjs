@@ -29,12 +29,18 @@ export default function Footer() {
             <li><Link href="/us/lowest-calorie" className="hover:text-[#5E2B97] hover:underline">Lowest Calorie</Link></li>
             <li><Link href="/us/highest-protein" className="hover:text-[#5E2B97] hover:underline">Highest Protein</Link></li>
             <li><Link href="/us/nutrition" className="hover:text-[#5E2B97] hover:underline">Nutrition Center</Link></li>
-            <li><Link href="/us/compare" className="hover:text-[#5E2B97] hover:underline">Compare Items</Link></li>
+            <li><Link href="/us/sauces" className="hover:text-[#5E2B97] hover:underline">Sauces</Link></li>
+            <li><Link href="/us/catering" className="hover:text-[#5E2B97] hover:underline">Catering &amp; Party Packs</Link></li>
+            <li><Link href="/us/rewards" className="hover:text-[#5E2B97] hover:underline">Rewards Explained</Link></li>
+            <li><Link href="/us/gift-cards" className="hover:text-[#5E2B97] hover:underline">Gift Cards Explained</Link></li>
+            <li><Link href="/us/allergen-finder" className="hover:text-[#5E2B97] hover:underline">Allergen Finder</Link></li>
             <li><Link href="/us/meal-builder" className="hover:text-[#5E2B97] hover:underline">Meal Builder</Link></li>
             <li><Link href="/us/changes" className="hover:text-[#5E2B97] hover:underline">What Changed</Link></li>
             <li><Link href="/us/country" className="hover:text-[#5E2B97] hover:underline">Country Selection</Link></li>
             <li><Link href="/uk" className="hover:text-[#5E2B97] hover:underline">UK Menu</Link></li>
             <li><Link href="/uk/menu" className="hover:text-[#5E2B97] hover:underline">Full UK Menu</Link></li>
+            <li><Link href="/uk/vegan-guide" className="hover:text-[#5E2B97] hover:underline">UK Vegan Guide</Link></li>
+            <li><Link href="/uk/prices-explained" className="hover:text-[#5E2B97] hover:underline">UK Prices Explained</Link></li>
             {UK_CATEGORIES.slice(0, 5).map((c) => (
               <li key={c.slug}>
                 <Link href={`/uk/menu/${c.slug}`} className="hover:text-[#5E2B97] hover:underline">UK: {c.name}</Link>

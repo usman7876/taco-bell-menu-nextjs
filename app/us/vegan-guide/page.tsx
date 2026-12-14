@@ -6,6 +6,7 @@ import { formatDate, priceRangeLabel, caloriesLabel } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import GuideTable from "@/components/GuideTable";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
@@ -267,6 +268,8 @@ export default function VeganGuidePage() {
         certify any current menu item as vegan — confirm ingredients with the restaurant before
         ordering.
       </p>
+
+      <RelatedGuides current="/us/vegan-guide" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

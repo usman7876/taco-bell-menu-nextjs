@@ -4,6 +4,7 @@ import { UNIQUE_MENU_ITEMS } from "@/lib/data/menu";
 import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
@@ -271,6 +272,8 @@ export default function GiftCardsPage() {
         </a>
         .
       </p>
+
+      <RelatedGuides current="/us/gift-cards" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

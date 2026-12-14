@@ -6,6 +6,7 @@ import { formatDate, latestVerified, priceRangeLabel, caloriesLabel } from "@/li
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import GuideTable from "@/components/GuideTable";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
@@ -343,6 +344,8 @@ export default function VsChipotlePage() {
         newsroom and published nutrition menu, checked 11 December 2026; anything Chipotle
         does not publish is marked &ldquo;Not verified&rdquo;, never guessed.
       </p>
+
+      <RelatedGuides current="/us/vs-chipotle" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

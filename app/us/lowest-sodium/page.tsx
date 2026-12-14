@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CATEGORIES, UNIQUE_MENU_ITEMS } from "@/lib/data/menu";
 import { lowestSodiumRanking, countWithVerifiedSodium, lowestSodiumFood } from "@/lib/guides";
-import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildItemListJsonLd } from "@/lib/seo";
 import { formatDate, latestVerified, priceRangeLabel } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import GuideTable from "@/components/GuideTable";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 function categoryName(slug: string): string {
   return CATEGORIES.find((c) => c.slug === slug)?.name ?? slug;
@@ -14,7 +15,7 @@ function categoryName(slug: string): string {
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
-    "Taco Bell dishes ranked by verified sodium, lowest first. Sodium is verified for 98 of 152 dishes.";
+    "Taco Bell dishes ranked by verified sodium, lowest first. Sodium is verified for 98 of 152 dishes; the rest are left unranked, never guessed.";
   return pageMetadata({
     title: "Taco Bell Lowest Sodium — Dishes Ranked by Sodium",
     description,
@@ -66,6 +67,22 @@ export default function LowestSodiumPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(faqs)) }}
+      />
+      {/* ItemList of the top 20 rows of the visible ranking table. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ 
+          __html: JSON.stringify(
+            buildItemListJsonLd({
+              name: "Top 20: Lowest-sodium Taco Bell dishes",
+              path: "/us/lowest-sodium",
+              items: ranking.slice(0, 20).map((row) => ({
+                name: row.item.name,
+                path: `/us/item/${row.item.slug}`,
+              })),
+            }),
+          ),
+        }}
       />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Lowest Sodium" }]} />
       <h1 className="text-3xl font-extrabold sm:text-4xl">Taco Bell lowest sodium: dishes ranked by sodium</h1>
@@ -138,6 +155,8 @@ export default function LowestSodiumPage() {
         </Link>
         .
       </p>
+
+      <RelatedGuides current="/us/lowest-sodium" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

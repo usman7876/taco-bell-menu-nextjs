@@ -5,7 +5,7 @@ import { formatDate, latestVerified } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import CompareTable from "@/components/CompareTable";
 import { ReviewedBy } from "@/components/AuthorBox";
-import { buildFaqJsonLd } from "@/lib/seo";
+import { buildFaqJsonLd, buildWebApplicationJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Compare Taco Bell Items Side by Side (US)",
@@ -48,6 +48,20 @@ export default async function ComparePage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(faqs)) }}
+      />
+      {/* WebApplication: this page is a real interactive tool. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ 
+          __html: JSON.stringify(
+            buildWebApplicationJsonLd({
+              name: "Compare Taco Bell Items",
+              path: "/us/compare",
+              description:
+                "Compare up to three Taco Bell items side by side: reference price, calories, protein, sodium and vegetarian status from verified menu data.",
+            }),
+          ),
+        }}
       />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Compare" }]} />
       <h1 className="text-3xl font-extrabold sm:text-4xl">Compare items</h1>

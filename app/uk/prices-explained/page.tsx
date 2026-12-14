@@ -6,6 +6,7 @@ import { formatDateGB, latestVerified } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import UkPriceNote from "@/components/UkPriceNote";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
@@ -205,6 +206,8 @@ export default function UkPricesExplainedPage() {
         London, seen 30 November 2026 — always check the Taco Bell app or in store before
         ordering.
       </p>
+
+      <RelatedGuides current="/uk/prices-explained" hrefs={["/uk/vegan-guide", "/uk/prices-explained"]} heading="More UK guides" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

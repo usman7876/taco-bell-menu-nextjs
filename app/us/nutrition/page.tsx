@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import NutritionExplorer from "@/components/NutritionExplorer";
 import { pageMetadata, buildFaqJsonLd } from "@/lib/seo";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 export const metadata: Metadata = pageMetadata({
   title: "Taco Bell Nutrition & Calories (US)",
@@ -84,6 +85,8 @@ export default function NutritionPage() {
           ))}
         </div>
       </section>
+
+      <RelatedGuides current="/us/nutrition" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

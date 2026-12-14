@@ -6,6 +6,7 @@ import { ReviewedBy } from "@/components/AuthorBox";
 import GuideTable from "@/components/GuideTable";
 import { formatDate, latestVerified, priceRangeLabel, caloriesLabel } from "@/lib/format";
 import { UNIQUE_MENU_ITEMS } from "@/lib/data/menu";
+import RelatedGuides from "@/components/RelatedGuides";
 
 /**
  * Discontinued items — evidence from the site's own checks of the official
@@ -303,6 +304,8 @@ export default function DiscontinuedPage() {
           }),
         }}
       />
+      <RelatedGuides current="/us/discontinued" />
+
     </main>
   );
 }

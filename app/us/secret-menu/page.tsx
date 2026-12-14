@@ -5,6 +5,7 @@ import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
 import { formatDate, priceRangeLabel, caloriesLabel } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
@@ -374,6 +375,8 @@ export default function SecretMenuPage() {
         official secret menu — these are customization ideas, and prices and calories change with
         the customization. Confirm with the restaurant before ordering.
       </p>
+
+      <RelatedGuides current="/us/secret-menu" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

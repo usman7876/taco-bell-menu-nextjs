@@ -6,7 +6,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import UkCategoryAnswerTable from "@/components/UkCategoryAnswerTable";
 import UkMenuBrowser from "@/components/UkMenuBrowser";
 import UkPriceNote from "@/components/UkPriceNote";
-import { pageMetadata, buildFaqJsonLd } from "@/lib/seo";
+import { pageMetadata, buildFaqJsonLd, buildItemListJsonLd } from "@/lib/seo";
+import RelatedGuides from "@/components/RelatedGuides";
 import { ReviewedBy } from "@/components/AuthorBox";
 
 export const metadata: Metadata = pageMetadata({
@@ -43,6 +44,23 @@ export default function UkMenuDirectoryPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(FAQS)) }}
+      />
+      {/* ItemList of the visible category cards (same approach as the
+          US menu page; the full dish table is not duplicated). */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            buildItemListJsonLd({
+              name: "Taco Bell UK menu categories",
+              path: "/uk/menu",
+              items: UK_CATEGORIES.map((c) => ({
+                name: c.name,
+                path: `/uk/menu/${c.slug}`,
+              })),
+            }),
+          ),
+        }}
       />
       <Breadcrumbs items={[{ label: "Home", href: "/uk" }, { label: "Full Menu" }]} />
       <h1 className="text-3xl font-extrabold sm:text-4xl">Full Taco Bell Menu — UK</h1>
@@ -126,6 +144,8 @@ export default function UkMenuDirectoryPage() {
           ))}
         </div>
       </section>
+
+      <RelatedGuides current="/uk/menu" hrefs={["/uk/vegan-guide", "/uk/prices-explained"]} heading="UK guides" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

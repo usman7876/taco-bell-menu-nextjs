@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CATEGORIES, UNIQUE_MENU_ITEMS } from "@/lib/data/menu";
 import { highProteinLowCalorieRanking } from "@/lib/guides";
-import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildItemListJsonLd } from "@/lib/seo";
 import { formatDate, latestVerified, priceRangeLabel } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import GuideTable from "@/components/GuideTable";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 function categoryName(slug: string): string {
   return CATEGORIES.find((c) => c.slug === slug)?.name ?? slug;
@@ -77,6 +78,22 @@ export default function HighProteinLowCaloriePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(faqs)) }}
+      />
+      {/* ItemList of the top 20 rows of the visible ranking table. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ 
+          __html: JSON.stringify(
+            buildItemListJsonLd({
+              name: "Top 20: High-protein, low-calorie Taco Bell dishes",
+              path: "/us/high-protein-low-calorie",
+              items: ranking.slice(0, 20).map((row) => ({
+                name: row.item.name,
+                path: `/us/item/${row.item.slug}`,
+              })),
+            }),
+          ),
+        }}
       />
       <Breadcrumbs
         items={[{ label: "Home", href: "/us" }, { label: "High-protein, low-calorie" }]}
@@ -167,6 +184,8 @@ export default function HighProteinLowCaloriePage() {
         Independent reference guide — not affiliated with Taco Bell, not medical advice, and this
         site takes no orders. Figures are for standard builds; customizing changes them.
       </p>
+
+      <RelatedGuides current="/us/high-protein-low-calorie" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

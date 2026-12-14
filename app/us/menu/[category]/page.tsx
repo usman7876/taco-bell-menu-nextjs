@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CATEGORIES, getItemsByCategory } from "@/lib/data/menu";
-import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildItemListJsonLd, padDescription } from "@/lib/seo";
+import RelatedGuides, { US_CATEGORY_GUIDES } from "@/components/RelatedGuides";
 import { formatDate, latestVerified } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import CategoryAnswerTable from "@/components/CategoryAnswerTable";
@@ -31,9 +32,17 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   if (!cat) return {};
   // Meta description = first sentence of the category intro (120–160 chars,
   // verified when the intros were written); fall back to shortDescription.
-  const description = cat.intro
+  const baseDescription = cat.intro
     ? `${cat.intro.split(". ")[0]}.`
     : cat.shortDescription;
+  // Pad short first sentences into the 130–160 display range with
+  // factual additions from this category's own data (2026-12-13 audit).
+  const itemCount = getItemsByCategory(cat.slug).length;
+  const description = padDescription(baseDescription, [
+    `All ${itemCount} items with reference prices and calories.`,
+    "Prices vary by location.",
+    "Vegetarian status and allergens are shown where verified.",
+  ]);
   // Keyword: "Taco Bell {Name} menu" — except the Value Menu category,
   // whose name already ends in "Menu" ("Taco Bell Value Menu menu" would
   // be malformed). "Taco Bell Value Menu items" also keeps it distinct
@@ -94,6 +103,22 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(faqs)) }}
         />
       ) : null}
+      {/* ItemList matching the visible answer table / cards below. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            buildItemListJsonLd({
+              name: `Taco Bell ${cat.name} menu items (US)`,
+              path: `/us/menu/${cat.slug}`,
+              items: items.map((item) => ({
+                name: item.name,
+                path: `/us/item/${item.slug}`,
+              })),
+            }),
+          ),
+        }}
+      />
       <Breadcrumbs
         items={[
           { label: "Home", href: "/us" },
@@ -199,24 +224,13 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         </p>
       ) : null}
 
-      {/* More guides: data-driven rankings that cover the whole menu. */}
-      <section aria-labelledby="guides-heading" className="mt-12">
-        <h2 id="guides-heading" className="text-2xl font-extrabold">More guides</h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-3">
-          <Link href="/us/best-value" className="rounded-md border border-[#E7DED2] bg-white p-5 hover:border-[#5E2B97]">
-            <h3 className="text-lg font-bold">Best value: most calories per dollar</h3>
-            <p className="mt-2 text-sm text-[#6B6259]">Every dish ranked by calories per dollar, from verified prices and calories.</p>
-          </Link>
-          <Link href="/us/lowest-calorie" className="rounded-md border border-[#E7DED2] bg-white p-5 hover:border-[#5E2B97]">
-            <h3 className="text-lg font-bold">Lowest-calorie items</h3>
-            <p className="mt-2 text-sm text-[#6B6259]">Every dish ranked by verified calories, lowest first.</p>
-          </Link>
-          <Link href="/us/highest-protein" className="rounded-md border border-[#E7DED2] bg-white p-5 hover:border-[#5E2B97]">
-            <h3 className="text-lg font-bold">Highest protein per dollar</h3>
-            <p className="mt-2 text-sm text-[#6B6259]">Every dish with verified protein ranked by grams of protein per dollar.</p>
-          </Link>
-        </div>
-      </section>
+      {/* More guides: the guides relevant to this category
+          (components/RelatedGuides.tsx US_CATEGORY_GUIDES). */}
+      <RelatedGuides
+        current={`/us/menu/${cat.slug}`}
+        hrefs={US_CATEGORY_GUIDES[cat.slug]}
+        heading="More guides"
+      />
 
       {faqs.length > 0 ? (
         <section aria-labelledby="faq-heading" className="mt-12">

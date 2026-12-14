@@ -4,10 +4,11 @@ import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
 import { formatDate } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
-    "A dated log of every change to this Taco Bell menu guide: new dishes, corrected prices and calories, and new pages.";
+    "A dated log of every change to this Taco Bell menu guide: new dishes, corrected prices and calories, and new pages, each with its source and date.";
   return pageMetadata({
     title: "Taco Bell Menu Changes — Recent Updates",
     description,
@@ -247,6 +248,8 @@ export default function ChangesPage() {
           ))}
         </div>
       </section>
+
+      <RelatedGuides current="/us/changes" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <p className="text-sm text-[#6B6259]">

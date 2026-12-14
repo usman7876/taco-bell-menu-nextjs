@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CATEGORIES, UNIQUE_MENU_ITEMS } from "@/lib/data/menu";
 import { mostSodiumRanking, countWithVerifiedSodium } from "@/lib/guides";
-import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildItemListJsonLd } from "@/lib/seo";
 import { formatDate, latestVerified, priceRangeLabel, caloriesLabel } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import GuideTable from "@/components/GuideTable";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 function categoryName(slug: string): string {
   return CATEGORIES.find((c) => c.slug === slug)?.name ?? slug;
@@ -81,6 +82,22 @@ export default function MostSodiumPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(faqs)) }}
       />
+      {/* ItemList of the top 20 rows of the visible ranking table. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ 
+          __html: JSON.stringify(
+            buildItemListJsonLd({
+              name: "Top 20: Most-sodium Taco Bell dishes",
+              path: "/us/most-sodium",
+              items: ranking.slice(0, 20).map((row) => ({
+                name: row.item.name,
+                path: `/us/item/${row.item.slug}`,
+              })),
+            }),
+          ),
+        }}
+      />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Most Sodium" }]} />
       <h1 className="text-3xl font-extrabold sm:text-4xl">Taco Bell most sodium: dishes ranked by sodium</h1>
       <p className="mt-2 max-w-3xl text-[#6B6259]">
@@ -153,6 +170,8 @@ export default function MostSodiumPage() {
         </Link>
         .
       </p>
+
+      <RelatedGuides current="/us/most-sodium" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

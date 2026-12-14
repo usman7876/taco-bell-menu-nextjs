@@ -6,6 +6,7 @@ import BestOfSection from "@/components/BestOfSection";
 import { MENU_ITEMS } from "@/lib/data/menu";
 import { formatDate, latestVerified } from "@/lib/format";
 import { ReviewedBy } from "@/components/AuthorBox";
+import { VS_PAIRS, getVsPair } from "@/lib/vs-pairs";
 
 const GUIDES: Array<{ href: string; title: string; description: string }> = [
   {
@@ -252,6 +253,33 @@ export default function GuidesHubPage() {
             </Link>
           ))}
         </div>
+      </section>
+
+      {/* Item-vs-item comparisons: every pair page linked from the hub
+          (2026-12-13 audit — pair pages had only their two item pages
+          as inlink sources). */}
+      <section aria-labelledby="comparisons-heading" className="mt-12">
+        <h2 id="comparisons-heading" className="text-2xl font-extrabold">Item comparisons</h2>
+        <p className="mt-2 max-w-3xl text-[#6B6259]">
+          Two dishes side by side — reference prices, calories and nutrition from verified
+          menu data, with a plain verdict on which is cheaper, lighter or higher in protein.
+        </p>
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+          {VS_PAIRS.map((pair) => {
+            const resolved = getVsPair(pair.pair);
+            if (!resolved) return null;
+            return (
+              <li key={pair.pair}>
+                <Link
+                  href={`/us/compare/${pair.pair}`}
+                  className="font-semibold text-[#5E2B97] hover:underline"
+                >
+                  {resolved.itemA.name} vs {resolved.itemB.name}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       <section aria-labelledby="tools-heading" className="mt-12">

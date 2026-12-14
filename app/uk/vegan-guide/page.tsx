@@ -7,6 +7,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import GuideTable from "@/components/GuideTable";
 import UkPriceNote from "@/components/UkPriceNote";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
@@ -259,6 +260,8 @@ export default function UkVeganGuidePage() {
         </Link>
         .
       </p>
+
+      <RelatedGuides current="/uk/vegan-guide" hrefs={["/uk/vegan-guide", "/uk/prices-explained"]} heading="More UK guides" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

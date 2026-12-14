@@ -4,6 +4,7 @@ import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
 import { formatDate } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
@@ -280,6 +281,8 @@ export default function DeliveryPage() {
         Delivery is available at participating locations only, and details vary by location and
         partner. We are not affiliated with Taco Bell. Please confirm with your local store.
       </p>
+
+      <RelatedGuides current="/us/delivery" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

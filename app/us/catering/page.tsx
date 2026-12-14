@@ -5,6 +5,7 @@ import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
 import { formatDate, latestVerified, priceRangeLabel, caloriesLabel } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
@@ -259,6 +260,8 @@ export default function CateringPage() {
         </Link>{" "}
         cover the cheaper end.
       </p>
+
+      <RelatedGuides current="/us/catering" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

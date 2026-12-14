@@ -6,10 +6,11 @@ import { formatDate, latestVerified, priceRangeLabel } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import GuideTable from "@/components/GuideTable";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
-    "Taco Bell breakfast: all 12 items with verified prices and calories, served until 11:00 a.m. at participating locations.";
+    "Taco Bell breakfast: all 12 items with verified prices and calories, served until 11:00 a.m. at participating locations. Reference prices vary by location.";
   return pageMetadata({
     title: "Taco Bell Breakfast Menu — Prices, Calories & Hours",
     description,
@@ -119,6 +120,8 @@ export default function BreakfastGuidePage() {
           ))}
         </div>
       </section>
+
+      <RelatedGuides current="/us/breakfast-guide" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

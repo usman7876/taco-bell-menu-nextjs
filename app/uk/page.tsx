@@ -7,6 +7,7 @@ import { formatDateGB, latestVerified } from "@/lib/format";
 import { ReviewedBy } from "@/components/AuthorBox";
 import UkItemCard from "@/components/UkItemCard";
 import UkPriceNote from "@/components/UkPriceNote";
+import RelatedGuides from "@/components/RelatedGuides";
 
 export const metadata: Metadata = pageMetadata({
   // Absolute title: the layout's "%s | Taco Bell Menu" template would
@@ -343,6 +344,8 @@ export default function UkHomePage() {
           independent reference guide, not affiliated with Taco Bell.
         </p>
       </section>
+      <RelatedGuides current="/uk" hrefs={["/uk/vegan-guide", "/uk/prices-explained"]} heading="UK guides" />
+
     </div>
   );
 }

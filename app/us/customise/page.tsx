@@ -2,6 +2,7 @@ import Link from "next/link";
 import { pageMetadata, buildWebPageJsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 export const metadata = pageMetadata({
   title: "How to Customize Taco Bell Orders (US)",
@@ -155,6 +156,8 @@ export default function CustomiseGuidePage() {
         </Link>{" "}
         — each item page lists the customizations recorded for that item.
       </p>
+
+      <RelatedGuides current="/us/customise" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

@@ -37,14 +37,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         : item.category === "value-menu"
           ? "Value Menu"
           : category?.name;
-  const baseTitle =
-    item.name.length <= 40
-      ? `${item.name} — Taco Bell UK Price & Calories`
-      : `${item.name} — UK Price & Calories`;
+  // Tiered suffix (2026-12-13 audit), same approach as the US item
+  // template: shrink the suffix phrase, never the dish name, so the
+  // rendered title fits the ~60 characters Google displays where
+  // possible. "UK" stays in every tier so UK titles never duplicate
+  // the US item pages for dishes that share a name.
+  const titleWithSuffix = (name: string): string =>
+    `${name} — Taco Bell UK Price & Calories`.length <= 60
+      ? `${name} — Taco Bell UK Price & Calories`
+      : `${name} — UK Price & Calories`.length <= 60
+        ? `${name} — UK Price & Calories`
+        : `${name} — Taco Bell UK`;
   const title =
     mainEntry && category
-      ? `${item.name} (${copyLabel}) — Taco Bell UK Price & Calories`
-      : baseTitle;
+      ? titleWithSuffix(`${item.name} (${copyLabel})`)
+      : titleWithSuffix(item.name);
   // Canonical: fan-/veg-/value- cross-listed copies point at the
   // home-category item page (same dish, same prices and calories), so
   // search engines consolidate them. Only when the home entry actually
@@ -71,7 +78,7 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
   const item = getUKItemBySlug(slug);
   if (!item) notFound();
   const category = UK_CATEGORIES.find((c) => c.slug === item.category);
-  const related = getUKRelatedItems(item, 4);
+  const related = getUKRelatedItems(item, 8);
   // Similar / lower-calorie dishes, computed from the site's own verified
   // UK calorie data. No hand-written content.
   const itemCalories = calorieValue(item);

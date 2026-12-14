@@ -1431,7 +1431,17 @@ export const UNIQUE_UK_MENU_ITEMS: UKMenuItem[] = dedupeUKItems(UK_MENU_ITEMS);
 
 /** Related UK items: same category first, then same vegetarian flag, then the rest. */
 export function getUKRelatedItems(item: UKMenuItem, count = 4): UKMenuItem[] {
-  const sameCategory = UK_MENU_ITEMS.filter((i) => i.category === item.category && i.slug !== item.slug);
+  // Rotate within the category starting after this item, so related
+  // links spread across the whole category instead of every page
+  // linking to the same first items (2026-12-13 audit: tail items in
+  // large categories had only 2 inlinking pages).
+  const categoryItems = UK_MENU_ITEMS.filter((i) => i.category === item.category);
+  const ownIndex = categoryItems.findIndex((i) => i.slug === item.slug);
+  const rotated =
+    ownIndex >= 0
+      ? [...categoryItems.slice(ownIndex + 1), ...categoryItems.slice(0, ownIndex)]
+      : categoryItems;
+  const sameCategory = rotated.filter((i) => i.slug !== item.slug);
   const vegMatch = UK_MENU_ITEMS.filter(
     (i) => i.category !== item.category && i.slug !== item.slug && i.vegetarian === item.vegetarian,
   );

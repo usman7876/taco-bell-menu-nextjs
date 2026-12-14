@@ -7,6 +7,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import ItemCard from "@/components/ItemCard";
 import { pageMetadata, buildFaqJsonLd } from "@/lib/seo";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 export const metadata: Metadata = pageMetadata({
   title: "Taco Bell Deals & Value Menu (US)",
@@ -304,6 +305,8 @@ export default function DealsPage() {
           ))}
         </div>
       </section>
+
+      <RelatedGuides current="/us/deals" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

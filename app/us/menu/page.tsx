@@ -5,7 +5,8 @@ import { formatDate, latestVerified } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import CategoryAnswerTable from "@/components/CategoryAnswerTable";
 import MenuBrowser from "@/components/MenuBrowser";
-import { pageMetadata, buildFaqJsonLd } from "@/lib/seo";
+import { pageMetadata, buildFaqJsonLd, buildItemListJsonLd } from "@/lib/seo";
+import RelatedGuides from "@/components/RelatedGuides";
 import { ReviewedBy } from "@/components/AuthorBox";
 
 export const metadata: Metadata = pageMetadata({
@@ -41,6 +42,24 @@ export default function MenuDirectoryPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(FAQS)) }}
+      />
+      {/* ItemList of the visible category cards. The 152-dish table is
+          deliberately not duplicated into schema: this page's HTML is
+          already the heaviest on the site (2026-12-13 audit). */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            buildItemListJsonLd({
+              name: "Taco Bell US menu categories",
+              path: "/us/menu",
+              items: CATEGORIES.map((c) => ({
+                name: c.name,
+                path: `/us/menu/${c.slug}`,
+              })),
+            }),
+          ),
+        }}
       />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Full Menu" }]} />
       <h1 className="text-3xl font-extrabold sm:text-4xl">Full Taco Bell Menu — US</h1>
@@ -122,6 +141,8 @@ export default function MenuDirectoryPage() {
           ))}
         </div>
       </section>
+
+      <RelatedGuides current="/us/menu" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

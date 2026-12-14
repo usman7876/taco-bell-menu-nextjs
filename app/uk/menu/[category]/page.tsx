@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { UK_CATEGORIES, getUKItemsByCategory } from "@/lib/data/menu-uk";
-import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildItemListJsonLd, padDescription } from "@/lib/seo";
+import RelatedGuides, { UK_CATEGORY_GUIDES } from "@/components/RelatedGuides";
 import { formatDateGB, latestVerified } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import UkCategoryAnswerTable from "@/components/UkCategoryAnswerTable";
@@ -28,9 +29,18 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   if (!cat) return {};
   // Meta description = first sentence of the category intro (120–160 chars,
   // verified when the intros were written); fall back to shortDescription.
-  const description = cat.intro
+  const baseDescription = cat.intro
     ? `${cat.intro.split(". ")[0]}.`
     : cat.shortDescription;
+  // Pad short first sentences into the 130–160 display range with
+  // factual additions (2026-12-13 audit: UK category descriptions ran
+  // as short as 50 characters). Prices stay labelled reference prices.
+  const itemCount = getUKItemsByCategory(cat.slug).length;
+  const description = padDescription(baseDescription, [
+    `All ${itemCount} items with delivery reference prices and calories where verified.`,
+    "Prices vary by location.",
+    "Vegetarian status is shown for every item.",
+  ]);
   // Keyword: "Taco Bell UK {Name} menu" — except the Cravings Value
   // category, whose name already ends in "Value", and Fan Favourites.
   const keyword = `Taco Bell UK ${cat.name} menu`;
@@ -101,6 +111,22 @@ export default async function UkCategoryPage({ params }: { params: Promise<{ cat
               { name: "Full Menu", path: "/uk/menu" },
               { name: cat.name, path: `/uk/menu/${cat.slug}` },
             ]),
+          ),
+        }}
+      />
+      {/* ItemList matching the visible answer table / cards below. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            buildItemListJsonLd({
+              name: `Taco Bell ${cat.name} menu items (UK)`,
+              path: `/uk/menu/${cat.slug}`,
+              items: items.map((item) => ({
+                name: item.name,
+                path: `/uk/item/${item.slug}`,
+              })),
+            }),
           ),
         }}
       />
@@ -209,6 +235,12 @@ export default async function UkCategoryPage({ params }: { params: Promise<{ cat
           No items verified in this category yet.
         </p>
       ) : null}
+
+      <RelatedGuides
+        current={`/uk/menu/${cat.slug}`}
+        hrefs={UK_CATEGORY_GUIDES[cat.slug]}
+        heading="UK guides"
+      />
 
       {/* More pages: the other UK category collections. */}
       <section aria-labelledby="more-heading" className="mt-12">

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { UNIQUE_MENU_ITEMS } from "@/lib/data/menu";
-import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildWebApplicationJsonLd } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import AllergenFinder from "@/components/AllergenFinder";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
@@ -81,6 +82,20 @@ export default function AllergenFinderPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(faqs)) }}
       />
+      {/* WebApplication: this page is a real interactive tool. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ 
+          __html: JSON.stringify(
+            buildWebApplicationJsonLd({
+              name: "Taco Bell Allergen Finder",
+              path: "/us/allergen-finder",
+              description:
+                "Pick an allergen and see which Taco Bell dishes have a verified allergen list without it. Dishes without verified data are never shown as safe.",
+            }),
+          ),
+        }}
+      />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Allergen finder" }]} />
       <h1 className="text-3xl font-extrabold sm:text-4xl">Taco Bell allergen finder</h1>
       <p className="mt-2 max-w-3xl text-[#6B6259]">
@@ -149,6 +164,8 @@ export default function AllergenFinderPage() {
         nutrition table on 26 November 2026. Always confirm ingredients with the restaurant
         before ordering if you have a food allergy.
       </p>
+
+      <RelatedGuides current="/us/allergen-finder" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

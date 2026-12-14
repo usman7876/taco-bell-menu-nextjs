@@ -2388,7 +2388,17 @@ export function getItemsByCategory(slug: CategorySlug): MenuItem[] {
 }
 
 export function getRelatedItems(item: MenuItem, count = 4): MenuItem[] {
-  const sameCategory = MENU_ITEMS.filter((i) => i.category === item.category && i.slug !== item.slug);
+  // Rotate within the category starting after this item, so related
+  // links spread across the whole category instead of every page
+  // linking to the same first items (2026-12-13 audit: tail items in
+  // large categories had only 2 inlinking pages).
+  const categoryItems = MENU_ITEMS.filter((i) => i.category === item.category);
+  const ownIndex = categoryItems.findIndex((i) => i.slug === item.slug);
+  const rotated =
+    ownIndex >= 0
+      ? [...categoryItems.slice(ownIndex + 1), ...categoryItems.slice(0, ownIndex)]
+      : categoryItems;
+  const sameCategory = rotated.filter((i) => i.slug !== item.slug);
   const vegMatch = MENU_ITEMS.filter(
     (i) => i.category !== item.category && i.slug !== item.slug && i.vegetarian === item.vegetarian,
   );

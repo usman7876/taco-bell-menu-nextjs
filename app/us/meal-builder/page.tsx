@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { mealBuilderCombos } from "@/lib/guides";
-import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildWebApplicationJsonLd } from "@/lib/seo";
 import { formatDate } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import MealBuilder from "@/components/MealBuilder";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
-    "Enter your budget and build a Taco Bell meal that fits: main + side + drink combos with prices and calories shown.";
+    "Enter your budget and build a Taco Bell meal that fits: main + side + drink combos with prices and calories shown. Reference prices vary by location.";
   return pageMetadata({
     title: "Taco Bell Meal Builder — Meals for Your Budget",
     description,
@@ -80,6 +81,20 @@ export default function MealBuilderPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(faqs)) }}
       />
+      {/* WebApplication: this page is a real interactive tool. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ 
+          __html: JSON.stringify(
+            buildWebApplicationJsonLd({
+              name: "Taco Bell Meal Builder",
+              path: "/us/meal-builder",
+              description:
+                "Build a Taco Bell meal for your budget: main, side and drink combinations from verified reference prices, with the arithmetic shown.",
+            }),
+          ),
+        }}
+      />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Meal Builder" }]} />
       <h1 className="text-3xl font-extrabold sm:text-4xl">Taco Bell meal builder: build a meal for your budget</h1>
       <p className="mt-2 max-w-3xl text-[#6B6259]">
@@ -144,6 +159,8 @@ export default function MealBuilderPage() {
         location, tax is not included, and availability varies by restaurant. This site is an
         independent reference guide, not affiliated with Taco Bell.
       </p>
+
+      <RelatedGuides current="/us/meal-builder" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

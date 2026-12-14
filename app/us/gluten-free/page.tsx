@@ -7,6 +7,7 @@ import { caloriesLabel, formatDate, latestVerified, priceRangeLabel } from "@/li
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import GuideTable from "@/components/GuideTable";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 function categoryName(slug: string): string {
   return CATEGORIES.find((c) => c.slug === slug)?.name ?? slug;
@@ -133,6 +134,8 @@ export default function GlutenFreePage() {
           ))}
         </div>
       </section>
+
+      <RelatedGuides current="/us/gluten-free" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

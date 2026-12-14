@@ -10,6 +10,7 @@ import AdSlot from "@/components/AdSlot";
 import { ADSENSE_SLOTS } from "@/lib/site";
 import ItemCard from "@/components/ItemCard";
 import ItemImage from "@/components/ItemImage";
+import RelatedGuides from "@/components/RelatedGuides";
 
 export const metadata: Metadata = pageMetadata({
   // Absolute title: the layout's "%s | Taco Bell Menu" template would
@@ -458,6 +459,8 @@ export default function UsHomePage() {
           </Link>
         </p>
       </section>
+
+      <RelatedGuides current="/us" heading="More menu guides" />
 
       {/* FAQ: questions as H3 headings with the answer directly underneath
           (not collapsed), so the answer is visible without a click. */}

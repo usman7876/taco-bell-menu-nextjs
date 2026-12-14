@@ -8,6 +8,7 @@ import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
 import { caloriesLabel, formatDate, latestVerified, priceRangeLabel } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 // Static item-vs-item pages (Batch 1A, 2026-12-12). The compare TOOL at
 // /us/compare stays noindex; these pair pages are indexable. Every figure
@@ -61,9 +62,28 @@ export async function generateMetadata({
   const resolved = getVsPair(pair);
   if (!resolved) return {};
   const { itemA, itemB } = resolved;
-  const description = `${itemA.name} vs ${itemB.name} at Taco Bell: reference prices, calories, protein, carbs and sodium side by side from verified menu data.`;
+  // Title/description trims (2026-12-13 audit): the old template
+  // ("... — Price, Calories & Nutrition Compared | Taco Bell Menu")
+  // produced titles up to 116 characters. The dish names are the
+  // keyword, so they stay whole; the suffix phrase shrinks in tiers
+  // and the site-name suffix is dropped (absoluteTitle) because the
+  // pair names already carry the search intent. Descriptions use a
+  // shorter tail when the names are long, staying within 160 chars.
+  const pairNames = `${itemA.name} vs ${itemB.name}`;
+  const title =
+    `${pairNames} — Price, Calories & Nutrition`.length <= 60
+      ? `${pairNames} — Price, Calories & Nutrition`
+      : `${pairNames} — Price & Calories`.length <= 75
+        ? `${pairNames} — Price & Calories`
+        : pairNames;
+  const longDescription = `${pairNames} at Taco Bell: reference prices, calories, protein, carbs and sodium side by side from verified menu data.`;
+  const description =
+    longDescription.length <= 160
+      ? longDescription
+      : `${pairNames} at Taco Bell: prices, calories and nutrition side by side from verified data.`;
   return pageMetadata({
-    title: `${itemA.name} vs ${itemB.name} — Price, Calories & Nutrition Compared`,
+    title,
+    absoluteTitle: title,
     description,
     path: `/us/compare/${pair}`,
     keywords: [
@@ -83,6 +103,13 @@ export default async function VsPairPage({
   const resolved = getVsPair(pair);
   if (!resolved) notFound();
   const { itemA: a, itemB: b } = resolved;
+  // Other comparison pages, rotated deterministically so every pair
+  // page links to six others and receives inlinks from six others
+  // (2026-12-13 audit: pair pages had only 2 inlink sources).
+  const pairIndex = VS_PAIRS.findIndex((p) => p.pair === pair);
+  const otherPairs = Array.from({ length: 6 }, (_, i) =>
+    getVsPair(VS_PAIRS[(pairIndex + i + 1) % VS_PAIRS.length].pair),
+  ).filter((p) => p !== undefined);
   const updated = latestVerified(UNIQUE_MENU_ITEMS);
 
   const priceA = midPrice(a);
@@ -372,6 +399,31 @@ export default async function VsPairPage({
         orders. Prices are reference ranges and vary by location; nutrition figures are for
         standard builds.
       </p>
+
+      <section aria-labelledby="more-comparisons-heading" className="mt-12">
+        <h2 id="more-comparisons-heading" className="text-2xl font-extrabold">
+          More comparisons
+        </h2>
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+          {otherPairs.map((p) => (
+            <li key={p.pair}>
+              <Link
+                href={`/us/compare/${p.pair}`}
+                className="font-semibold text-[#5E2B97] hover:underline"
+              >
+                {p.itemA.name} vs {p.itemB.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm">
+          <Link href="/us/guides" className="font-semibold text-[#5E2B97] hover:underline">
+            All guides and comparisons →
+          </Link>
+        </p>
+      </section>
+
+      <RelatedGuides current={`/us/compare/${pair}`} />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

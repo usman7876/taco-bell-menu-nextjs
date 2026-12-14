@@ -6,6 +6,7 @@ import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
 import { priceRangeLabel } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
@@ -365,6 +366,8 @@ export default function RewardsPage() {
         {CHECKED}; Taco Bell can change the programme, and its own pages and terms are the
         authority. Reward-item prices are reference prices that vary by location.
       </p>
+
+      <RelatedGuides current="/us/rewards" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

@@ -6,6 +6,7 @@ import { formatDate, latestVerified, priceRangeLabel } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import GuideTable from "@/components/GuideTable";
 import { ReviewedBy } from "@/components/AuthorBox";
+import RelatedGuides from "@/components/RelatedGuides";
 
 function categoryName(slug: string): string {
   return CATEGORIES.find((c) => c.slug === slug)?.name ?? slug;
@@ -13,7 +14,7 @@ function categoryName(slug: string): string {
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
-    "Taco Bell items under $3 with verified prices, cheapest first, with calories where verified.";
+    "Taco Bell items under $3 with verified prices, cheapest first, with calories where verified. Reference prices are ranges and vary by location.";
   return pageMetadata({
     title: "Taco Bell Under $3 — Cheapest Items",
     description,
@@ -126,6 +127,8 @@ export default function UnderThreePage() {
           ))}
         </div>
       </section>
+
+      <RelatedGuides current="/us/under-3-dollars" />
 
       <div className="mt-8 border-t border-[#E7DED2] pt-4">
         <ReviewedBy />

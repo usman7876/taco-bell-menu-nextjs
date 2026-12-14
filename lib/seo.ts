@@ -8,8 +8,8 @@ import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL, SITE_DESCRIPTION } from "@/lib/site";
 import type { MenuItem } from "@/lib/data/menu";
 import type { UKMenuItem } from "@/lib/data/menu-uk";
-import { canonicalSlug } from "@/lib/data/menu";
-import { ukCanonicalSlug } from "@/lib/data/menu-uk";
+import { CATEGORIES, canonicalSlug } from "@/lib/data/menu";
+import { UK_CATEGORIES, ukCanonicalSlug } from "@/lib/data/menu-uk";
 import { priceRangeLabel } from "@/lib/format";
 
 export { SITE_NAME, SITE_URL, SITE_DESCRIPTION };
@@ -293,6 +293,115 @@ export const KEYWORD_MAP: KeywordMapping[] = [
     canonicalPath: "/us/allergen-finder",
     note: "Owned by the allergen finder tool (2026-12-13): pick an allergen, see dishes whose verified allergen list does not contain it. Dishes without verified allergen data are shown as not verified, never as safe. The allergen guide at /us/nutrition/allergens keeps the full table.",
   },
+  {
+    keyword: "Taco Bell Sauces",
+    canonicalPath: "/us/sauces",
+    note: "Owned by the sauces page (2026-12-13): all 18 sauces, dips and packets ranked by calories, with the heat ladder. Sauce add-on prices also appear on the customization guide, which does not target this cluster.",
+  },
+  {
+    keyword: "Taco Bell Catering",
+    canonicalPath: "/us/catering",
+    note: "Owned by the catering explainer (2026-12-13): no national catering menu exists, so the page covers party packs and group meals with reference prices. Distinct from 'Taco Bell Party Packs' below — watch in GSC for overlap between the two.",
+  },
+  {
+    keyword: "Taco Bell Party Packs",
+    canonicalPath: "/us/menu/party-packs",
+    note: "Owned by the party-packs category page. The catering explainer answers the catering intent and links here; if GSC shows the explainer winning party-pack queries, differentiate its title/intro rather than merging.",
+  },
+  {
+    keyword: "Taco Bell Highest Calorie",
+    canonicalPath: "/us/highest-calorie",
+    note: "Owned by the highest-calorie ranking (2026-12-13): dishes with a verified calorie figure, highest first. Mirror of 'Taco Bell Lowest Calorie'; the two pages cross-link and target opposite intents.",
+  },
+  {
+    keyword: "Taco Bell Most Sodium",
+    canonicalPath: "/us/most-sodium",
+    note: "Owned by the most-sodium ranking (2026-12-13): dishes ranked by verified sodium, highest first. Mirror of 'Taco Bell Lowest Sodium'.",
+  },
+  {
+    keyword: "Taco Bell Under $3",
+    canonicalPath: "/us/under-3-dollars",
+    note: "Owned by the under-$3 guide (2026-12-01). Nested inside the under-$5 intent — the deals family (deals / under-$3 / under-$5 / meal-deals-under-$10) is a cannibalisation watch group; each page keeps a distinct price ceiling in its title.",
+  },
+  {
+    keyword: "Cheapest Taco Bell Items by Category",
+    canonicalPath: "/us/cheapest-by-category",
+    note: "Owned by the cheapest-by-category guide (2026-12-01): one cheapest dish per category. Distinct from 'Taco Bell Best Value' (calories per dollar across the whole menu) — watch pair in GSC.",
+  },
+  {
+    keyword: "Taco Bell Gluten Free",
+    canonicalPath: "/us/gluten-free",
+    note: "Owned by the gluten-free guide (2026-12-01): dishes whose verified allergen list contains no Gluten or Wheat, framed as a guide not a guarantee. The allergen finder tool answers the interactive version of this intent.",
+  },
+  {
+    keyword: "Taco Bell Kids Menu",
+    canonicalPath: "/us/kids-menu",
+    note: "Owned by the kids-menu page (2026-12-01): there is no official US kids menu, so the page lists small, cheap, mild picks and says so plainly.",
+  },
+  {
+    keyword: "Taco Bell Meal Deals Under $10",
+    canonicalPath: "/us/meal-deals-under-10-dollars",
+    note: "Owned by the meal-deals guide (2026-12-01): combos, Luxe Boxes and party packs under $10. Part of the deals-family cannibalisation watch group.",
+  },
+  {
+    keyword: "Taco Bell Menu by Country",
+    canonicalPath: "/us/country",
+    note: "Owned by the country chooser: US and UK sections, with other countries honestly marked not built yet.",
+  },
+  // --- UK clusters (added 2026-12-13 audit batch). UK pages own the
+  // UK-qualified forms of each cluster; the unqualified forms stay with
+  // the US pages above. hreflang (below) declares the pairing so the
+  // two sections do not compete for the same query. ---
+  {
+    keyword: "Taco Bell UK Menu",
+    canonicalPath: "/uk",
+    note: "Owned by the UK homepage. UK counterpart of 'Taco Bell Menu' (/us); hreflang en-GB/en-US declares the pair.",
+  },
+  {
+    keyword: "Taco Bell UK Menu Prices",
+    canonicalPath: "/uk/menu",
+    note: "Owned by the full UK menu directory, with reference prices labelled as Just Eat Holborn delivery prices. The prices-explained page answers why they are reference prices, not the price list itself — watch pair in GSC.",
+  },
+  {
+    keyword: "Taco Bell UK Prices Explained",
+    canonicalPath: "/uk/prices-explained",
+    note: "Owned by the UK prices-explained page (2026-12-13): the reference-price method and coverage. Deliberately not targeting 'Taco Bell UK Menu Prices', which belongs to /uk/menu.",
+  },
+  {
+    keyword: "Taco Bell UK Vegan",
+    canonicalPath: "/uk/vegan-guide",
+    note: "Owned by the UK vegan guide (2026-12-13): nothing is certified vegan and UK allergens are not verified, stated prominently. UK counterpart of 'Taco Bell Vegan Menu' (/us/vegan-guide); hreflang pair.",
+  },
+  {
+    keyword: "Taco Bell UK Tacos",
+    canonicalPath: "/uk/menu/tacos",
+    note: "Owned by the UK tacos category page; hreflang pair with /us/menu/tacos.",
+  },
+  {
+    keyword: "Taco Bell UK Burritos",
+    canonicalPath: "/uk/menu/burritos",
+    note: "Owned by the UK burritos category page; hreflang pair with /us/menu/burritos.",
+  },
+  {
+    keyword: "Taco Bell UK Drinks",
+    canonicalPath: "/uk/menu/drinks",
+    note: "Owned by the UK drinks category page; hreflang pair with /us/menu/drinks.",
+  },
+  {
+    keyword: "Taco Bell UK Value Menu",
+    canonicalPath: "/uk/menu/value-menu",
+    note: "Owned by the UK Cravings Value category page; hreflang pair with /us/menu/value-menu. The US deals page keeps the unqualified 'Taco Bell Value Menu' cluster.",
+  },
+  {
+    keyword: "Taco Bell UK Vegetarian Menu",
+    canonicalPath: "/uk/menu/vegetarian-cravings",
+    note: "Owned by the UK Vegetarian category page; hreflang pair with /us/menu/vegetarian-options.",
+  },
+  {
+    keyword: "Taco Bell UK Fries",
+    canonicalPath: "/uk/menu/fries",
+    note: "Owned by the UK fries category page. No US equivalent category (US fries sit in specialties/sides), so no hreflang pair.",
+  },
 ];
 
 // Product-level guidance: individual dishes own "[Item name] Taco Bell
@@ -313,6 +422,91 @@ export function canonicalPathFor(keyword: string): string | undefined {
 export function absoluteUrl(path: string): string {
   const clean = path.startsWith("/") ? path : `/${path}`;
   return `${SITE_URL}${clean === "/" ? "" : clean}`;
+}
+
+
+// ---------------------------------------------------------------------------
+// hreflang pairing (US <-> UK)
+// ---------------------------------------------------------------------------
+// Explicit pairs of pages that genuinely are each other's localized
+// equivalent. Only these pages emit hreflang (en-US / en-GB / x-default);
+// a page with no real counterpart emits none, because a wrong pairing is
+// worse than none. Canonicals stay self-referencing on both sides, and
+// x-default points at the US version (the primary market).
+//
+// Category pairs are the categories that truly correspond. US
+// quesadillas / crunchwraps / chalupas / nachos / bowls / breakfast have
+// no UK category (those dishes sit in UK Specialities or do not exist in
+// the UK), and UK crispy-chicken / fries / fan-favourites have no US
+// category, so they are deliberately unpaired. Combos<->Meals and
+// Party Packs<->Groups are functional equivalents (main+side+drink
+// bundles; sharing packs).
+//
+// Item pairs are the 15 dishes whose canonical slug exists in BOTH
+// catalogues (checked against lib/data/menu.ts and menu-uk.ts,
+// 2026-12-13). Cross-listed copies (veg-/value-/fan- slugs) never emit
+// hreflang: their canonical points at the home item page, and hreflang
+// must reference canonical URLs only.
+
+export interface HreflangPair {
+  us: string;
+  uk: string;
+}
+
+const SHARED_ITEM_SLUGS = [
+  "black-beans",
+  "caramel-apple-empanada",
+  "chalupa-supreme",
+  "cheese-quesadilla",
+  "cheesy-gordita-crunch",
+  "cheesy-roll-up",
+  "cinnamon-twists",
+  "crunchwrap-supreme",
+  "crunchy-taco",
+  "crunchy-taco-supreme",
+  "diet-pepsi",
+  "nacho-cheese-sauce",
+  "pepsi",
+  "soft-taco",
+  "soft-taco-supreme",
+];
+
+export const HREFLANG_PAIRS: HreflangPair[] = [
+  { us: "/us", uk: "/uk" },
+  { us: "/us/menu", uk: "/uk/menu" },
+  { us: "/us/vegan-guide", uk: "/uk/vegan-guide" },
+  { us: "/us/menu/tacos", uk: "/uk/menu/tacos" },
+  { us: "/us/menu/burritos", uk: "/uk/menu/burritos" },
+  { us: "/us/menu/specialties", uk: "/uk/menu/specialities" },
+  { us: "/us/menu/sides", uk: "/uk/menu/sides" },
+  { us: "/us/menu/desserts", uk: "/uk/menu/dessert" },
+  { us: "/us/menu/drinks", uk: "/uk/menu/drinks" },
+  { us: "/us/menu/vegetarian-options", uk: "/uk/menu/vegetarian-cravings" },
+  { us: "/us/menu/combos", uk: "/uk/menu/meals" },
+  { us: "/us/menu/value-menu", uk: "/uk/menu/value-menu" },
+  { us: "/us/menu/party-packs", uk: "/uk/menu/groups" },
+  ...SHARED_ITEM_SLUGS.map((slug) => ({
+    us: `/us/item/${slug}`,
+    uk: `/uk/item/${slug}`,
+  })),
+];
+
+/**
+ * hreflang alternates for a page path, or undefined when the page has no
+ * genuine US/UK counterpart. Both members of a pair return the same
+ * three entries (reciprocal, as Google requires), with x-default on the
+ * US version.
+ */
+export function hreflangAlternates(
+  path: string
+): Record<string, string> | undefined {
+  const pair = HREFLANG_PAIRS.find((p) => p.us === path || p.uk === path);
+  if (!pair) return undefined;
+  return {
+    "en-US": absoluteUrl(pair.us),
+    "en-GB": absoluteUrl(pair.uk),
+    "x-default": absoluteUrl(pair.us),
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -387,15 +581,30 @@ export function pageMetadata({
   // canonicalPath override is given for a near-copy page.
   const url = absoluteUrl(canonicalPath ?? path);
   const imageUrl = absoluteUrl(image);
+  // hreflang only on the canonical page itself: a cross-listed copy
+  // (canonicalPath override) must not declare alternates for a URL that
+  // canonicalises elsewhere.
+  const languages =
+    canonicalPath === undefined || canonicalPath === path
+      ? hreflangAlternates(path)
+      : undefined;
   // The rendered <title> is the template suffix applied to `title`, or the
   // absolute title when one is given. og:title / twitter:title must match
   // that rendered title exactly.
-  const fullTitle = absoluteTitle ?? `${title} | ${SITE_NAME}`;
+  // Suffix trim (2026-12-13 audit): when the title already contains
+  // "Taco Bell" and the "| Taco Bell Menu" suffix would push it past the
+  // ~60 characters Google displays, the suffix is redundant and dropped.
+  // Titles without the brand keep the suffix for context.
+  const dropSuffix =
+    !absoluteTitle &&
+    title.includes("Taco Bell") &&
+    `${title} | ${SITE_NAME}`.length > 60;
+  const fullTitle = absoluteTitle ?? (dropSuffix ? title : `${title} | ${SITE_NAME}`);
   return {
-    title: absoluteTitle ? { absolute: absoluteTitle } : title,
+    title: absoluteTitle || dropSuffix ? { absolute: fullTitle } : title,
     description,
     keywords,
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...(languages ? { languages } : {}) },
     openGraph: {
       title: fullTitle,
       description,
@@ -423,6 +632,40 @@ function cleanCalorieRange(range: string): string {
   return match ? match[1] : range;
 }
 
+
+/**
+ * Lengthen a short meta description with factual additions (each a full
+ * sentence fragment ending in a period) until it reaches the 130–160
+ * character range search engines display. Additions are appended in
+ * order only while the result stays within 160 characters; nothing is
+ * truncated mid-sentence and no claim is added that the caller did not
+ * supply from verified data.
+ */
+export function padDescription(description: string, additions: string[]): string {
+  let result = description.trim();
+  for (const addition of additions) {
+    if (result.length >= 130) break;
+    const candidate = `${result} ${addition.trim()}`;
+    if (candidate.length <= 160) result = candidate;
+  }
+  return result;
+}
+
+/**
+ * Pick the best meta description from candidate wordings of decreasing
+ * richness: the first that lands in the 130–160 display range, else the
+ * longest that fits within 160, else the shortest candidate.
+ */
+function pickDescription(candidates: string[]): string {
+  const inRange = candidates.find((c) => c.length >= 130 && c.length <= 160);
+  if (inRange) return inRange;
+  const fitting = candidates.filter((c) => c.length <= 160);
+  if (fitting.length > 0) {
+    return fitting.reduce((a, b) => (b.length > a.length ? b : a));
+  }
+  return candidates[candidates.length - 1];
+}
+
 /**
  * Meta description for an item page, generated from the item's own verified
  * data: name, calories (number, published range, or an honest "not
@@ -444,11 +687,36 @@ export function itemMetaDescription(item: MenuItem, qualifier?: string): string 
           ? cleanCalorieRange(item.calorieRange)
           : "Calories not verified";
   const priceText = item.priceMin != null ? priceRangeLabel(item) : "Price not verified";
-  const tail = "Reference prices and calories for the US Taco Bell menu.";
-  const full = `${name} — ${calText}, ${priceText}. ${tail}`;
-  if (full.length <= 160) return full;
-  const shortTail = "Prices and calories, US Taco Bell.";
-  return `${name} — ${calText}, ${priceText}. ${shortTail}`;
+  const base = `${name} — ${calText}, ${priceText}.`;
+  // Enrichment facts, all from this item's own verified data (2026-12-13
+  // audit: 176 descriptions were under 110 characters). Category and
+  // vegetarian status are always known; protein only when verified.
+  const categoryName =
+    CATEGORIES.find((c) => c.slug === item.category)?.name ?? item.category;
+  const facts = [
+    `Listed under ${categoryName} on the US Taco Bell menu`,
+    item.vegetarian ? "listed as vegetarian" : "not listed as vegetarian",
+    ...(item.nutrition.protein != null
+      ? [`${item.nutrition.protein}g protein`]
+      : []),
+  ];
+  const factSentence = (count: number) =>
+    count > 0 ? ` ${facts.slice(0, count).join(", ")}.` : "";
+  return pickDescription([
+    `${base}${factSentence(3)} Reference prices vary by location; nutrition and allergens inside.`,
+    `${base}${factSentence(3)} Reference prices vary by location.`,
+    `${base}${factSentence(2)} Reference prices vary by location; nutrition, allergens and customization options inside.`,
+    `${base}${factSentence(2)} Reference prices and calories for the US Taco Bell menu.`,
+    `${base}${factSentence(2)} Reference prices vary by location; nutrition and allergens inside.`,
+    `${base}${factSentence(2)} Reference prices vary by location.`,
+    `${base}${factSentence(1)} Reference prices vary by location; nutrition, allergens and customization options inside.`,
+    `${base}${factSentence(1)} Reference prices and calories for the US Taco Bell menu.`,
+    `${base}${factSentence(2)} Prices vary by location; nutrition inside.`,
+    `${base}${factSentence(1)} Reference prices vary by location; nutrition and allergens inside.`,
+    `${base} Reference prices vary by location; nutrition, allergens and customization options inside.`,
+    `${base} Reference prices and calories for the US Taco Bell menu.`,
+    `${base} Prices and calories, US Taco Bell.`,
+  ]);
 }
 
 /**
@@ -627,11 +895,37 @@ export function ukItemMetaDescription(item: UKMenuItem, qualifier?: string): str
           ? cleanUKCalorieRange(item.calorieRange)
           : "Calories not verified";
   const priceText = item.priceMin != null ? priceRangeLabel(item) : "Price not verified";
-  const tail = "Reference prices and calories for the UK Taco Bell menu.";
-  const full = `${name} — ${calText}, ${priceText}. ${tail}`;
-  if (full.length <= 160) return full;
-  const shortTail = "Prices and calories, UK Taco Bell.";
-  return `${name} — ${calText}, ${priceText}. ${shortTail}`;
+  const base = `${name} — ${calText}, ${priceText}.`;
+  // Same enrichment as the US template, from this item's own data. UK
+  // protein is unverified across the catalogue, so it is only included
+  // if a verified figure ever appears. Prices stay labelled reference
+  // prices (Just Eat Holborn delivery prices, not in-store prices).
+  const categoryName =
+    UK_CATEGORIES.find((c) => c.slug === item.category)?.name ?? item.category;
+  const facts = [
+    `Listed under ${categoryName} on the UK Taco Bell menu`,
+    item.vegetarian ? "listed as vegetarian" : "not listed as vegetarian",
+    ...(item.nutrition.protein != null
+      ? [`${item.nutrition.protein}g protein`]
+      : []),
+  ];
+  const factSentence = (count: number) =>
+    count > 0 ? ` ${facts.slice(0, count).join(", ")}.` : "";
+  return pickDescription([
+    `${base}${factSentence(3)} Reference prices vary by location; nutrition inside.`,
+    `${base}${factSentence(3)} Reference prices vary by location.`,
+    `${base}${factSentence(2)} Reference prices vary by location; nutrition and vegetarian status inside.`,
+    `${base}${factSentence(2)} Reference prices and calories for the UK Taco Bell menu.`,
+    `${base}${factSentence(2)} Reference prices vary by location; nutrition inside.`,
+    `${base}${factSentence(2)} Reference prices vary by location.`,
+    `${base}${factSentence(1)} Reference prices vary by location; nutrition and vegetarian status inside.`,
+    `${base}${factSentence(1)} Reference prices and calories for the UK Taco Bell menu.`,
+    `${base}${factSentence(2)} Prices vary by location; nutrition inside.`,
+    `${base}${factSentence(1)} Reference prices vary by location; nutrition inside.`,
+    `${base} Reference prices vary by location; nutrition and vegetarian status inside.`,
+    `${base} Reference prices and calories for the UK Taco Bell menu.`,
+    `${base} Prices and calories, UK Taco Bell.`,
+  ]);
 }
 
 /**
@@ -650,6 +944,71 @@ export function buildUKMenuItemJsonLd(item: UKMenuItem): Record<string, unknown>
     nutrition: {
       "@type": "NutritionInformation",
       calories: `${item.calories} calories`,
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------
+// ItemList + WebApplication structured data (2026-12-13 audit batch)
+// ---------------------------------------------------------------------------
+
+export interface ItemListEntry {
+  name: string;
+  path: string;
+}
+
+/**
+ * ItemList for a page that visibly lists items (category pages, menu
+ * directory, ranking guides). Callers must pass only items actually
+ * visible on the page, in visible order — schema must never list
+ * anything the visitor cannot see. No ratings, prices or offers: each
+ * entry is a plain name + URL ListItem.
+ */
+export function buildItemListJsonLd(options: {
+  name: string;
+  path: string;
+  items: ItemListEntry[];
+}): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: options.name,
+    url: absoluteUrl(options.path),
+    numberOfItems: options.items.length,
+    itemListElement: options.items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: absoluteUrl(item.path),
+    })),
+  };
+}
+
+/**
+ * WebApplication for the site's real interactive tools (meal builder,
+ * allergen finder, compare tool). The tools run in the browser on the
+ * site's own verified data and are free to use; no "offers" block is
+ * added — this site sells nothing, and an Offer would imply commerce.
+ */
+export function buildWebApplicationJsonLd(options: {
+  name: string;
+  path: string;
+  description: string;
+}): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: options.name,
+    url: absoluteUrl(options.path),
+    description: options.description,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Any",
+    isAccessibleForFree: true,
+    inLanguage: "en-US",
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
     },
   };
 }

@@ -30,8 +30,8 @@ export async function generateMetadata(): Promise<Metadata> {
  * Dairy or egg words in an item's listed ingredients. Used only to sort
  * dishes into the table below — "no dairy or egg in the listed
  * ingredients" is not a vegan claim, and the page says so everywhere.
- * UK allergen data is not verified on this site, so this sorting is
- * weaker than the US equivalent and is labelled that way.
+ * Allergen declarations were adopted 15 Dec 2026; this sorting still
+ * uses listed ingredients and is labelled as not a vegan claim.
  */
 function hasDairyOrEgg(ingredients: string[]): boolean {
   return ingredients.some((ing) =>
@@ -48,7 +48,7 @@ export default function UkVeganGuidePage() {
   const vegetarian = UNIQUE_UK_MENU_ITEMS.filter((i) => i.vegetarian);
   // Vegetarian food (drinks left out) with no dairy or egg in the listed
   // ingredients. Still not labelled vegan: nothing here is certified
-  // vegan and UK allergens are not verified on this site.
+  // vegan; allergen declarations checked 15 Dec 2026, cross-contact remains.
   const noDairyListed = vegetarian
     .filter(
       (i) =>
@@ -71,7 +71,7 @@ export default function UkVeganGuidePage() {
   const faqs = [
     {
       question: "Does Taco Bell UK have vegan options?",
-      answer: `Nothing on the UK menu is certified vegan in the data this site holds, and UK allergen information is not verified here, so no dish is labelled vegan on this page. What does exist: ${vegetarian.length} dishes listed as vegetarian, an official Vegetarian category with six dishes, and ${blackBeanChoice.length} dishes where you can choose a black-bean filling instead of beef or chicken. Treat this page as ordering guidance and confirm ingredients in store or in the app.`,
+      answer: `Nothing on the UK menu is certified vegan in the data this site holds, so no dish is labelled vegan on this page. Allergen declarations from Taco Bell UK's official ingredient statements were checked on 15 December 2026 and are shown on each item page, but cross-contact in the kitchen is possible. What does exist: ${vegetarian.length} dishes listed as vegetarian, an official Vegetarian category with six dishes, and ${blackBeanChoice.length} dishes where you can choose a black-bean filling instead of beef or chicken. Treat this page as ordering guidance and confirm ingredients in store or in the app.`,
     },
     {
       question: "What can vegans eat at Taco Bell UK?",
@@ -86,7 +86,7 @@ export default function UkVeganGuidePage() {
     {
       question: "Are Taco Bell UK fries vegan?",
       answer:
-        "Seasoned Fries list only 'seasoned fries' as their ingredient on this site, with no dairy or egg named — but the seasoning blend and frying oil are not verified here, and UK allergens are not verified on this site at all. So the honest answer is: not verified. Cheesy Topped Fries are not vegan as listed; they come with nacho cheese sauce and sour cream.",
+        "Seasoned Fries declare barley, wheat and sulphites in Taco Bell UK's official ingredient statements (checked 15 December 2026), with no milk or egg declared — but they are not certified vegan, frying oil and cross-contact are not guaranteed, so the honest answer is still: not verified as vegan. Cheesy Topped Fries are not vegan as listed; they come with nacho cheese sauce and sour cream.",
     },
     {
       question: "How much do the vegetarian options cost at Taco Bell UK?",
@@ -116,8 +116,9 @@ export default function UkVeganGuidePage() {
       <h1 className="text-3xl font-extrabold sm:text-4xl">Taco Bell UK vegan guide</h1>
       <p className="mt-2 max-w-3xl text-[#6B6259]">
         Honest answer first: <strong>no dish on the Taco Bell UK menu is certified vegan</strong>{" "}
-        in the data this site holds, and UK allergen information is not verified here, so this
-        guide does not label any dish vegan. What it does show, from the site&apos;s own UK menu
+        in the data this site holds, so this guide does not label any dish vegan. Allergen
+        declarations were checked against Taco Bell UK&apos;s official ingredient statements on
+        15 December 2026 and appear on each item page, but kitchen cross-contact is possible. What it does show, from the site&apos;s own UK menu
         data, is the {vegetarian.length} dishes listed as vegetarian, the dishes where you can
         choose a black-bean filling, and which vegetarian dishes list no dairy or egg in their
         ingredients. Confirm ingredients in store or in the app before ordering.
@@ -131,12 +132,11 @@ export default function UkVeganGuidePage() {
         <h2 id="why-heading" className="text-xl font-extrabold">Why nothing here is called vegan</h2>
         <p className="mt-3 text-sm leading-relaxed text-[#232323]">
           The UK data on this site comes from Taco Bell UK&apos;s official menu pages (items,
-          descriptions, vegetarian flags), its official nutrition table (calories, where
-          published) and Just Eat delivery prices for one London branch — all checked 30
-          November 2026. The official allergen tool is interactive and was not extracted per
-          item, so <strong>allergens are not verified for any UK dish here</strong>. Without
-          verified allergens or a vegan certification from Taco Bell, calling a dish vegan would
-          be a guess. Vegetarian on this page means exactly what the official menu flag means:
+          descriptions, vegetarian flags), its official nutrition table and ingredient
+          statements (calories, full nutrition and allergens, checked 15 December 2026) and
+          Just Eat delivery prices for one London branch. Even with declared allergens, without
+          a vegan certification from Taco Bell — and with kitchen cross-contact possible —
+          calling a dish vegan would be a guess. Vegetarian on this page means exactly what the official menu flag means:
           no meat. Cheese, sour cream and creamy sauces are still in most vegetarian mains as
           listed.
         </p>
@@ -253,7 +253,7 @@ export default function UkVeganGuidePage() {
 
       <p className="mt-12 max-w-3xl rounded-md border border-[#E7DED2] bg-white p-5 text-sm text-[#6B6259]">
         This is an independent reference guide, not affiliated with Taco Bell. No UK dish is
-        certified vegan in the data this site holds and UK allergens are not verified here —
+        certified vegan in the data this site holds; allergen declarations were checked 15 December 2026 but cross-contact is possible —
         confirm ingredients before ordering. Back to the{" "}
         <Link href="/uk/menu" className="font-semibold text-[#5E2B97] hover:underline">
           full UK menu

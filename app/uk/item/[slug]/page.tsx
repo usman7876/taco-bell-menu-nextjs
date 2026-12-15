@@ -281,11 +281,38 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
 
         <section aria-labelledby="allergens-heading" className="rounded-md border border-[#E7DED2] bg-white p-5">
           <h2 id="allergens-heading" className="text-xl font-extrabold">Allergens</h2>
-          <p className="mt-3 text-sm text-[#6B6259]">
-            Allergens for this item are not verified — Taco Bell UK&apos;s allergen tool is
-            interactive and was not extracted per item. If you have an allergy, confirm with the
-            restaurant before ordering.
-          </p>
+          {item.allergensVerified ? (
+            <>
+              <p className="mt-3 text-sm text-[#232323]">
+                {item.allergens.length > 0 ? (
+                  <>
+                    Contains: <strong>{item.allergens.join(", ")}</strong>
+                    {item.allergensMayContain && item.allergensMayContain.length > 0
+                      ? <> · May contain: <strong>{item.allergensMayContain.join(", ")}</strong></>
+                      : null}{" "}
+                    — from Taco Bell UK&apos;s official ingredient statements, checked 15
+                    December 2026.
+                  </>
+                ) : (
+                  <>
+                    No allergens are declared for this item in Taco Bell UK&apos;s official
+                    ingredient statements, checked 15 December 2026.
+                  </>
+                )}
+              </p>
+              <p className="mt-2 text-xs text-[#6B6259]">
+                Dishes are prepared in kitchens that handle milk, egg, cereals containing
+                gluten, soy, mustard, celery, sulphites and other allergens, so cross-contact
+                is possible and no dish can be guaranteed free from any allergen. If you have
+                an allergy, confirm with the restaurant before ordering.
+              </p>
+            </>
+          ) : (
+            <p className="mt-3 text-sm text-[#6B6259]">
+              Allergens for this item are not verified yet. If you have an allergy, confirm
+              with the restaurant before ordering.
+            </p>
+          )}
         </section>
       </div>
 
@@ -306,12 +333,21 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
       <section aria-labelledby="nutrition-heading" className="mt-8 rounded-md border border-[#E7DED2] bg-white p-5">
         <h2 id="nutrition-heading" className="text-xl font-extrabold">Nutrition facts</h2>
         <div className="mt-3 max-w-2xl">
-          <NutritionTable nutrition={item.nutrition} serving={item.servingInfo} calories={item.calories} />
+          <NutritionTable
+            nutrition={item.nutrition}
+            serving={item.servingInfo}
+            calories={item.calories}
+            calorieRange={item.calorieRange}
+            ranges={item.nutritionRanges}
+            saltInsteadOfSodium
+          />
         </div>
         <p className="mt-3 text-xs text-[#6B6259]">
-          The official UK nutrition table gives calories only — protein, fat, carbohydrates,
-          fibre, sugar and sodium are not published per item for the UK menu, so they are shown
-          as “Not verified”. Values we could not confirm are never invented.
+          From Taco Bell UK&apos;s official nutrition table (Nutritionix), checked 15 December
+          2026. Salt is shown in grams, as published in the UK. Where a dish varies by filling,
+          side or size, ranges cover every published variant. Values the official table does
+          not give — or that look like errors in it — are shown as “Not verified” and are never
+          invented.
         </p>
       </section>
 
@@ -387,7 +423,8 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
           </p>
           {item.nutritionSourceUrl ? (
             <p className="mt-3 text-sm text-[#6B6259]">
-              Calories: Taco Bell UK nutrition table (Nutritionix), verified{" "}
+              Nutrition &amp; allergens: Taco Bell UK official nutrition table and ingredient
+              statements (Nutritionix), verified{" "}
               <span className="font-semibold text-[#1F1B24]">{formatDateGB(item.nutritionVerificationDate)}</span>
               {" · "}
               <a href={item.nutritionSourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#5E2B97] hover:underline">

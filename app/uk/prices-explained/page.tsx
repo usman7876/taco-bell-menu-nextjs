@@ -150,10 +150,11 @@ export default function UkPricesExplainedPage() {
         <p className="mt-3 text-sm leading-relaxed text-[#232323]">
           UK calories come only from Taco Bell UK&apos;s official nutrition table. {calSingle} of
           the {total} dishes have a single official calorie figure, {calRange} publish a range
-          (sizes or fillings change the number), and {calNone} — mostly meals and boxes, which
-          the table lists by filling and size — have no single figure and show &ldquo;Not
-          verified&rdquo;. UK allergens and full nutrition are not verified on this site at all,
-          because the official allergen tool is interactive and was not extracted per item. The{" "}
+          (fillings, sides or sizes change the number), and {calNone} have no figure we could
+          verify and show &ldquo;Not verified&rdquo;. Full nutrition and allergens were adopted
+          from Taco Bell UK&apos;s official Nutritionix table and ingredient statements on
+          15 December 2026; a handful of values that look like errors in the official table
+          are withheld rather than published. The{" "}
           <Link href="/uk/vegan-guide" className="font-semibold text-[#5E2B97] hover:underline">
             UK vegan guide
           </Link>{" "}

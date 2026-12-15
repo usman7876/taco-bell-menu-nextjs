@@ -199,9 +199,9 @@ export default async function UkCategoryPage({ params }: { params: Promise<{ cat
           </p>
         ) : null}
         <p className="mt-3 text-sm text-[#6B6259]">
-          Calorie figures come from Taco Bell UK&apos;s own nutrition table (Nutritionix) where
-          listed. Full nutrition and allergens are not published per item for the UK menu, so
-          they are shown as not verified. Every item page in this category links to its own
+          Calories, full nutrition and allergens come from Taco Bell UK&apos;s own nutrition
+          table and ingredient statements (Nutritionix), checked 15 December 2026. Every item
+          page in this category links to its own
           source, so any figure can be checked.
         </p>
         <div className="mt-3">

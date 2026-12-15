@@ -10,9 +10,9 @@ import { caloriesLabel, formatDateGB, priceRangeLabel } from "@/lib/format";
  * Answer-first table for a UK category page: one row per dish with its
  * delivery reference price, calories, vegetarian status and allergens.
  * Mirrors components/CategoryAnswerTable.tsx, but links to /uk/item/
- * pages and uses the UK rules: allergens are ALWAYS "Not verified"
- * (the official UK allergen tool is interactive and was not extracted
- * per item), and the source is tacobell.co.uk.
+ * pages and uses the UK rules: allergens come from Taco Bell UK's
+ * official ingredient statements (checked 15 Dec 2026) where a
+ * declaration was found, otherwise "Not verified".
  */
 
 type SortKey = "relevance" | "price-asc" | "price-desc" | "calories-asc" | "calories-desc";
@@ -167,7 +167,13 @@ export default function UkCategoryAnswerTable({
                 <td className="py-2.5 pr-3 text-right font-semibold">{priceRangeLabel(item)}</td>
                 <td className="py-2.5 pr-3 text-right font-semibold">{caloriesLabel(item)}</td>
                 <td className="py-2.5 pr-3 text-center font-semibold">{item.vegetarian ? "Yes" : "No"}</td>
-                <td className="py-2.5 pr-3 text-[#6B6259]">Not verified</td>
+                <td className="py-2.5 pr-3 text-[#6B6259]">
+                  {item.allergensVerified
+                    ? item.allergens.length > 0
+                      ? item.allergens.join(", ")
+                      : "None declared"
+                    : "Not verified"}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -186,9 +192,10 @@ export default function UkCategoryAnswerTable({
         {sources.length === 1
           ? null
           : " — each item page links its own source page"}
-        . Calories come from Taco Bell UK&apos;s own nutrition table (Nutritionix); full nutrition
-        and allergens are not published per item for the UK menu, so they are shown as not
-        verified. Prices are delivery reference prices from Just Eat, Taco Bell Holborn, London,
+        . Calories, full nutrition and allergens come from Taco Bell UK&apos;s own nutrition
+        table and ingredient statements (Nutritionix), checked 15 December 2026; dishes vary
+        by filling, side and size, so ranges are shown where the table lists variants.
+        Prices are delivery reference prices from Just Eat, Taco Bell Holborn, London,
         seen 30 November 2026 — not official or national prices.
       </p>
     </div>

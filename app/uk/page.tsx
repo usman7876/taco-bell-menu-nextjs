@@ -116,7 +116,7 @@ export default function UkHomePage() {
     {
       question: "What is the lowest-calorie food at Taco Bell UK?",
       answer: lowestCalFood
-        ? `The ${lowestCalFood.name}, at ${lowestCalFood.calories} kcal. Several zero-sugar drinks list 0 kcal, including Diet Pepsi and 7UP Free. Meal calories are not listed as a single figure: the official UK nutrition table lists meals by filling and size.`
+        ? `The ${lowestCalFood.name}, at ${lowestCalFood.calories} kcal. Several zero-sugar drinks list 0 kcal, including Diet Pepsi and 7UP Free. Meal calories vary by filling, side and size, so meals show ranges from the official UK nutrition table.`
         : "No dish has a verified calorie figure yet.",
     },
     {

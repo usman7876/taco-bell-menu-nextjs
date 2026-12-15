@@ -167,6 +167,8 @@ export type Nutrition = {
   dietaryFiber: number | null;
   sugar: number | null;
   sodium: number | null;
+  /** UK only: salt in grams, as published (never converted to sodium mg). */
+  salt?: number | null;
 };
 
 export type MenuItem = {
@@ -207,6 +209,14 @@ export type MenuItem = {
   /** Extra FAQs shown on this item's page (visible + FAQPage JSON-LD), used
    *  to answer the exact questions people type into Google for this dish. */
   extraFaqs?: { question: string; answer: string }[];
+  /** UK variant items (filling/size/side): per-nutrient min–max display
+   *  strings from the official table, e.g. { protein: '8.7–11 g' }. */
+  nutritionRanges?: Partial<Record<keyof Nutrition, string>>;
+  /** True when allergens were checked against official declarations —
+   *  distinguishes a verified empty list from "not verified". */
+  allergensVerified?: boolean;
+  /** Official "may contain" declarations, kept separate from allergens. */
+  allergensMayContain?: string[];
 };
 
 const OFFICIAL_FOOD = 'https://www.tacobell.com/food';

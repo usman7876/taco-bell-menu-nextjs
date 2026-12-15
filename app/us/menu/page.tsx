@@ -10,9 +10,9 @@ import RelatedGuides from "@/components/RelatedGuides";
 import { ReviewedBy } from "@/components/AuthorBox";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Taco Bell Prices — Full Menu With Prices (US)",
+  title: "Taco Bell Menu With Prices 2026 — All 152 Items (US)",
   description:
-    "Browse the full US Taco Bell menu with reference prices and calories for 152 dishes across 16 categories. Prices are ranges and vary by location.",
+    "Full Taco Bell menu with prices for all 152 US items, from $0.50 sides to party packs — calories and allergen notes included. Prices vary by location.",
   path: "/us/menu",
   keywords: ["Taco Bell prices", "Taco Bell menu prices", "Taco Bell menu with prices", "Taco Bell menu items"],
 });

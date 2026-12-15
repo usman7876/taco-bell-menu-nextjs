@@ -6,9 +6,9 @@ import { ReviewedBy } from "@/components/AuthorBox";
 import RelatedGuides from "@/components/RelatedGuides";
 
 export const metadata = pageMetadata({
-  title: "Taco Bell Allergen Information (US)",
+  title: "Taco Bell Allergens — Milk, Gluten, Wheat, Egg & Soy (US)",
   description:
-    "Taco Bell allergen information for the US menu: the 11 allergens covered by Taco Bell's tool, and per-item allergens for the dishes in its nutrition table.",
+    "Which Taco Bell items contain milk, gluten, wheat, egg or soy? Per-item allergen lists from Taco Bell's nutrition table, plus the 11 allergens its tool covers.",
   path: "/us/nutrition/allergens",
   keywords: ["Taco Bell allergen information", "Taco Bell allergens", "Taco Bell gluten free", "Taco Bell allergy"],
 });
@@ -73,9 +73,9 @@ export default function AllergenGuidePage() {
           __html: JSON.stringify(
             buildWebPageJsonLd({
               path: "/us/nutrition/allergens",
-              title: "Taco Bell Allergen Information (US)",
+              title: "Taco Bell Allergens — Milk, Gluten, Wheat, Egg & Soy (US)",
               description:
-                "Taco Bell allergen information for the US menu: the 11 allergens covered, what is not used in regular items, and which items have verified per-item allergens.",
+                "Which Taco Bell items contain milk, gluten, wheat, egg or soy? Per-item allergen lists from Taco Bell's nutrition table, plus the 11 allergens its tool covers.",
               dateModified: "2026-11-26",
             }),
           ),

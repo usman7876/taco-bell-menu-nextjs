@@ -11,9 +11,9 @@ import RelatedGuides from "@/components/RelatedGuides";
 import { ReviewedBy } from "@/components/AuthorBox";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Taco Bell Prices UK — Full Menu With Prices (UK)",
+  title: "Taco Bell Menu UK With Prices 2026 — All 93 Items",
   description:
-    "Browse the full UK Taco Bell menu with delivery reference prices and calories for 93 dishes across 13 categories. Prices from Just Eat, Taco Bell Holborn.",
+    "Full Taco Bell UK menu with prices for all 93 items across 13 categories, plus calories where verified. Delivery reference prices from Just Eat, Holborn.",
   path: "/uk/menu",
   keywords: ["Taco Bell prices UK", "Taco Bell UK menu prices", "Taco Bell UK menu with prices", "Taco Bell UK menu items"],
   locale: "en_GB",

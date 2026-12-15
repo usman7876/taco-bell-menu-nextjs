@@ -16,8 +16,8 @@ export const metadata: Metadata = pageMetadata({
   // Absolute title: the layout's "%s | Taco Bell Menu" template would
   // otherwise repeat the site name ("... | Taco Bell Menu | Taco Bell
   // Menu"). The title below already contains the site name once.
-  absoluteTitle: "Taco Bell Menu (US): Prices, Calories & Nutrition",
-  title: "Taco Bell Menu (US): Prices, Calories & Nutrition",
+  absoluteTitle: "Taco Bell Menu 2026 (US): Prices, Calories & Nutrition",
+  title: "Taco Bell Menu 2026 (US): Prices, Calories & Nutrition",
   description:
     "The full US Taco Bell menu: reference prices and calories for 152 dishes across 16 categories, plus allergen and vegetarian notes. Prices vary by location.",
   path: "/us",

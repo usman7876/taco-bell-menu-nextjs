@@ -51,23 +51,38 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       : item.category === "value-menu"
         ? "Value Menu"
         : category?.name;
-  // Titles are kept near the ~60-character display length Google shows:
-  // "— Taco Bell Price & Calories" (29 chars) instead of the old
-  // "— Taco Bell Price, Calories & Nutrition" (41 chars). The dish name
-  // stays first (it is the keyword), with "Taco Bell", "Price" and
-  // "Calories" right behind it. Very long dish names still run past 60
-  // characters on their own — that cannot be fixed without cutting the
-  // dish name itself, so those titles stay long.
-  // Tiered suffix (2026-12-13 audit): keep the rendered title within
-  // the ~60 characters Google displays where the dish name allows it.
-  // Short names keep the full "Taco Bell Price & Calories" phrase;
-  // longer names drop words from the suffix, never from the dish name.
-  const titleWithSuffix = (name: string): string =>
-    `${name} — Taco Bell Price & Calories`.length <= 60
-      ? `${name} — Taco Bell Price & Calories`
-      : `${name} — Price & Calories`.length <= 60
-        ? `${name} — Price & Calories`
-        : `${name} — Taco Bell`;
+  // CTR template (2026-12-15, from Search Console data): item pages rank
+  // around position 8–10 with near-zero clicks, so the title now leads
+  // with the two facts searchers want — the verified reference price and
+  // calories — e.g. "Discovery Luxe Box: $9.00–$11.00, 1430–1710 cal —
+  // Taco Bell". Only verified figures are used: a missing price or
+  // calorie figure is simply left out (never estimated), and when the
+  // name is too long for the figures to fit the ~60 characters Google
+  // displays, the title falls back to the previous tiered suffixes,
+  // dropping words from the suffix, never from the dish name. Prices are
+  // reference ranges; the description and page keep the "vary by
+  // location" labelling.
+  const compactPrice =
+    item.priceMin != null ? priceRangeLabel(item).replace(/ – /g, "–") : null;
+  const compactCalories =
+    item.calories != null
+      ? `${item.calories} cal`
+      : item.calorieRange && !item.calorieRange.startsWith("Not verified")
+        ? // Keep "170 cal per taco" whole — dropping "per taco" would
+          // misstate a party pack's calories; other ranges keep only
+          // the "low–high cal" part, dropping trailing notes.
+          (item.calorieRange.match(/^([\d,]+(?:\s*[–-]\s*[\d,]+)?\s*cal(?:\s+per\s+\w+)?)/)?.[1] ??
+          null)
+        : null;
+  const figures = [compactPrice, compactCalories].filter(Boolean).join(", ");
+  const titleWithSuffix = (name: string): string => {
+    const candidates = [
+      ...(figures ? [`${name}: ${figures} — Taco Bell`, `${name}: ${figures}`] : []),
+      `${name} — Taco Bell Price & Calories`,
+      `${name} — Price & Calories`,
+    ];
+    return candidates.find((c) => c.length <= 60) ?? `${name} — Taco Bell`;
+  };
   const title =
     mainEntry && category
       ? titleWithSuffix(`${item.name} (${copyLabel})`)

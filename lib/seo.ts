@@ -625,10 +625,12 @@ export function pageMetadata({
 
 /**
  * Keep only the "number cal" or "low–high cal" part of a published calorie
- * range, dropping trailing notes such as "depending on drink".
+ * range, dropping trailing notes such as "depending on drink". A
+ * "per taco" / "per item" qualifier is kept — dropping it would misstate
+ * a party pack's calories as the whole pack's (2026-12-15 CTR batch).
  */
 function cleanCalorieRange(range: string): string {
-  const match = range.match(/^([\d,]+(?:\s*[–-]\s*[\d,]+)?\s*cal)/);
+  const match = range.match(/^([\d,]+(?:\s*[–-]\s*[\d,]+)?\s*cal(?:\s+per\s+\w+)?)/);
   return match ? match[1] : range;
 }
 
@@ -687,7 +689,14 @@ export function itemMetaDescription(item: MenuItem, qualifier?: string): string 
           ? cleanCalorieRange(item.calorieRange)
           : "Calories not verified";
   const priceText = item.priceMin != null ? priceRangeLabel(item) : "Price not verified";
-  const base = `${name} — ${calText}, ${priceText}.`;
+  // CTR wording (2026-12-15): brand + price first, matching how people
+  // search ("discovery luxe box" price queries). When the price is not
+  // verified the calorie figure leads instead, so the snippet never opens
+  // with a missing number.
+  const base =
+    item.priceMin != null
+      ? `${name} at Taco Bell — ${priceText}, ${calText}.`
+      : `${name} at Taco Bell — ${calText}. Price not verified.`;
   // Enrichment facts, all from this item's own verified data (2026-12-13
   // audit: 176 descriptions were under 110 characters). Category and
   // vegetarian status are always known; protein only when verified.
@@ -703,6 +712,7 @@ export function itemMetaDescription(item: MenuItem, qualifier?: string): string 
   const factSentence = (count: number) =>
     count > 0 ? ` ${facts.slice(0, count).join(", ")}.` : "";
   return pickDescription([
+    `${base}${factSentence(3)} What's inside, nutrition and allergens inside. Prices vary by location.`,
     `${base}${factSentence(3)} Reference prices vary by location; nutrition and allergens inside.`,
     `${base}${factSentence(3)} Reference prices vary by location.`,
     `${base}${factSentence(2)} Reference prices vary by location; nutrition, allergens and customization options inside.`,
@@ -714,6 +724,8 @@ export function itemMetaDescription(item: MenuItem, qualifier?: string): string 
     `${base}${factSentence(2)} Prices vary by location; nutrition inside.`,
     `${base}${factSentence(1)} Reference prices vary by location; nutrition and allergens inside.`,
     `${base} Reference prices vary by location; nutrition, allergens and customization options inside.`,
+    `${base} Prices vary by location; nutrition, allergens and ingredients inside.`,
+    `${base} Reference prices vary by location; see nutrition and allergens inside.`,
     `${base} Reference prices and calories for the US Taco Bell menu.`,
     `${base} Prices and calories, US Taco Bell.`,
   ]);

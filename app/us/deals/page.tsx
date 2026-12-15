@@ -10,9 +10,9 @@ import { ReviewedBy } from "@/components/AuthorBox";
 import RelatedGuides from "@/components/RelatedGuides";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Taco Bell Deals & Value Menu (US)",
+  title: "Taco Bell Deals 2026 — Value Menu, Luxe Boxes & Combos",
   description:
-    "Taco Bell deals in the US: the Luxe Value Menu, Luxe Boxes, combos and party packs, with reference prices. Prices vary by location.",
+    "Taco Bell deals for 2026: Luxe Value Menu items at $2.99 or less, Luxe Boxes from $5.00, combos and party packs — with reference prices that vary by location.",
   path: "/us/deals",
   keywords: ["Taco Bell deals", "Taco Bell value menu", "Taco Bell dollar menu", "Taco Bell combos"],
 });

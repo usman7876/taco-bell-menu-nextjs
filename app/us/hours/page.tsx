@@ -8,9 +8,9 @@ import RelatedGuides from "@/components/RelatedGuides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
-    "Taco Bell hours vary by location. Typical opening, closing, drive-thru and breakfast times, plus how to check your local store's hours.";
+    "Taco Bell opening and closing times, drive-thru hours and breakfast until 11:00 a.m. — plus how to check your local store. Hours vary by location.";
   return pageMetadata({
-    title: "Taco Bell Hours — Opening, Closing & Breakfast Times",
+    title: "Taco Bell Hours — What Time Does It Open & Close?",
     description,
     path: "/us/hours",
     keywords: [

@@ -26,9 +26,9 @@ import RelatedGuides from "@/components/RelatedGuides";
  * where both were recorded.
  */
 export const metadata: Metadata = pageMetadata({
-  title: "Taco Bell Discontinued Items — What Left the Menu",
+  title: "Taco Bell Discontinued Items 2026 — What Left the Menu",
   description:
-    "Dishes that left the Taco Bell menu, from our own checks of tacobell.com on 20 and 26 November and 1 December 2026. No rumours — only what the menu showed.",
+    "5 dishes left the Taco Bell menu in our Nov–Dec 2026 checks of tacobell.com, incl. Double Dipping Burritos & Baja Midnight. Dates and details, no rumours.",
   path: "/us/discontinued",
   keywords: [
     "taco bell discontinued items",

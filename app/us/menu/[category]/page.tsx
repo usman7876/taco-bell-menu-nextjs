@@ -26,6 +26,56 @@ function categoryTitle(slug: string, name: string): string {
   return `Taco Bell ${name} Menu — Prices & Calories (US)`;
 }
 
+/**
+ * CTR overrides (2026-12-15, from Search Console data): the categories
+ * with the most impressions and near-zero clicks get titles/descriptions
+ * written in the exact language people search ("party pack", "family
+ * pack", "drinks menu") with concrete hooks — item counts and price /
+ * calorie ranges taken from the category intros in lib/data/menu.ts,
+ * which are computed from the same verified data. Categories not listed
+ * here keep the template above. Rendered titles stay ≤60 chars: every
+ * title contains "Taco Bell", so pageMetadata drops the site suffix.
+ */
+const CATEGORY_META_OVERRIDES: Record<string, { title: string; description: string }> = {
+  drinks: {
+    title: "Taco Bell Drinks Menu 2026 — Prices & Calories (US)",
+    description:
+      "All 39 Taco Bell drinks with prices ($1.99–$4.49) and calories (0–420): Baja Blast, Freezes, Refrescas, fountain drinks and coffee. Prices vary by location.",
+  },
+  "party-packs": {
+    title: "Taco Bell Party Packs & Family Packs — Prices (US)",
+    description:
+      "12 Taco Bell party and family packs from $4.39 to $34.99: 12-taco boxes, taco-and-burrito packs and meals for two or four, with contents listed for each pack.",
+  },
+  breakfast: {
+    title: "Taco Bell Breakfast Menu 2026 — Prices & Calories (US)",
+    description:
+      "12 Taco Bell breakfast items with prices ($1.99–$5.19) and calories (340–740): Breakfast Crunchwraps, toasted burritos and quesadillas, served until 11 a.m.",
+  },
+  chalupas: {
+    title: "Taco Bell Chalupas Menu — Prices & Calories (US)",
+    description:
+      "4 Taco Bell chalupas with prices ($4.99–$6.49) and calories (340–680): Chalupa Supreme, Black Bean Chalupa Supreme and Cheesy Street Chalupas.",
+  },
+  desserts: {
+    title: "Taco Bell Desserts Menu — Prices & Calories (US)",
+    description:
+      "5 Taco Bell desserts with prices ($1.59–$7.89) and calories (170–1,010): Cinnamon Twists, Cinnabon Delights and empanadas. Prices vary by location.",
+  },
+  combos: {
+    title: "Taco Bell Combos Menu — Prices & Calories (US)",
+    description:
+      "19 Taco Bell combos and Luxe Boxes from $5.00: Classic, Supreme and Discovery Luxe Boxes plus main, side and drink combos, with prices and calorie ranges.",
+  },
+  // "Items" keeps this distinct from /us/deals, which owns
+  // "Taco Bell Value Menu" (KEYWORD_MAP in lib/seo.ts).
+  "value-menu": {
+    title: "Taco Bell Value Menu Items — Prices & Calories (US)",
+    description:
+      "Taco Bell Luxe Value Menu items at $2.99 or less — 8 picks from the $1.39 Cheesy Roll Up, with prices and calories (170–560). Prices vary by location.",
+  },
+};
+
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
   const { category } = await params;
   const cat = CATEGORIES.find((c) => c.slug === category);
@@ -50,9 +100,10 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const keyword = cat.name.endsWith("Menu")
     ? `Taco Bell ${cat.name} items`
     : `Taco Bell ${cat.name} menu`;
+  const override = CATEGORY_META_OVERRIDES[cat.slug];
   return pageMetadata({
-    title: categoryTitle(cat.slug, cat.name),
-    description,
+    title: override?.title ?? categoryTitle(cat.slug, cat.name),
+    description: override?.description ?? description,
     path: `/us/menu/${cat.slug}`,
     keywords: [keyword, "Taco Bell prices", "Taco Bell calories"],
   });

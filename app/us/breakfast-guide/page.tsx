@@ -10,9 +10,9 @@ import RelatedGuides from "@/components/RelatedGuides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
-    "Taco Bell breakfast: all 12 items with verified prices and calories, served until 11:00 a.m. at participating locations. Reference prices vary by location.";
+    "Taco Bell breakfast hours and prices: served until 11:00 a.m. at participating locations, items from $1.99, with calories for all 12 breakfast dishes.";
   return pageMetadata({
-    title: "Taco Bell Breakfast Menu — Prices, Calories & Hours",
+    title: "Taco Bell Breakfast Hours, Prices & Calories (US Guide)",
     description,
     path: "/us/breakfast-guide",
     keywords: ["Taco Bell breakfast", "Taco Bell breakfast menu", "Taco Bell breakfast hours"],

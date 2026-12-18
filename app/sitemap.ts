@@ -111,19 +111,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/us/gift-cards", lastModified: "2026-12-13" },
     { path: "/us/new-items", lastModified: "2026-12-13" },
     { path: "/us/allergen-finder", lastModified: "2026-12-13" },
+    // Informational SEO batch (added 2026-12-18).
+    { path: "/us/prices-explained", lastModified: "2026-12-18" },
+    { path: "/us/low-carb", lastModified: "2026-12-18" },
+    { path: "/us/sugar-free-drinks", lastModified: "2026-12-18" },
+    { path: "/us/meals-under-500-calories", lastModified: "2026-12-18" },
+    { path: "/us/family-meal-guide", lastModified: "2026-12-18" },
+    { path: "/uk/nutrition-guide", lastModified: "2026-12-18" },
+    { path: "/uk/allergen-guide", lastModified: "2026-12-18" },
+    { path: "/uk/deals", lastModified: "2026-12-18" },
     // Country chooser: a real indexed page (added to the sitemap
     // 27 Nov 2026 — it had been left out). /us/compare stays out: it
     // is noindex, so it must not appear in the sitemap.
     { path: "/us/country", lastModified: "2026-11-27" },
     // /us/search is intentionally NOT listed: it is noindex (search results
     // pages should not be indexed), so it must not appear in the sitemap.
-    { path: "/about", lastModified: CONTENT_LAST_UPDATED },
-    { path: "/contact", lastModified: CONTENT_LAST_UPDATED },
-    { path: "/privacy", lastModified: CONTENT_LAST_UPDATED },
-    { path: "/terms", lastModified: CONTENT_LAST_UPDATED },
+    { path: "/about", lastModified: "2026-12-04" },
+    { path: "/contact", lastModified: "2026-12-04" },
+    { path: "/privacy", lastModified: "2026-12-18" },
+    { path: "/terms", lastModified: "2026-12-04" },
     { path: "/disclaimer", lastModified: CONTENT_LAST_UPDATED },
-    { path: "/editorial-policy", lastModified: CONTENT_LAST_UPDATED },
-    { path: "/data-accuracy", lastModified: CONTENT_LAST_UPDATED },
+    { path: "/editorial-policy", lastModified: "2026-12-11" },
+    { path: "/data-accuracy", lastModified: "2026-12-18" },
   ];
 
   return [
@@ -145,11 +154,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...UNIQUE_MENU_ITEMS.map((item) => ({
       url: `${SITE_URL}/us/item/${item.slug}`,
-      lastModified: item.lastUpdated ? item.lastUpdated : CONTENT_LAST_UPDATED,
+      // 2026-12-15: CTR title/description batch changed every US item
+      // page's meta; lastmod is the later of data date and that change.
+      lastModified:
+        item.lastUpdated && item.lastUpdated > "2026-12-15"
+          ? item.lastUpdated
+          : "2026-12-15",
     })),
     ...UNIQUE_UK_MENU_ITEMS.map((item) => ({
       url: `${SITE_URL}/uk/item/${item.slug}`,
-      lastModified: item.lastUpdated ? item.lastUpdated : "2026-11-30",
+      // 2026-12-15: official UK nutrition/allergen data adopted.
+      lastModified:
+        item.lastUpdated && item.lastUpdated > "2026-12-15"
+          ? item.lastUpdated
+          : "2026-12-15",
     })),
     // Item-vs-item comparison pages (Batch 1A 2026-12-12, Batch 3
     // 2026-12-13). Each pair carries its own added date.

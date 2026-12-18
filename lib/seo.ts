@@ -348,6 +348,47 @@ export const KEYWORD_MAP: KeywordMapping[] = [
     canonicalPath: "/us/country",
     note: "Owned by the country chooser: US and UK sections, with other countries honestly marked not built yet.",
   },
+  // --- Informational SEO batch (added 2026-12-18). ---
+  {
+    keyword: "Why Do Taco Bell Prices Vary",
+    canonicalPath: "/us/prices-explained",
+    note: "Owned by the US prices-explained page (2026-12-18): franchised pricing and reference-range method. Distinct from 'Taco Bell Menu Prices' (/us/menu), which owns the price list itself.",
+  },
+  {
+    keyword: "Low Carb Taco Bell",
+    canonicalPath: "/us/low-carb",
+    note: "Owned by the low-carb ranking (2026-12-18): verified carb grams, drinks excluded. Distinct from 'Taco Bell Keto Menu' (/us/keto) — watch pair in GSC.",
+  },
+  {
+    keyword: "Sugar Free Taco Bell Drinks",
+    canonicalPath: "/us/sugar-free-drinks",
+    note: "Owned by the sugar-free drinks page (2026-12-18): drinks with verified 0 g sugar. The drinks category keeps the unqualified drinks cluster.",
+  },
+  {
+    keyword: "Taco Bell Meal Under 500 Calories",
+    canonicalPath: "/us/meals-under-500-calories",
+    note: "Owned by the meals-under-500 page (2026-12-18): main+side+drink combinations from single verified calorie figures, arithmetic shown.",
+  },
+  {
+    keyword: "Taco Bell Family Meal",
+    canonicalPath: "/us/family-meal-guide",
+    note: "Owned by the family meal guide (2026-12-18): party packs compared for family orders. Distinct from 'Taco Bell Catering' and 'Taco Bell Party Packs' — watch group in GSC.",
+  },
+  {
+    keyword: "Taco Bell UK Nutrition",
+    canonicalPath: "/uk/nutrition-guide",
+    note: "Owned by the UK nutrition guide (2026-12-18): official-table kcal/protein/salt coverage and lowest-calorie dishes.",
+  },
+  {
+    keyword: "Taco Bell UK Allergens",
+    canonicalPath: "/uk/allergen-guide",
+    note: "Owned by the UK allergen guide (2026-12-18): declared-allergen counts from official ingredient statements, never a safety guarantee.",
+  },
+  {
+    keyword: "Taco Bell UK Deals",
+    canonicalPath: "/uk/deals",
+    note: "Owned by the UK deals page (2026-12-18): cheapest dishes/meals by Just Eat Holborn delivery reference price. No promo codes. Distinct from 'Taco Bell UK Value Menu' category.",
+  },
   // --- UK clusters (added 2026-12-13 audit batch). UK pages own the
   // UK-qualified forms of each cluster; the unqualified forms stay with
   // the US pages above. hreflang (below) declares the pairing so the

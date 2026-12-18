@@ -4,6 +4,30 @@ const nextConfig: NextConfig = {
   // cacheComponents is intentionally off: this catalogue site uses the
   // classic static/dynamic model (static book pages, dynamic search),
   // which keeps `searchParams` pagination simple and predictable.
+  async headers() {
+    return [
+      {
+        // Item illustrations are static files that only change when we
+        // replace them and redeploy; a long cache stops repeat visitors
+        // and crawlers re-downloading ~87 MB of JPGs.
+        // (2026-12-18 furnishing batch: previously max-age=0.)
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

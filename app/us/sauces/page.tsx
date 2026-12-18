@@ -93,7 +93,7 @@ export default function SaucesPage() {
     {
       question: "What is the best Taco Bell sauce?",
       answer:
-        "There is no popularity data on this site, so no sauce is ranked as most popular. By use: Fire or Diablo packets add heat for 0 calories; Red Sauce and Mexican Pizza Sauce add flavour for 15 calories; Guacamole (70 calories) is the swap the menu itself offers for nacho cheese sauce on Nacho Fries; and Avocado Ranch (220 calories) is the one to count carefully, because it carries more calories than many tacos.",
+        "There is no popularity data on this site, so no sauce is ranked as most popular. By use: Fire or Diablo packets add heat for 0 calories; Red Sauce and Mexican Pizza Sauce add flavor for 15 calories; Guacamole (70 calories) is the swap the menu itself offers for nacho cheese sauce on Nacho Fries; and Avocado Ranch (220 calories) is the one to count carefully, because it carries more calories than many tacos.",
     },
   ];
 

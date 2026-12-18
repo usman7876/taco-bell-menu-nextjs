@@ -6,7 +6,7 @@ import { ReviewedBy } from "@/components/AuthorBox";
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "Privacy policy for Taco Bell Menu Guide: what this site collects, how Google Analytics cookies work, how the demo contact form works, and how advertising may work.",
+    "Privacy policy for Taco Bell Menu Guide: what this site collects, how Google Analytics cookies work, the contact form, and how advertising may work.",
   path: "/privacy",
   keywords: ["privacy policy", "Taco Bell Menu Guide privacy"],
 });

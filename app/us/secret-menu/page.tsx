@@ -116,7 +116,7 @@ const NAMED_BUILDS: Array<{
 }> = [
   {
     name: "Cheesarito",
-    what: "A soft flour tortilla filled with melted cheese and taco sauce, with scallions. A fan favourite from Taco Bell's early years — it is not on the official menu.",
+    what: "A soft flour tortilla filled with melted cheese and taco sauce, with scallions. A fan favorite from Taco Bell's early years — it is not on the official menu.",
     order:
       "Order a Cheesy Roll Up and ask for taco sauce. The Cheesy Roll Up is a grilled flour tortilla with a melted three-cheese blend, the closest item on the menu. Do not order it by the name “Cheesarito” — staff may not know it.",
     note: "Taco sauce and scallions are not listed customizations for the Cheesy Roll Up in the site's menu data, so whether the restaurant can add them varies. The price and calories below are for the standard Cheesy Roll Up only.",

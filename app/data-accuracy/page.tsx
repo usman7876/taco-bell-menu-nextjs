@@ -7,7 +7,7 @@ import { ReviewedBy } from "@/components/AuthorBox";
 export const metadata: Metadata = pageMetadata({
   title: "Data Accuracy",
   description:
-    "How Taco Bell Menu Guide keeps prices, calories and allergen information accurate: sources, verification dates, price ranges, and the 'Not verified' policy.",
+    "How Taco Bell Menu Guide keeps prices, calories and allergens accurate: sources, verification dates, price ranges, and the 'Not verified' policy.",
   path: "/data-accuracy",
   keywords: ["Taco Bell menu data accuracy", "how we verify Taco Bell prices"],
 });

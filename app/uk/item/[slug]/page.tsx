@@ -47,7 +47,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       ? `${name} — Taco Bell UK Price & Calories`
       : `${name} — UK Price & Calories`.length <= 60
         ? `${name} — UK Price & Calories`
-        : `${name} — Taco Bell UK`;
+        : `${name} — Taco Bell UK`.length <= 60
+          ? `${name} — Taco Bell UK`
+          : `${name} (UK)`;
   const title =
     mainEntry && category
       ? titleWithSuffix(`${item.name} (${copyLabel})`)

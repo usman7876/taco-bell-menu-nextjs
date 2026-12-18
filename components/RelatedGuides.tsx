@@ -46,7 +46,19 @@ export const GUIDE_LINKS: GuideLink[] = [
   { href: "/us/discontinued", title: "Discontinued items", description: "What left the menu, from our own checks of the official menu." },
   { href: "/us/vs-chipotle", title: "Taco Bell vs Chipotle", description: "Prices, calories and value compared from verified data." },
   { href: "/uk/vegan-guide", title: "UK vegan guide", description: "Vegan options and how to order on the UK menu, with the honest limits stated." },
+  { href: "/us/hours", title: "Opening hours", description: "Typical Taco Bell hours from real example stores, plus breakfast cut-off times." },
+  { href: "/us/menu/drinks", title: "Drinks menu", description: "Every drink with verified reference prices and calories, cheapest first." },
+  { href: "/us/menu/party-packs", title: "Party packs", description: "Taco and burrito party packs with reference prices and per-taco costs." },
+  { href: "/us/item/discovery-luxe-box", title: "Discovery Luxe Box", description: "Price range, calories and exactly what is inside the Discovery Luxe Box." },
   { href: "/uk/prices-explained", title: "UK prices explained", description: "Why UK prices on this site are labelled reference prices." },
+  { href: "/us/prices-explained", title: "US prices explained", description: "Why Taco Bell prices vary by location and what reference ranges mean." },
+  { href: "/us/low-carb", title: "Low-carb options", description: "Dishes ranked by verified carb grams, lowest first — no dish is called keto." },
+  { href: "/us/sugar-free-drinks", title: "Sugar-free drinks", description: "Drinks with verified 0 g sugar, plus low-sugar options, with calories." },
+  { href: "/us/meals-under-500-calories", title: "Meals under 500 calories", description: "Main + side + drink combinations under 500 verified calories, math shown." },
+  { href: "/us/family-meal-guide", title: "Family meals & sharing packs", description: "Every party pack compared: contents, reference prices, per-item calories." },
+  { href: "/uk/nutrition-guide", title: "UK nutrition guide", description: "Verified UK kcal, protein and salt from the official table, explained." },
+  { href: "/uk/allergen-guide", title: "UK allergen guide", description: "Declared allergens counted across the UK menu, with cross-contact warnings." },
+  { href: "/uk/deals", title: "UK deals & cheapest items", description: "Cheapest UK dishes and meals by delivery reference price. No promo codes." },
 ];
 
 /**

@@ -11,7 +11,7 @@ import RelatedGuides from "@/components/RelatedGuides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
-    "Every vegetarian dish on the US Taco Bell menu, with verified prices and calories, grouped by category. Vegetarian status comes from Taco Bell's own menu data.";
+    "Every vegetarian dish on the US Taco Bell menu, with verified prices and calories, grouped by category, from Taco Bell's own menu data.";
   return pageMetadata({
     title: "Taco Bell Vegetarian Guide — Every Vegetarian Dish & Price",
     description,

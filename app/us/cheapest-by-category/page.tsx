@@ -14,7 +14,7 @@ function categoryName(slug: string): string {
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
-    "The cheapest Taco Bell item in every category, with verified prices and calories — from the $0.50 Fritos Flamin' Hot to the cheapest bowl, combo and party pack.";
+    "The cheapest Taco Bell item in every category, with verified prices and calories — from the $0.50 Fritos Flamin' Hot to the cheapest bowl and party pack.";
   return pageMetadata({
     title: "Cheapest Taco Bell Item in Every Category",
     description,

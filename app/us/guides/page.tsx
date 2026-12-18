@@ -109,6 +109,46 @@ const GUIDES: Array<{ href: string; title: string; description: string }> = [
     title: "Most sodium",
     description: "Dishes ranked by verified sodium, highest first — sodium verified for 98 of 152 dishes.",
   },
+  {
+    href: "/us/prices-explained",
+    title: "Prices explained: why prices vary",
+    description: "Why Taco Bell prices differ by restaurant and what reference price ranges mean.",
+  },
+  {
+    href: "/us/low-carb",
+    title: "Low-carb options",
+    description: "Dishes ranked by verified carb grams, lowest first — no dish is called keto.",
+  },
+  {
+    href: "/us/sugar-free-drinks",
+    title: "Sugar-free drinks",
+    description: "Every drink with verified 0 g sugar, plus low-sugar options, with calories.",
+  },
+  {
+    href: "/us/meals-under-500-calories",
+    title: "Meals under 500 calories",
+    description: "Main + side + drink combinations under 500 verified calories, math shown.",
+  },
+  {
+    href: "/us/family-meal-guide",
+    title: "Family meals & sharing packs",
+    description: "Every party pack compared for a family order: contents, prices, calories.",
+  },
+  {
+    href: "/uk/nutrition-guide",
+    title: "UK nutrition guide",
+    description: "Verified UK kcal, protein and salt from the official table, explained.",
+  },
+  {
+    href: "/uk/allergen-guide",
+    title: "UK allergen guide",
+    description: "Declared allergens counted across the UK menu, with cross-contact warnings.",
+  },
+  {
+    href: "/uk/deals",
+    title: "UK deals & cheapest items",
+    description: "Cheapest UK dishes and meals by delivery reference price. No promo codes.",
+  },
 ];
 
 const TOOLS: Array<{ href: string; title: string; description: string }> = [

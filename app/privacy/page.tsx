@@ -6,7 +6,7 @@ import { ReviewedBy } from "@/components/AuthorBox";
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "Privacy policy for Taco Bell Menu Guide: what this site collects (very little), how the demo contact form works, and how advertising may work.",
+    "Privacy policy for Taco Bell Menu Guide: what this site collects, how Google Analytics cookies work, how the demo contact form works, and how advertising may work.",
   path: "/privacy",
   keywords: ["privacy policy", "Taco Bell Menu Guide privacy"],
 });
@@ -23,7 +23,7 @@ export default function PrivacyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Privacy Policy" }]} />
       <h1 className="text-3xl font-extrabold tracking-tight text-neutral-900">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-neutral-500">Last updated: 4 December 2026</p>
+      <p className="mt-2 text-sm text-neutral-500">Last updated: 18 December 2026</p>
 
       <p className="mt-6">
         Taco Bell Menu Guide is an independent informational website about the Taco Bell menu in the United States.
@@ -57,10 +57,24 @@ export default function PrivacyPage() {
 
       <h2 className="mt-8 text-xl font-bold text-neutral-900">Cookies and analytics</h2>
       <p className="mt-3">
-        This site does not set advertising cookies and does not run advertising trackers. The hosting provider may keep
-        basic, anonymized server logs (for example, which pages were requested and when) for security and reliability,
-        as most web hosts do. If analytics are added in the future, this policy will be updated before they go live,
-        and the update will be dated above.
+        This site uses <strong>Google Analytics</strong> (added 18 December 2026) to understand how visitors use the
+        site — for example, which pages are read, how long visits last, and the country, device and browser visitors
+        use. Google Analytics sets cookies in your browser to tell visits apart. The reports we see are aggregated
+        statistics; we do not use analytics to identify you by name, and advertising features are not enabled. This
+        site does not set advertising cookies and does not run advertising trackers.
+      </p>
+      <p className="mt-3">
+        You can block or delete cookies in your browser settings, or opt out of Google Analytics with Google&apos;s{" "}
+        <a
+          href="https://tools.google.com/dlpage/gaoptout"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-[#5E2B97] hover:underline"
+        >
+          Analytics opt-out browser add-on
+        </a>
+        . The hosting provider may also keep basic server logs (for example, which pages were requested and when) for
+        security and reliability, as most web hosts do.
       </p>
 
       <h2 className="mt-8 text-xl font-bold text-neutral-900">Advertising</h2>
@@ -107,9 +121,8 @@ export default function PrivacyPage() {
 
       <h2 className="mt-8 text-xl font-bold text-neutral-900">Changes to this policy</h2>
       <p className="mt-3">
-        If this policy changes, the new version will be posted on this page with a new “last updated” date. Because the
-        site collects almost nothing, material changes are unlikely — but if the contact form ever starts sending
-        messages, or analytics or advertising are added, that will be stated here first.
+        If this policy changes, the new version will be posted on this page with a new “last updated” date. If the
+        contact form ever starts sending messages, or advertising is added, that will be stated here first.
       </p>
 
       <h2 className="mt-8 text-xl font-bold text-neutral-900">Contact</h2>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Plus_Jakarta_Sans, Manrope } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -19,7 +20,7 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-    verification: { google: ["vTvsFSUHPkhPxNjtTIiolomRN100Wr9e48qAsvNhjFU", "WOHXy9scvDeF-D14mTV16ySdTi2-pNSa1MLlbWaOaFQ"] },
+  verification: { google: "vTvsFSUHPkhPxNjtTIiolomRN100Wr9e48qAsvNhjFU" },
   title: { default: SITE_NAME, template: "%s | Taco Bell Menu" },
   description: SITE_DESCRIPTION,
   openGraph: {
@@ -66,6 +67,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${jakarta.variable} ${manrope.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-[#FAF7F2] font-body text-[#232323]">
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-KL4MLXBYCJ"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KL4MLXBYCJ');`}
+        </Script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}

@@ -68,6 +68,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${jakarta.variable} ${manrope.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-[#FAF7F2] font-body text-[#232323]">
         <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2701440558618793"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
+        <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-KL4MLXBYCJ"
           strategy="afterInteractive"
         />

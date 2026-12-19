@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     images: [absoluteUrl(DEFAULT_OG_IMAGE)],
   },
   robots: { index: true, follow: true },
+  other: { "google-adsense-account": "ca-pub-2701440558618793" },
 };
 
 const orgJsonLd = {
@@ -71,7 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2701440558618793"
           crossOrigin="anonymous"
-          strategy="afterInteractive"
+          strategy="beforeInteractive"
         />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-KL4MLXBYCJ"

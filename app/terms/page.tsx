@@ -23,7 +23,7 @@ export default function TermsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Terms of Use" }]} />
       <h1 className="text-3xl font-extrabold tracking-tight text-neutral-900">Terms of Use</h1>
-      <p className="mt-2 text-sm text-neutral-500">Last updated: 4 December 2026</p>
+      <p className="mt-2 text-sm text-neutral-500">Last updated: 19 December 2026</p>
 
       <p className="mt-6">
         By using Taco Bell Menu Guide, you agree to these terms. If you do not agree, please do not use the site.
@@ -33,7 +33,8 @@ export default function TermsPage() {
 
       <h2 className="mt-8 text-xl font-bold text-neutral-900">1. What this site is</h2>
       <p className="mt-3">
-        Taco Bell Menu Guide is an independent informational website about the Taco Bell menu in the United States. It
+        Taco Bell Menu Guide is an independent informational website about the Taco Bell menu in the United States
+        and the United Kingdom. It
         publishes menu, price, calorie, nutrition and allergen information for reference. It is not owned by, operated
         by, affiliated with, or endorsed by Taco Bell, Yum! Brands, or any Taco Bell franchisee, and it is not a place
         to order food.

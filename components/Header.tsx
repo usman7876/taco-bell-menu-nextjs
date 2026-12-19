@@ -28,6 +28,7 @@ export default function Header() {
         <Link href={isUk ? "/uk" : "/us"} className="flex items-baseline gap-2" aria-label={isUk ? "Taco Bell Menu — UK homepage" : "Taco Bell Menu — US homepage"}>
           <span className="text-2xl font-extrabold tracking-tight text-[#5E2B97]">Taco Bell Menu</span>
           <span className="rounded-sm bg-[#F3EEFB] px-1.5 py-0.5 text-xs font-bold text-[#5E2B97]">{isUk ? "UK" : "US"}</span>
+          <span className="hidden text-xs font-medium text-[#6B6259] lg:inline">Independent guide — not Taco Bell</span>
         </Link>
         <div className="order-3 w-full sm:order-none sm:w-auto sm:min-w-56 sm:flex-1">
           <SearchBox />

@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="mt-16 border-t border-[#E7DED2] bg-white">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-3">
         <div>
-          <p className="text-lg font-extrabold text-[#5E2B97]">Taco Bell Menu</p>
+          <p className="text-lg font-extrabold text-[#5E2B97]">Taco Bell Menu Guide</p>
           <p className="mt-2 text-sm text-[#6B6259]">
             An independent reference guide to the Taco Bell menu in the United States and the
             United Kingdom — reference prices, calories, nutrition, allergens and vegetarian
@@ -69,7 +69,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-[#E7DED2] py-4 text-center text-xs text-[#6B6259]">
-        © {new Date().getFullYear()} Taco Bell Menu. Independent reference site — not affiliated with Taco Bell.
+        © {new Date().getFullYear()} Taco Bell Menu Guide. Independent reference site — not affiliated with Taco Bell.
         Taco Bell is a trademark of Taco Bell Corp.
       </div>
     </footer>

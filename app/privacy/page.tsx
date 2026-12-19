@@ -23,10 +23,11 @@ export default function PrivacyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Privacy Policy" }]} />
       <h1 className="text-3xl font-extrabold tracking-tight text-neutral-900">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-neutral-500">Last updated: 18 December 2026</p>
+      <p className="mt-2 text-sm text-neutral-500">Last updated: 19 December 2026</p>
 
       <p className="mt-6">
-        Taco Bell Menu Guide is an independent informational website about the Taco Bell menu in the United States.
+        Taco Bell Menu Guide is an independent informational website about the Taco Bell menu in the United States
+        and the United Kingdom.
         This policy explains, in plain English, what information is collected when you use the site, and what is not.
       </p>
 
@@ -97,14 +98,17 @@ export default function PrivacyPage() {
         </a>{" "}
         and/or{" "}
         <a
-          href="http://www.aboutads.info/choices"
+          href="https://www.aboutads.info/choices"
           target="_blank"
           rel="noopener noreferrer"
           className="font-medium text-[#5E2B97] hover:underline"
         >
           www.aboutads.info/choices
         </a>
-        . This policy will be updated before any advertising goes live, and the update will be dated above.
+        . This policy will be updated before any advertising goes live, and the update will be dated above. If
+        advertising is added, visitors in the European Economic Area and the United Kingdom will be asked for
+        consent through a Google-certified consent management platform before personalized ads are served, as Google
+        requires.
       </p>
 
       <h2 className="mt-8 text-xl font-bold text-neutral-900">Links to other websites</h2>

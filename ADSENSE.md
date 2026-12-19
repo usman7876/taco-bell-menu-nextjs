@@ -89,3 +89,59 @@ site as authorized once the line matches the account.
 - AdSense approval is a separate step from the site itself: adding the IDs
   above does not make the site approved, and ads will not serve until
   Google approves the site.
+
+## Readiness audit — 19 December 2026
+
+Verdict: site is structurally AdSense-ready; application should wait for
+the blockers below. Approval is Google's decision and is never guaranteed.
+
+### Blockers only the owner can clear
+1. Working contact email (contact@tacobellmenuguide.com) created in
+   Hostinger, then added to the Contact page. Today the form is an honest
+   demonstration that sends nothing — reviewers check contactability, so
+   this is the single biggest fixable rejection risk.
+2. AdSense account completed and verified (identity, address, payments).
+   One AdSense account per person.
+3. The application itself, submitted by the owner for
+   www.tacobellmenuguide.com.
+
+### Recommended timing
+Apply when roughly 100+ of the 353 pages are confirmed indexed and the
+contact email is live. On 19 Dec 2026: 43 indexed / 92 queued / 218
+remaining. Applying much earlier risks a "low value content" rejection;
+re-applying after a rejection takes weeks. Indexing and AdSense
+preparation run together; the application is the last step.
+
+### Approval-day checklist (in order)
+1. In AdSense, add the site and wait for the approval email. Do not add
+   any ID to the site before approval.
+2. Create three ad units (home, category, item) and note their slot IDs.
+3. Set the four Vercel env vars (Step 2 above) and redeploy.
+4. Add the real ads.txt line (Step 3 above) and deploy.
+5. Consent for EEA/UK: Google requires a Google-certified consent
+   management platform (CMP) to serve personalized ads to EEA/UK
+   visitors. Easiest route: enable Google's own "Privacy & messaging"
+   GDPR message in the AdSense account and add its script; alternative
+   is a certified third-party CMP. Decide at approval — no fake banner
+   before then. UK traffic makes this non-optional for personalized ads.
+6. Update the Privacy Policy Advertising section from future tense to
+   present tense the same day ads go live, with a new date.
+7. Verify: ads render in reserved space, no layout shift into clickable
+   elements, ads.txt authorized in AdSense, mobile check on a real phone.
+8. Optional later decision: ad slots currently exist only on US home,
+   category and item pages. UK pages and guide pages have none. Adding
+   slots there is a separate, deliberate decision — keep one slot per
+   page maximum and never above the main heading.
+
+### Audit findings summary (19 Dec 2026)
+- 386 built HTML pages; median ~931 words; no thin content pages
+  (thinnest real page: Contact, ~405 words); zero duplicate titles.
+- Trust pages complete and honest; privacy discloses GA4 (live 18 Dec)
+  and future advertising with opt-outs; non-affiliation disclaimer in
+  footer on every page and on About/Contact/Disclaimer.
+- No official logos; original "TB" favicon; AI illustrations captioned.
+- Trademark-in-domain residual risk remains (tacobellmenuguide.com);
+  mitigated by disclaimers, never eliminated. Header now also carries
+  "Independent guide — not Taco Bell".
+- HTTPS, robots.txt, 353-URL sitemap, image caching, security headers
+  in place. No popups/interstitials anywhere.

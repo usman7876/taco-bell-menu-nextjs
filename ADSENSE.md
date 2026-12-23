@@ -61,24 +61,28 @@ site as authorized once the line matches the account.
 ## How to check it worked
 
 1. Open the homepage, a category page, and an item page.
-2. Ads should appear in the reserved space on each page (one ad per page).
-   AdSense can take some time to start serving ads after setup, so an empty
-   space on the first check does not necessarily mean something is broken.
+2. Ads should appear in the slot position on each page (one ad per page);
+   the reserved min-height space returns automatically once the slot IDs
+   are wired. AdSense can take some time to start serving ads after setup,
+   so an empty space on the first check does not necessarily mean something
+   is broken.
 3. In the browser, open View Source and confirm the AdSense script
    (`pagead2.googlesyndication.com/pagead/js/adsbygoogle.js`) is loaded —
    it is only loaded once a publisher ID is configured.
 
 ## How it behaves while ads are off
 
-- No publisher ID configured → the slot renders an empty reserved space
-  with no box, border, background, text, or "Advertisement" label. Nothing
-  visible, no ad code loaded, no third-party requests.
-- The reserved space is `min-height: 100px` on mobile and `250px` on
-  desktop, so when ads are switched on later the ad fills space that is
-  already there instead of pushing the page content down. While ads are
-  off, that space is blank vertical whitespace between sections. A
-  responsive ad can still end up taller than the reserved height, so a
-  small shift on activation is possible, but the common case is covered.
+- No publisher/slot IDs configured → the slot renders **nothing**: zero
+  height, no reserved space, no visible gap (owner decision 24 Dec 2026 —
+  the earlier reserved-height blank gap looked broken to visitors and to
+  the AdSense reviewer while approval is pending). No ad code loaded, no
+  third-party requests from the slot component.
+- When the slot IDs are wired on approval day, the reserved space returns
+  automatically with the ad unit: `min-height: 100px` on mobile and
+  `250px` on desktop, so the ad fills held space instead of pushing page
+  content down. A responsive ad can still end up taller than the reserved
+  height, so a small shift on activation is possible, but the common case
+  is covered.
 
 ## Rules for this site
 
@@ -126,7 +130,8 @@ preparation run together; the application is the last step.
    before then. UK traffic makes this non-optional for personalized ads.
 6. Update the Privacy Policy Advertising section from future tense to
    present tense the same day ads go live, with a new date.
-7. Verify: ads render in reserved space, no layout shift into clickable
+7. Verify: ads render in the slot positions (reserved space returns when
+   slots are wired), no layout shift into clickable
    elements, ads.txt authorized in AdSense, mobile check on a real phone.
 8. Optional later decision: ad slots currently exist only on US home,
    category and item pages. UK pages and guide pages have none. Adding

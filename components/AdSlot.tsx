@@ -8,16 +8,12 @@
 // renders nothing visible and loads no ad code at all.
 //
 // BEHAVIOUR WHEN OFF (no publisher ID, or no slot ID for this placement):
-// renders an empty <div> that reserves space with a min-height
-// (100px on mobile, 250px on desktop — the heights a responsive display
-// ad most commonly takes) and has NO visible styling: no box, no border,
-// no background, no text, no "Advertisement" label. The space is reserved
-// so that when ads are switched on later, the ad fills space that is
-// already there instead of pushing the page content down (no layout
-// shift). Trade-off, stated plainly: while ads are off, that reserved
-// space is blank vertical whitespace between sections. A responsive ad
-// can still end up taller than the reserved height, so a small shift on
-// activation is possible, but the common case is covered.
+// renders NOTHING — zero height, no reserved space (owner decision
+// 24 Dec 2026: the earlier reserved-height blank gap looked broken to
+// visitors and to the AdSense reviewer while approval is pending).
+// The component and its call sites stay in place, so approval-day
+// activation is still a config change only; the reserved min-height
+// returns automatically when the slot is active (see below).
 //
 // BEHAVIOUR WHEN ON (publisher ID + slot ID both configured): renders the
 // real AdSense <ins class="adsbygoogle"> unit (data-ad-format="auto",
@@ -80,21 +76,19 @@ export default function AdSlot({ slotId = "", className = "" }: AdSlotProps) {
     }
   }, [active]);
 
+  // Ads off: render nothing at all — no reserved-height blank gap.
+  if (!active) return null;
+
   return (
-    <div
-      aria-hidden={active ? undefined : true}
-      className={`min-h-[100px] md:min-h-[250px] ${className}`}
-    >
-      {active ? (
-        <ins
-          className="adsbygoogle"
-          style={{ display: "block" }}
-          data-ad-client={ADSENSE_PUBLISHER_ID}
-          data-ad-format="auto"
-          data-ad-slot={slotId}
-          data-full-width-responsive="true"
-        />
-      ) : null}
+    <div className={`min-h-[100px] md:min-h-[250px] ${className}`}>
+      <ins
+        className="adsbygoogle"
+        style={{ display: "block" }}
+        data-ad-client={ADSENSE_PUBLISHER_ID}
+        data-ad-format="auto"
+        data-ad-slot={slotId}
+        data-full-width-responsive="true"
+      />
     </div>
   );
 }

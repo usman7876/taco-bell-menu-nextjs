@@ -73,7 +73,7 @@ export async function generateMetadata({
   const title =
     `${pairNames} — Price, Calories & Nutrition`.length <= 60
       ? `${pairNames} — Price, Calories & Nutrition`
-      : `${pairNames} — Price & Calories`.length <= 75
+      : `${pairNames} — Price & Calories`.length <= 60
         ? `${pairNames} — Price & Calories`
         : pairNames;
   const longDescription = `${pairNames} at Taco Bell: reference prices, calories, protein, carbs and sodium side by side from verified menu data.`;

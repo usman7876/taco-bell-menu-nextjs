@@ -23,7 +23,7 @@ export default function PrivacyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Privacy Policy" }]} />
       <h1 className="text-3xl font-extrabold tracking-tight text-neutral-900">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-neutral-500">Last updated: 19 December 2026</p>
+      <p className="mt-2 text-sm text-neutral-600">Last updated: 19 December 2026</p>
 
       <p className="mt-6">
         Taco Bell Menu Guide is an independent informational website about the Taco Bell menu in the United States

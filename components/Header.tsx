@@ -45,7 +45,7 @@ export default function Header() {
         <nav
           id="main-nav"
           aria-label="Main"
-          className={`${open ? "flex" : "hidden"} w-full flex-col gap-x-4 gap-y-2 text-sm font-medium sm:flex sm:w-auto sm:flex-row sm:items-center`}
+          className={`${open ? "flex" : "hidden"} w-full flex-col gap-x-4 text-sm font-medium sm:flex sm:w-auto sm:flex-row sm:items-center`}
         >
           {NAV.map((item) => {
             const active = pathname === item.href || (item.href !== "/us" && pathname.startsWith(item.href));
@@ -55,11 +55,11 @@ export default function Header() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 onClick={() => setOpen(false)}
-                className={
+                className={`flex min-h-11 items-center sm:min-h-0 sm:py-1 ${
                   active
                     ? "font-bold text-[#5E2B97] underline underline-offset-4"
                     : "text-[#232323] hover:text-[#5E2B97] hover:underline hover:underline-offset-4"
-                }
+                }`}
               >
                 {item.label}
               </Link>

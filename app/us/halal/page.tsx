@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     "Taco Bell has no halal certification for its US menu. What that means, the vegetarian dishes to order instead, and what to ask in store.";
   return pageMetadata({
-    title: "Is Taco Bell Halal? — Meat, Vegetarian Options & What to Order",
+    title: "Is Taco Bell Halal? Meat & Vegetarian Options (US)",
     description,
     path: "/us/halal",
     keywords: [

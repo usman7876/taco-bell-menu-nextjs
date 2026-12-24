@@ -23,7 +23,7 @@ export default function DisclaimerPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Disclaimer" }]} />
       <h1 className="text-3xl font-extrabold tracking-tight text-neutral-900">Disclaimer</h1>
-      <p className="mt-2 text-sm text-neutral-500">Last updated: 20 November 2026</p>
+      <p className="mt-2 text-sm text-neutral-600">Last updated: 20 November 2026</p>
 
       <div className="mt-6 rounded-lg border border-[#5E2B97]/25 bg-[#5E2B97]/5 p-4 text-sm">
         <p className="font-semibold text-[#5E2B97]">Independent guide — not Taco Bell</p>

@@ -35,8 +35,9 @@ export default function ItemImage({
   const initial = item.name.trim().charAt(0).toUpperCase() || "T";
   const slug = canonicalSlug(item);
   const src = `/images/items/${slug}.jpg`;
-  const originalWidth =
-    (imageManifest as Record<string, { width: number; height: number }>)[slug]?.width ?? 1920;
+  const dims = (imageManifest as Record<string, { width: number; height: number }>)[slug];
+  const originalWidth = dims?.width ?? 1920;
+  const originalHeight = dims?.height ?? 1280;
   // Small file for phones, medium for high-density screens, original only
   // when the display is wider than both (it never is on this site — the
   // widest display is a ~360px card on a phone or the 320px hero).
@@ -67,6 +68,9 @@ export default function ItemImage({
       srcSet={srcSet}
       sizes={sizes}
       alt={itemImageAlt(item)}
+      width={originalWidth}
+      height={originalHeight}
+      decoding="async"
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : undefined}
       onError={() => setFailed(true)}

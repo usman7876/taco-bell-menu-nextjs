@@ -48,7 +48,7 @@ export default function ContactPage() {
 
       <ContactForm />
 
-      <p className="mt-8 border-t border-neutral-200 pt-4 text-sm text-neutral-500">
+      <p className="mt-8 border-t border-neutral-200 pt-4 text-sm text-neutral-600">
         Last updated: 4 December 2026.
       </p>
       <div className="mt-8 border-t border-neutral-200 pt-4">

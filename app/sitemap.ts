@@ -50,7 +50,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Most recent verification date across the whole menu, e.g. "2026-11-20".
   const menuUpdated = latestVerified(MENU_ITEMS) ?? CONTENT_LAST_UPDATED;
   // UK data was all verified on one day: 2026-11-30.
-  const ukUpdated = latestVerified(UK_MENU_ITEMS) ?? "2026-11-30";
+  // UK pages changed 2026-12-15 (official nutrition/allergen adoption)
+  // even though item verificationDate stayed 2026-11-30.
+  const ukLatest = latestVerified(UK_MENU_ITEMS) ?? "2026-11-30";
+  const ukUpdated = ukLatest > "2026-12-15" ? ukLatest : "2026-12-15";
 
   const staticPages: Array<{ path: string; lastModified: string }> = [
     { path: "/us", lastModified: menuUpdated },
@@ -77,7 +80,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/us/kids-menu", lastModified: "2026-12-01" },
     { path: "/us/meal-deals-under-10-dollars", lastModified: "2026-12-01" },
     { path: "/us/lowest-sodium", lastModified: "2026-11-26" },
-    { path: "/us/guides", lastModified: "2026-12-13" },
+    { path: "/us/guides", lastModified: "2026-12-18" },
     { path: "/us/hours", lastModified: "2026-11-26" },
     { path: "/us/delivery", lastModified: "2026-11-26" },
     { path: "/us/vegan-guide", lastModified: "2026-11-26" },
@@ -102,8 +105,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/us/catering", lastModified: "2026-12-13" },
     { path: "/us/highest-calorie", lastModified: "2026-12-13" },
     { path: "/us/most-sodium", lastModified: "2026-12-13" },
-    { path: "/uk/vegan-guide", lastModified: "2026-12-13" },
-    { path: "/uk/prices-explained", lastModified: "2026-12-13" },
+    { path: "/uk/vegan-guide", lastModified: "2026-12-15" },
+    { path: "/uk/prices-explained", lastModified: "2026-12-15" },
     // Batch 3 page expansion (added 2026-12-13): rewards and gift-card
     // explainers, new-items tracker, allergen finder tool; the 10 new
     // item-vs-item pages are appended from VS_PAIRS below.
@@ -128,8 +131,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // pages should not be indexed), so it must not appear in the sitemap.
     { path: "/about", lastModified: "2026-12-04" },
     { path: "/contact", lastModified: "2026-12-04" },
-    { path: "/privacy", lastModified: "2026-12-18" },
-    { path: "/terms", lastModified: "2026-12-04" },
+    { path: "/privacy", lastModified: "2026-12-19" },
+    { path: "/terms", lastModified: "2026-12-19" },
     { path: "/disclaimer", lastModified: CONTENT_LAST_UPDATED },
     { path: "/editorial-policy", lastModified: "2026-12-11" },
     { path: "/data-accuracy", lastModified: "2026-12-18" },
@@ -149,8 +152,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...UK_CATEGORIES.map((category) => ({
       url: `${SITE_URL}/uk/menu/${category.slug}`,
       // Most recent verification date of the items in this category.
-      lastModified:
-        latestVerified(getUKItemsByCategory(category.slug)) ?? "2026-11-30",
+      lastModified: (() => {
+        const d = latestVerified(getUKItemsByCategory(category.slug)) ?? "2026-11-30";
+        return d > "2026-12-15" ? d : "2026-12-15";
+      })(),
     })),
     ...UNIQUE_MENU_ITEMS.map((item) => ({
       url: `${SITE_URL}/us/item/${item.slug}`,

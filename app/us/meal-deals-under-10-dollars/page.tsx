@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     "Taco Bell meal deals under $10 in the US: combos, Luxe Boxes and party packs whose lowest listed price is under $10, with what each includes.";
   return pageMetadata({
-    title: "Taco Bell Meal Deals Under $10 (US) — Combos, Boxes & Party Packs",
+    title: "Taco Bell Meal Deals Under $10 (US) — Combos & Boxes",
     description,
     path: "/us/meal-deals-under-10-dollars",
     keywords: ["Taco Bell meal deals under $10", "Taco Bell combos under $10", "Taco Bell Luxe Box price", "cheap Taco Bell meal deal"],

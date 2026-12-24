@@ -11,6 +11,7 @@ import type { UKMenuItem } from "@/lib/data/menu-uk";
 import { CATEGORIES, canonicalSlug } from "@/lib/data/menu";
 import { UK_CATEGORIES, ukCanonicalSlug } from "@/lib/data/menu-uk";
 import { priceRangeLabel } from "@/lib/format";
+import imageManifest from "@/lib/data/image-manifest.json";
 
 export { SITE_NAME, SITE_URL, SITE_DESCRIPTION };
 
@@ -653,7 +654,21 @@ export function pageMetadata({
       siteName: SITE_NAME,
       type: "website",
       locale,
-      images: [{ url: imageUrl }],
+      images: [
+        {
+          url: imageUrl,
+          // Real dimensions from the image manifest (144 items are
+          // 1920x1280, 8 are 1600x1600); omitted when unknown.
+          ...(() => {
+            const slug = image.match(/\/images\/items\/([^./]+)\.jpg$/)?.[1];
+            const dims = slug
+              ? (imageManifest as Record<string, { width: number; height: number }>)[slug]
+              : undefined;
+            return dims ? { width: dims.width, height: dims.height } : {};
+          })(),
+          alt: fullTitle,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",

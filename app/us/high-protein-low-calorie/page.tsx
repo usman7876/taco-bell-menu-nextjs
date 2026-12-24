@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     "High-protein, low-calorie Taco Bell dishes ranked by protein per 100 calories, from verified protein and calorie figures. The math is shown.";
   return pageMetadata({
-    title: "High-Protein, Low-Calorie Taco Bell — Ranked by Protein Density",
+    title: "High-Protein, Low-Calorie Taco Bell Options Ranked",
     description,
     path: "/us/high-protein-low-calorie",
     keywords: [

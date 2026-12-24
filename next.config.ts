@@ -24,6 +24,14 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // Best-practices batch 2026-12-24: clickjacking + unused
+          // device APIs off. No CSP: AdSense/GA need careful allowlists
+          // and review is pending — revisit after approval.
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=(), payment=()",
+          },
         ],
       },
     ];

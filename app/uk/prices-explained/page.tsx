@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     "Why Taco Bell UK prices on this site are delivery reference prices from Just Eat Holborn, how they were collected, and how to check your local price.";
   return pageMetadata({
-    title: "Taco Bell UK Prices Explained — Why They Are Reference Prices",
+    title: "Taco Bell UK Prices Explained — Reference Prices",
     description,
     path: "/uk/prices-explained",
     keywords: [

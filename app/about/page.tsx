@@ -26,8 +26,9 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
   { name: "About Us", path: "/about" },
 ]);
 
-// The named editor. Only what is true is stated: he owns and edits the
-// site and reviews its data. No biography, credentials or photo are claimed.
+// The guide team behind the site. Only what is true is stated: the team
+// edits the site and reviews its data. No biography, credentials or
+// photo are claimed, and no individual is named.
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -163,7 +164,7 @@ export default function AboutPage() {
         monthly re-check against Taco Bell&apos;s own published sources is how errors get caught and fixed.
       </p>
 
-      <p className="mt-8 border-t border-neutral-200 pt-4 text-sm text-neutral-500">
+      <p className="mt-8 border-t border-neutral-200 pt-4 text-sm text-neutral-600">
         Last updated: 4 December 2026. Taco Bell and related marks are trademarks of Taco Bell IP Holder, LLC / Yum!
         Brands. Their use here is only to identify the restaurant whose menu this guide describes.
       </p>

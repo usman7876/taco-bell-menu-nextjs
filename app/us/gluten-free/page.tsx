@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     "Taco Bell gluten-free options in the US: the dishes whose verified allergen list contains no Gluten or Wheat. A guide, not a guarantee.";
   return pageMetadata({
-    title: "Taco Bell Gluten-Free Options (US) — A Guide, Not a Guarantee",
+    title: "Taco Bell Gluten-Free Options (US) — Guide & Limits",
     description,
     path: "/us/gluten-free",
     keywords: ["Taco Bell gluten free", "gluten free Taco Bell", "Taco Bell gluten free menu", "Taco Bell allergens gluten"],

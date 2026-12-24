@@ -1,0 +1,23 @@
+# Taco Bell Menu Guide
+
+> Independent informational guide to the Taco Bell menu in the US and UK:
+> reference prices, calories, nutrition and allergens, checked against
+> official sources and dated. Not affiliated with, endorsed by, or
+> sponsored by Taco Bell. Prices vary by location; UK prices are labelled
+> Just Eat (Holborn, London) delivery reference prices, not official prices.
+
+## Main pages
+
+- [US menu](https://www.tacobellmenuguide.com/us/menu): all 152 US dishes with reference prices and calories
+- [UK menu](https://www.tacobellmenuguide.com/uk/menu): all 93 UK items with reference prices and kcal
+- [Deals and value](https://www.tacobellmenuguide.com/us/deals): value menu and money-saving notes
+- [Nutrition](https://www.tacobellmenuguide.com/us/nutrition): calories, protein, carbs, sodium by dish
+- [Allergens](https://www.tacobellmenuguide.com/us/nutrition/allergens): verified allergen lists
+- [Guides](https://www.tacobellmenuguide.com/us/guides): ranked guides (best value, lowest calorie, highest protein, vegetarian, keto, halal and more)
+
+## About this site
+
+- [About](https://www.tacobellmenuguide.com/about)
+- [Editorial policy](https://www.tacobellmenuguide.com/editorial-policy)
+- [Data accuracy policy](https://www.tacobellmenuguide.com/data-accuracy)
+- [Disclaimer](https://www.tacobellmenuguide.com/disclaimer)

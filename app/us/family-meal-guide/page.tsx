@@ -11,7 +11,7 @@ import RelatedGuides from "@/components/RelatedGuides";
 const PATH = "/us/family-meal-guide";
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
-    title: "Taco Bell Family Meals: Party Packs and Sharing Guide",
+    title: "Taco Bell Family Sharing Meals — Compared by Price",
     description: "Feeding a family at Taco Bell: every party pack and sharing meal with contents, reference prices and per-item calories, compared honestly side by side.",
     path: PATH,
     keywords: ["Taco Bell family meal", "Taco Bell meal for family", "Taco Bell sharing packs"],
@@ -35,8 +35,8 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(faqs)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildItemListJsonLd({ name: "Taco Bell party packs for families", path: PATH, items: packs.map((i) => ({ name: i.name, path: `/us/item/${i.slug}` })) })) }} />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Family meal guide" }]} />
-      <h1 className="text-3xl font-extrabold sm:text-4xl">Taco Bell family meals and sharing packs</h1>
-      <p className="mt-2 max-w-3xl text-[#6B6259]">Taco Bell sells no single &ldquo;family meal&rdquo; — the sharing range is its <strong>party packs</strong>. This guide lists all {packs.length} packs with verified reference prices, cheapest first, with what each contains and its per-item calories, so a family order can be planned without guessing.</p>
+      <h1 className="text-3xl font-extrabold sm:text-4xl">Taco Bell family sharing meals, compared</h1>
+      <p className="mt-2 max-w-3xl text-[#6B6259]">Taco Bell sells no single &ldquo;family meal&rdquo; — the sharing range is its <Link href="/us/menu/party-packs" className="font-semibold text-[#5E2B97] hover:underline"><strong>party packs and family packs</strong></Link>. This guide lists all {packs.length} packs with verified reference prices, cheapest first, with what each contains and its per-item calories, so a family order can be planned without guessing.</p>
       <p className="mt-2 text-sm text-[#6B6259]">Menu data last verified: {updated ? formatDate(updated) : "Not verified"}. Page published 18 December 2026. Source: tacobell.com listings via our menu data. Prices are reference ranges and vary by location.</p>
       <section className="mt-8 rounded-md border border-[#E7DED2] bg-white p-5">
         <h2 className="text-xl font-extrabold">All party packs, cheapest first</h2>

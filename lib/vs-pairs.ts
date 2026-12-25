@@ -45,6 +45,14 @@ const PAIR_SLUGS: Array<[string, string, string]> = [
   ["mtn-dew-baja-blast", "mtn-dew-baja-blast-zero-sugar", "2026-12-13"],
   ["cinnamon-twists", "cinnabon-delights-2-pack", "2026-12-13"],
   ["cantina-chicken-soft-taco", "crunchy-taco", "2026-12-13"],
+  // Programmatic SEO batch (2026-12-25): meat vs meat-free and size/protein
+  // choices people plausibly decide between, all from verified dishes.
+  ["crunchwrap-supreme", "black-bean-crunchwrap-supreme", "2026-12-25"],
+  ["mexican-pizza", "veggie-mexican-pizza", "2026-12-25"],
+  ["chalupa-supreme", "black-bean-chalupa-supreme", "2026-12-25"],
+  ["chicken-quesadilla", "steak-quesadilla", "2026-12-25"],
+  ["nacho-fries", "large-nacho-fries", "2026-12-25"],
+  ["discovery-luxe-box", "supreme-luxe-box", "2026-12-25"],
 ];
 
 export const VS_PAIRS: VsPair[] = PAIR_SLUGS.map(([a, b, added]) => ({

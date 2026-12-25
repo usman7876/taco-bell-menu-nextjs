@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     "Taco Bell Rewards explained: 10 points per dollar on Hot, 11 on Fire!, a free item every 250 points, and points expire after 6 months. From official pages.";
   return pageMetadata({
-    title: "Taco Bell Rewards — Points, Tiers & Free Items Explained",
+    title: "Taco Bell Rewards — Free Item Every 250 Points",
     description,
     path: "/us/rewards",
     keywords: [

@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     "Every Taco Bell sauce and dip: 5 free packets at 0 calories, paid add-ons from $0.29, calories for each, and which dishes already come with them.";
   return pageMetadata({
-    title: "Taco Bell Sauces — Full List, Calories & Prices",
+    title: "Taco Bell Sauce List — 18 Sauces, Calories & Prices",
     description,
     path: "/us/sauces",
     keywords: [

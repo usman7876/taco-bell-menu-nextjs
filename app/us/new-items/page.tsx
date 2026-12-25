@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     "New Taco Bell items from our dated checks of the official menu: Fritos Flamin' Hot and the Naked Chicken Chalupa appeared in November 2026. No rumours.";
   return pageMetadata({
-    title: "Taco Bell New Items — What Appeared on the Menu, With Dates",
+    title: "New Taco Bell Items 2026 — Dates Checked, No Rumors",
     description,
     path: "/us/new-items",
     keywords: [

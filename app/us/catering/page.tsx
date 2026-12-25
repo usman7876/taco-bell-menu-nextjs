@@ -11,15 +11,14 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     "Taco Bell catering explained honestly: no single national catering menu. The 12 party packs and group meals with reference prices and per-taco costs.";
   return pageMetadata({
-    title: "Taco Bell Catering & Party Packs — Prices for Groups",
+    title: "Taco Bell Catering for Groups — No National Menu",
     description,
     path: "/us/catering",
     keywords: [
       "taco bell catering menu",
       "taco bell catering prices",
-      "taco bell menu for party",
-      "taco bell taco party pack price",
-      "taco bell party pack",
+      "taco bell group catering",
+      "taco bell catering for groups",
     ],
   });
 }
@@ -96,7 +95,7 @@ export default function CateringPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(faqs)) }}
       />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Catering & Party Packs" }]} />
-      <h1 className="text-3xl font-extrabold sm:text-4xl">Taco Bell catering and party packs</h1>
+      <h1 className="text-3xl font-extrabold sm:text-4xl">Taco Bell catering for groups</h1>
       <p className="mt-2 max-w-3xl text-[#6B6259]">
         Short answer: Taco Bell has <strong>no single national catering menu</strong> in the
         official listings this site checked. What it does sell, at participating locations, is{" "}

@@ -80,7 +80,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/us/kids-menu", lastModified: "2026-12-01" },
     { path: "/us/meal-deals-under-10-dollars", lastModified: "2026-12-01" },
     { path: "/us/lowest-sodium", lastModified: "2026-11-26" },
-    { path: "/us/guides", lastModified: "2026-12-18" },
+    { path: "/us/guides", lastModified: "2026-12-25" },
     { path: "/us/hours", lastModified: "2026-11-26" },
     { path: "/us/delivery", lastModified: "2026-11-26" },
     { path: "/us/vegan-guide", lastModified: "2026-11-26" },
@@ -123,6 +123,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/uk/nutrition-guide", lastModified: "2026-12-18" },
     { path: "/uk/allergen-guide", lastModified: "2026-12-18" },
     { path: "/uk/deals", lastModified: "2026-12-18" },
+    // Programmatic SEO + competitor-intent batch (added 2026-12-25).
+    { path: "/us/vegetarian-vs-vegan", lastModified: "2026-12-25" },
+    { path: "/us/meals-under-800-calories", lastModified: "2026-12-25" },
+    { path: "/us/high-protein-under-5-dollars", lastModified: "2026-12-25" },
+    { path: "/us/highest-protein-by-category", lastModified: "2026-12-25" },
+    { path: "/us/lowest-calorie-by-category", lastModified: "2026-12-25" },
+    { path: "/us/what-to-order-first-time", lastModified: "2026-12-25" },
+    { path: "/uk/highest-protein", lastModified: "2026-12-25" },
+    { path: "/uk/vegetarian-guide", lastModified: "2026-12-25" },
     // Country chooser: a real indexed page (added to the sitemap
     // 27 Nov 2026 — it had been left out). /us/compare stays out: it
     // is noindex, so it must not appear in the sitemap.

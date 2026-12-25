@@ -390,6 +390,48 @@ export const KEYWORD_MAP: KeywordMapping[] = [
     canonicalPath: "/uk/deals",
     note: "Owned by the UK deals page (2026-12-18): cheapest dishes/meals by Just Eat Holborn delivery reference price. No promo codes. Distinct from 'Taco Bell UK Value Menu' category.",
   },
+  // --- Programmatic SEO + competitor-intent batch (added 2026-12-25).
+  // Competitor structure/intent only; volumes unknown, no tool connected.
+  {
+    keyword: "Taco Bell Vegetarian vs Vegan",
+    canonicalPath: "/us/vegetarian-vs-vegan",
+    note: "Owned by the vegetarian-vs-vegan explainer (2026-12-25): counts of Milk/Egg in verified allergen lists. Distinct from vegetarian guide (dish list) and vegan guide (customisation).",
+  },
+  {
+    keyword: "Taco Bell Meal Under 800 Calories",
+    canonicalPath: "/us/meals-under-800-calories",
+    note: "Owned by the 501-800 calorie meal page (2026-12-25). The under-500 page keeps the lighter band so the two do not repeat.",
+  },
+  {
+    keyword: "High Protein Taco Bell Under $5",
+    canonicalPath: "/us/high-protein-under-5-dollars",
+    note: "Owned by the budget-first protein ranking (2026-12-25): midpoint under $5, then total protein. Distinct from protein per dollar.",
+  },
+  {
+    keyword: "Highest Protein Taco Bell by Category",
+    canonicalPath: "/us/highest-protein-by-category",
+    note: "Owned by the category protein anchors page (2026-12-25): one verified winner per category.",
+  },
+  {
+    keyword: "Lowest Calorie Taco Bell by Category",
+    canonicalPath: "/us/lowest-calorie-by-category",
+    note: "Owned by the category lightest page (2026-12-25): one verified winner per category, distinct from full-menu lowest-calorie ranking.",
+  },
+  {
+    keyword: "What to Order at Taco Bell First Time",
+    canonicalPath: "/us/what-to-order-first-time",
+    note: "Owned by the first-order-by-goal page (2026-12-25), competitor-intent gap. Computed picks only; no popularity claims without sales data.",
+  },
+  {
+    keyword: "Taco Bell UK Highest Protein",
+    canonicalPath: "/uk/highest-protein",
+    note: "Owned by the UK protein ranking (2026-12-25): single verified protein figures only, variant ranges excluded from exact ranking.",
+  },
+  {
+    keyword: "Taco Bell UK Vegetarian",
+    canonicalPath: "/uk/vegetarian-guide",
+    note: "Owned by the UK vegetarian guide (2026-12-25): every vegetarian dish across categories. The category page keeps the official six-dish section; watch pair in GSC.",
+  },
   // --- UK clusters (added 2026-12-13 audit batch). UK pages own the
   // UK-qualified forms of each cluster; the unqualified forms stay with
   // the US pages above. hreflang (below) declares the pairing so the

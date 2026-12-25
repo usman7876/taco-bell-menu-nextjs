@@ -59,6 +59,17 @@ export const GUIDE_LINKS: GuideLink[] = [
   { href: "/uk/nutrition-guide", title: "UK nutrition guide", description: "Verified UK kcal, protein and salt from the official table, explained." },
   { href: "/uk/allergen-guide", title: "UK allergen guide", description: "Declared allergens counted across the UK menu, with cross-contact warnings." },
   { href: "/uk/deals", title: "UK deals & cheapest items", description: "Cheapest UK dishes and meals by delivery reference price. No promo codes." },
+  { href: "/us/vegetarian-vs-vegan", title: "Vegetarian vs vegan", description: "Why vegetarian does not mean vegan, counted from verified allergen lists." },
+  { href: "/us/meals-under-800-calories", title: "Meals under 800 calories", description: "Fuller main + side + drink meals from 501 to 800 verified calories." },
+  { href: "/us/high-protein-under-5-dollars", title: "High protein under $5", description: "Budget first, then total verified protein — ranked." },
+  { href: "/us/highest-protein-by-category", title: "Highest protein by category", description: "One verified protein winner in every menu category." },
+  { href: "/us/lowest-calorie-by-category", title: "Lowest calorie by category", description: "One verified lightest dish in every menu category." },
+  { href: "/us/what-to-order-first-time", title: "What to order first time", description: "First-order picks by goal, computed from verified data." },
+  { href: "/uk/highest-protein", title: "UK highest protein", description: "UK dishes ranked by verified protein from the official table." },
+  { href: "/uk/vegetarian-guide", title: "UK vegetarian guide", description: "Every vegetarian UK dish, cheapest reference price first." },
+  { href: "/us/delivery", title: "Taco Bell delivery", description: "How delivery ordering works, and why fees and minimums vary by location." },
+  { href: "/uk/menu", title: "Taco Bell UK menu with prices", description: "All 93 UK items with delivery reference prices and calories." },
+  { href: "/uk", title: "Taco Bell UK guide", description: "The UK section: menu, categories, nutrition, allergens and deals." },
 ];
 
 /**
@@ -78,7 +89,7 @@ export const US_CATEGORY_GUIDES: Record<string, string[]> = {
   breakfast: ["/us/breakfast-guide", "/us/kids-menu", "/us/under-5-dollars", "/us/lowest-calorie", "/us/highest-protein", "/us/rewards"],
   sides: ["/us/sauces", "/us/under-3-dollars", "/us/lowest-calorie", "/us/dairy-free", "/us/gluten-free", "/us/cheapest-by-category"],
   desserts: ["/us/highest-calorie", "/us/lowest-calorie", "/us/kids-menu", "/us/under-3-dollars", "/us/allergen-finder", "/us/gift-cards"],
-  drinks: ["/us/lowest-calorie", "/us/keto", "/us/under-3-dollars", "/us/meal-builder", "/us/rewards", "/us/gift-cards"],
+  drinks: ["/us/sugar-free-drinks", "/us/sauces", "/us/lowest-calorie", "/us/meal-builder", "/us/under-3-dollars", "/us/rewards"],
   "vegetarian-options": ["/us/vegetarian-guide", "/us/vegan-guide", "/us/halal", "/us/dairy-free", "/us/gluten-free", "/us/keto"],
   combos: ["/us/meal-deals-under-10-dollars", "/us/catering", "/us/meal-builder", "/us/best-value", "/us/rewards", "/us/gift-cards"],
   "value-menu": ["/us/under-3-dollars", "/us/under-5-dollars", "/us/cheapest-by-category", "/us/best-value", "/us/kids-menu", "/us/rewards"],

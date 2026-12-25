@@ -10,7 +10,7 @@ import RelatedGuides from "@/components/RelatedGuides";
 import { ReviewedBy } from "@/components/AuthorBox";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Taco Bell Menu With Prices 2026 — All 152 Items (US)",
+  title: "Taco Bell Menu With Prices 2026 — 152 Items, Calories",
   description:
     "Full Taco Bell menu with prices for all 152 US items, from $0.50 sides to party packs — calories and allergen notes included. Prices vary by location.",
   path: "/us/menu",

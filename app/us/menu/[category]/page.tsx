@@ -38,17 +38,17 @@ function categoryTitle(slug: string, name: string): string {
  */
 const CATEGORY_META_OVERRIDES: Record<string, { title: string; description: string }> = {
   drinks: {
-    title: "Taco Bell Drinks Menu 2026 — Prices & Calories (US)",
+    title: "39 Taco Bell Drinks — Prices $1.99–$4.49, Calories",
     description:
       "All 39 Taco Bell drinks with prices ($1.99–$4.49) and calories (0–420): Baja Blast, Freezes, Refrescas, fountain drinks and coffee. Prices vary by location.",
   },
   "party-packs": {
-    title: "Taco Bell Party Packs & Family Packs — Prices (US)",
+    title: "Taco Bell Party Packs From $4.39 — Family Packs (US)",
     description:
       "12 Taco Bell party and family packs from $4.39 to $34.99: 12-taco boxes, taco-and-burrito packs and meals for two or four, with contents listed for each pack.",
   },
   breakfast: {
-    title: "Taco Bell Breakfast Menu 2026 — Prices & Calories (US)",
+    title: "Taco Bell Breakfast Menu — 12 Items, Until 11 a.m.",
     description:
       "12 Taco Bell breakfast items with prices ($1.99–$5.19) and calories (340–740): Breakfast Crunchwraps, toasted burritos and quesadillas, served until 11 a.m.",
   },
@@ -58,7 +58,7 @@ const CATEGORY_META_OVERRIDES: Record<string, { title: string; description: stri
       "4 Taco Bell chalupas with prices ($4.99–$6.49) and calories (340–680): Chalupa Supreme, Black Bean Chalupa Supreme and Cheesy Street Chalupas.",
   },
   desserts: {
-    title: "Taco Bell Desserts Menu — Prices & Calories (US)",
+    title: "5 Taco Bell Desserts — Prices & Calories (US)",
     description:
       "5 Taco Bell desserts with prices ($1.59–$7.89) and calories (170–1,010): Cinnamon Twists, Cinnabon Delights and empanadas. Prices vary by location.",
   },
@@ -177,7 +177,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           { label: cat.name },
         ]}
       />
-      <h1 className="text-3xl font-extrabold sm:text-4xl">{cat.name}</h1>
+      <h1 className="text-3xl font-extrabold sm:text-4xl">{cat.name.endsWith("Menu") ? `Taco Bell ${cat.name}` : `Taco Bell ${cat.name} Menu`}</h1>
       <p className="mt-2 max-w-3xl text-[#6B6259]">{cat.shortDescription}</p>
       {cat.intro ? (
         <p className="mt-2 max-w-3xl text-[#6B6259]">{cat.intro}</p>

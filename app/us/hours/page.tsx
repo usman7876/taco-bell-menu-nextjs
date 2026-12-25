@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     "Taco Bell opening and closing times, drive-thru hours and breakfast until 11:00 a.m. — plus how to check your local store. Hours vary by location.";
   return pageMetadata({
-    title: "Taco Bell Hours — What Time Does It Open & Close?",
+    title: "Taco Bell Hours — Open, Close & Breakfast Until 11am",
     description,
     path: "/us/hours",
     keywords: [

@@ -149,6 +149,46 @@ const GUIDES: Array<{ href: string; title: string; description: string }> = [
     title: "UK deals & cheapest items",
     description: "Cheapest UK dishes and meals by delivery reference price. No promo codes.",
   },
+  {
+    href: "/us/vegetarian-vs-vegan",
+    title: "Vegetarian vs vegan",
+    description: "Why vegetarian does not mean vegan, counted from verified allergen lists.",
+  },
+  {
+    href: "/us/meals-under-800-calories",
+    title: "Meals under 800 calories",
+    description: "Fuller main + side + drink meals from 501 to 800 verified calories, math shown.",
+  },
+  {
+    href: "/us/high-protein-under-5-dollars",
+    title: "High protein under $5",
+    description: "Budget first, then total verified protein — ranked with calories.",
+  },
+  {
+    href: "/us/highest-protein-by-category",
+    title: "Highest protein by category",
+    description: "One verified protein winner in every menu category.",
+  },
+  {
+    href: "/us/lowest-calorie-by-category",
+    title: "Lowest calorie by category",
+    description: "One verified lightest dish in every menu category.",
+  },
+  {
+    href: "/us/what-to-order-first-time",
+    title: "What to order first time",
+    description: "First-order picks by goal, computed from verified data — no popularity claims.",
+  },
+  {
+    href: "/uk/highest-protein",
+    title: "UK highest protein",
+    description: "UK dishes ranked by verified protein from the official table.",
+  },
+  {
+    href: "/uk/vegetarian-guide",
+    title: "UK vegetarian guide",
+    description: "Every vegetarian UK dish, cheapest delivery reference price first.",
+  },
 ];
 
 const TOOLS: Array<{ href: string; title: string; description: string }> = [

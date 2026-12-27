@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // WebP delivery (2026-12-27): next/image serves WebP where the browser
+  // accepts it; the committed JPEG originals remain the fallback source.
+  images: {
+    formats: ["image/webp"],
+  },
   // cacheComponents is intentionally off: this catalogue site uses the
   // classic static/dynamic model (static book pages, dynamic search),
   // which keeps `searchParams` pagination simple and predictable.

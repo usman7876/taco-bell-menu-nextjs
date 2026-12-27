@@ -11,11 +11,12 @@ export default function SearchBox({ placeholder = "Search by name, category, or 
   const [open, setOpen] = useState(false);
 
   const suggestions = useMemo(() => {
-    const q = value.trim().toLowerCase();
+    const normalize = (s: string) => s.toLowerCase().replace(/[-_]+/g, " ").replace(/[’']/g, "");
+    const q = normalize(value.trim());
     if (q.length < 2) return [];
     return UNIQUE_MENU_ITEMS.filter((item) => {
       const category = CATEGORIES.find((c) => c.slug === item.category);
-      const haystack = `${item.name} ${category?.name ?? ""} ${item.ingredients.join(" ")}`.toLowerCase();
+      const haystack = normalize(`${item.name} ${item.slug} ${category?.name ?? ""} ${item.ingredients.join(" ")}`);
       return q.split(/\s+/).every((word) => haystack.includes(word));
     }).slice(0, 6);
   }, [value]);

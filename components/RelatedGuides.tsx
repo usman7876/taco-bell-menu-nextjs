@@ -69,6 +69,16 @@ export const GUIDE_LINKS: GuideLink[] = [
   { href: "/uk/vegetarian-guide", title: "UK vegetarian guide", description: "Every vegetarian UK dish, cheapest reference price first." },
   { href: "/us/delivery", title: "Taco Bell delivery", description: "How delivery ordering works, and why fees and minimums vary by location." },
   { href: "/uk/menu", title: "Taco Bell UK menu with prices", description: "All 93 UK items with delivery reference prices and calories." },
+  { href: "/us/nutrition/allergens", title: "Allergen information", description: "Verified allergen lists counted across the US menu, dish by dish." },
+  { href: "/us/nutrition", title: "Nutrition center", description: "Calories and nutrition for the US menu, sortable by protein and sodium." },
+  { href: "/us/deals", title: "Deals and value menu", description: "Value menu items, Luxe Boxes and combos with reference prices." },
+  { href: "/us/customise", title: "Customize your order", description: "Add, remove and swap ingredients — what customization options exist." },
+  { href: "/us/menu/desserts", title: "Desserts menu", description: "Every dessert with reference prices and verified calories." },
+  { href: "/us/menu/chalupas", title: "Chalupas menu", description: "Chalupa varieties with reference prices and calories." },
+  { href: "/us/menu/burritos", title: "Burritos menu", description: "Every burrito with reference prices, calories and protein." },
+  { href: "/us/item/taco-party-pack", title: "Taco Party Pack", description: "What is inside the Taco Party Pack, with price and per-taco calories." },
+  { href: "/us/item/classic-luxe-box", title: "Classic Luxe Box", description: "Price range, calories and exactly what is inside the Classic Luxe Box." },
+  { href: "/us/item/flamin-hot-grilled-cheese-burrito", title: "Flamin' Hot Grilled Cheese Burrito", description: "Price, calories and nutrition for the Flamin' Hot Grilled Cheese Burrito." },
   { href: "/uk", title: "Taco Bell UK guide", description: "The UK section: menu, categories, nutrition, allergens and deals." },
 ];
 
@@ -79,21 +89,21 @@ export const GUIDE_LINKS: GuideLink[] = [
  */
 export const US_CATEGORY_GUIDES: Record<string, string[]> = {
   tacos: ["/us/halal", "/us/keto", "/us/lowest-calorie", "/us/best-value", "/us/sauces", "/us/vs-chipotle"],
-  burritos: ["/us/highest-protein", "/us/high-protein-low-calorie", "/us/best-value", "/us/most-sodium", "/us/keto", "/us/sauces"],
+  burritos: ["/us/menu/burritos", "/us/item/flamin-hot-grilled-cheese-burrito", "/us/highest-protein", "/us/best-value", "/us/keto", "/us/sauces"],
   quesadillas: ["/us/highest-calorie", "/us/highest-protein", "/us/vegetarian-guide", "/us/dairy-free", "/us/best-value", "/us/allergen-finder"],
-  specialties: ["/us/new-items", "/us/discontinued", "/us/highest-calorie", "/us/best-value", "/us/sauces", "/us/vs-chipotle"],
+  specialties: ["/us/new-items", "/us/discontinued", "/us/item/classic-luxe-box", "/us/item/discovery-luxe-box", "/us/deals", "/us/customise"],
   crunchwraps: ["/us/highest-calorie", "/us/highest-protein", "/us/vegetarian-guide", "/us/best-value", "/us/most-sodium", "/us/allergen-finder"],
-  chalupas: ["/us/new-items", "/us/best-value", "/us/highest-protein", "/us/lowest-calorie", "/us/sauces", "/us/discontinued"],
+  chalupas: ["/us/menu/chalupas", "/us/new-items", "/us/best-value", "/us/highest-protein", "/us/sauces", "/us/discontinued"],
   nachos: ["/us/highest-calorie", "/us/most-sodium", "/us/vegetarian-guide", "/us/dairy-free", "/us/best-value", "/us/sauces"],
   bowls: ["/us/keto", "/us/high-protein-low-calorie", "/us/gluten-free", "/us/vegetarian-guide", "/us/halal", "/us/lowest-calorie"],
-  breakfast: ["/us/breakfast-guide", "/us/kids-menu", "/us/under-5-dollars", "/us/lowest-calorie", "/us/highest-protein", "/us/rewards"],
+  breakfast: ["/us/breakfast-guide", "/us/hours", "/us/kids-menu", "/us/under-5-dollars", "/us/lowest-calorie", "/us/rewards"],
   sides: ["/us/sauces", "/us/under-3-dollars", "/us/lowest-calorie", "/us/dairy-free", "/us/gluten-free", "/us/cheapest-by-category"],
-  desserts: ["/us/highest-calorie", "/us/lowest-calorie", "/us/kids-menu", "/us/under-3-dollars", "/us/allergen-finder", "/us/gift-cards"],
-  drinks: ["/us/sugar-free-drinks", "/us/sauces", "/us/lowest-calorie", "/us/meal-builder", "/us/under-3-dollars", "/us/rewards"],
+  desserts: ["/us/menu/desserts", "/us/highest-calorie", "/us/lowest-calorie", "/us/kids-menu", "/us/nutrition/allergens", "/us/gift-cards"],
+  drinks: ["/us/menu/drinks", "/us/sugar-free-drinks", "/us/sauces", "/us/lowest-calorie", "/us/nutrition", "/us/rewards"],
   "vegetarian-options": ["/us/vegetarian-guide", "/us/vegan-guide", "/us/halal", "/us/dairy-free", "/us/gluten-free", "/us/keto"],
-  combos: ["/us/meal-deals-under-10-dollars", "/us/catering", "/us/meal-builder", "/us/best-value", "/us/rewards", "/us/gift-cards"],
+  combos: ["/us/deals", "/us/item/discovery-luxe-box", "/us/item/classic-luxe-box", "/us/meal-deals-under-10-dollars", "/us/catering", "/us/gift-cards"],
   "value-menu": ["/us/under-3-dollars", "/us/under-5-dollars", "/us/cheapest-by-category", "/us/best-value", "/us/kids-menu", "/us/rewards"],
-  "party-packs": ["/us/catering", "/us/meal-deals-under-10-dollars", "/us/meal-builder", "/us/gift-cards", "/us/rewards", "/us/best-value"],
+  "party-packs": ["/us/menu/party-packs", "/us/item/taco-party-pack", "/us/catering", "/us/family-meal-guide", "/us/meal-deals-under-10-dollars", "/us/rewards"],
 };
 
 /** Guides relevant to each UK menu category. */

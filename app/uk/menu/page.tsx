@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import UkCategoryAnswerTable from "@/components/UkCategoryAnswerTable";
 import UkMenuBrowser from "@/components/UkMenuBrowser";
 import UkPriceNote from "@/components/UkPriceNote";
-import { pageMetadata, buildFaqJsonLd, buildItemListJsonLd } from "@/lib/seo";
+import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildItemListJsonLd } from "@/lib/seo";
 import RelatedGuides from "@/components/RelatedGuides";
 import { ReviewedBy } from "@/components/AuthorBox";
 
@@ -41,6 +41,10 @@ export default function UkMenuDirectoryPage() {
   const updated = latestVerified(UK_MENU_ITEMS);
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildBreadcrumbJsonLd([{ name: "Home", path: "/uk" }, { name: "Full Menu", path: "/uk/menu" }])) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(FAQS)) }}

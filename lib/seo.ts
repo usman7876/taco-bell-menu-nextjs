@@ -946,22 +946,36 @@ export function buildFaqJsonLd(faqs: FaqEntry[]): Record<string, unknown> {
 }
 
 /**
+ * Verified calorie text for MenuItem schema, or null when unverified.
+ * Single figure first; otherwise a verified published range (the same
+ * range the page visibly shows), never a "Not verified" value.
+ */
+function verifiedCaloriesText(item: MenuItem | UKMenuItem): string | null {
+  if (item.calories != null) return `${item.calories} calories`;
+  const range = item.calorieRange?.trim();
+  if (!range || range.startsWith("Not verified")) return null;
+  const match = range.match(/^([\d,]+)(?:\s*[\u2013-]\s*([\d,]+))?\s*(?:cal|kcal)\b/);
+  if (!match) return null;
+  return match[2] ? `${match[1]}-${match[2]} calories` : `${match[1]} calories`;
+}
+
+/**
  * MenuItem structured data for an item page. "MenuItem" is the schema.org
  * type for a single dish on a restaurant menu (a "Product" would imply
  * something sold online, which this is not — the site takes no orders).
  *
- * Only call this when BOTH the price and a single calorie figure are
- * verified (priceMin != null and calories != null). Where either is
- * unverified — a price with only a calorie range, a calorie figure with
- * no verified price, or neither — the item page gets NO MenuItem block
- * at all: a range or a "Not verified" value must never go into schema.
- * Calories are the single verified figure, as "530 calories".
+ * Emitted on EVERY item page (27 Dec 2026 technical batch): name,
+ * description, image and URL are always visible on the page. The
+ * NutritionInformation node is included only where a verified calorie
+ * figure or verified published range exists — never estimated, never
+ * "Not verified".
  *
  * No "offers" block: this site sells nothing and takes no orders, so an
  * Offer with prices would falsely imply commerce. Reference prices stay
  * visible on the page itself, labelled as varying by location.
  */
 export function buildMenuItemJsonLd(item: MenuItem): Record<string, unknown> {
+  const calories = verifiedCaloriesText(item);
   return {
     "@context": "https://schema.org",
     "@type": "MenuItem",
@@ -969,10 +983,9 @@ export function buildMenuItemJsonLd(item: MenuItem): Record<string, unknown> {
     description: item.description,
     image: absoluteUrl(`/images/items/${canonicalSlug(item)}.jpg`),
     url: absoluteUrl(`/us/item/${canonicalSlug(item)}`),
-    nutrition: {
-      "@type": "NutritionInformation",
-      calories: `${item.calories} calories`,
-    },
+    ...(calories
+      ? { nutrition: { "@type": "NutritionInformation", calories } }
+      : {}),
   };
 }
 
@@ -1040,21 +1053,21 @@ export function ukItemMetaDescription(item: UKMenuItem, qualifier?: string): str
 
 /**
  * MenuItem structured data for a UK item page. Same rule as the US
- * version: only call when BOTH the price and a single calorie figure are
- * verified. UK pages have no item photos, so there is no image field.
+ * version: emitted on every UK item page, NutritionInformation only
+ * where verified. UK pages have no item photos, so no image field.
  * No "offers" block, same as the US version: the site sells nothing.
  */
 export function buildUKMenuItemJsonLd(item: UKMenuItem): Record<string, unknown> {
+  const calories = verifiedCaloriesText(item);
   return {
     "@context": "https://schema.org",
     "@type": "MenuItem",
     name: item.name,
     description: item.description,
     url: absoluteUrl(`/uk/item/${ukCanonicalSlug(item)}`),
-    nutrition: {
-      "@type": "NutritionInformation",
-      calories: `${item.calories} calories`,
-    },
+    ...(calories
+      ? { nutrition: { "@type": "NutritionInformation", calories } }
+      : {}),
   };
 }
 

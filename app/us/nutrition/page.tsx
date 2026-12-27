@@ -3,7 +3,7 @@ import { MENU_ITEMS, UNIQUE_MENU_ITEMS } from "@/lib/data/menu";
 import { formatDate, latestVerified } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import NutritionExplorer from "@/components/NutritionExplorer";
-import { pageMetadata, buildFaqJsonLd } from "@/lib/seo";
+import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
 import { ReviewedBy } from "@/components/AuthorBox";
 import RelatedGuides from "@/components/RelatedGuides";
 
@@ -45,6 +45,10 @@ export default function NutritionPage() {
 
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildBreadcrumbJsonLd([{ name: "Home", path: "/us" }, { name: "Nutrition Center", path: "/us/nutrition" }])) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(faqs)) }}

@@ -133,12 +133,9 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
     ...(category ? [{ name: category.name, path: `/us/menu/${category.slug}` }] : []),
     { name: item.name, path: `/us/item/${item.slug}` },
   ]);
-  // MenuItem structured data — ONLY when both the price and a single
-  // calorie figure are verified (lib/seo.ts buildMenuItemJsonLd). Where
-  // either is unverified there is no MenuItem block at all: a calorie
-  // range or a "Not verified" value must never appear in schema.
-  const menuItemJsonLd =
-    item.priceMin != null && item.calories != null ? buildMenuItemJsonLd(item) : null;
+  // MenuItem structured data on every item page; nutrition node only
+  // where verified (lib/seo.ts buildMenuItemJsonLd). No Offer schema.
+  const menuItemJsonLd = buildMenuItemJsonLd(item);
   // FAQ generated from this item's own verified fields — nothing invented.
   const itemFaq: { question: string; answer: string }[] = [
     {
@@ -189,9 +186,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
   return (
     <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-      {menuItemJsonLd ? (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(menuItemJsonLd) }} />
-      ) : null}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(menuItemJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <Breadcrumbs
         items={[

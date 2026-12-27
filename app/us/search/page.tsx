@@ -20,7 +20,9 @@ export default async function SearchPage({
 }) {
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q : "";
-  const query = q.trim().toLowerCase();
+  // Hyphens/apostrophes in queries ("crunchy-taco") match spaced names.
+  const normalize = (s: string) => s.toLowerCase().replace(/[-_]+/g, " ").replace(/[’']/g, "");
+  const query = normalize(q.trim());
 
   // Search by name, category name and ingredient, over unique dishes only
   // (the same dish cross-listed in vegetarian-options / value-menu must
@@ -28,9 +30,9 @@ export default async function SearchPage({
   const results = query
     ? UNIQUE_MENU_ITEMS.filter((item) => {
         const category = CATEGORIES.find((c) => c.slug === item.category);
-        const haystack = [item.name, category?.name ?? "", item.description, ...item.ingredients]
-          .join(" ")
-          .toLowerCase();
+        const haystack = normalize(
+          [item.name, item.slug, category?.name ?? "", item.description, ...item.ingredients].join(" "),
+        );
         return query.split(/\s+/).every((word) => haystack.includes(word));
       })
     : [];

@@ -5,7 +5,7 @@ import { formatDate, latestVerified } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import CategoryAnswerTable from "@/components/CategoryAnswerTable";
 import MenuBrowser from "@/components/MenuBrowser";
-import { pageMetadata, buildFaqJsonLd, buildItemListJsonLd } from "@/lib/seo";
+import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildItemListJsonLd } from "@/lib/seo";
 import RelatedGuides from "@/components/RelatedGuides";
 import { ReviewedBy } from "@/components/AuthorBox";
 
@@ -39,6 +39,10 @@ export default function MenuDirectoryPage() {
   const updated = latestVerified(MENU_ITEMS);
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildBreadcrumbJsonLd([{ name: "Home", path: "/us" }, { name: "Full Menu", path: "/us/menu" }])) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(FAQS)) }}

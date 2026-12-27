@@ -5,7 +5,7 @@ import { midPrice, underFiveMeals, underFiveRanking } from "@/lib/guides";
 import { formatDate, latestVerified, priceRangeLabel } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import ItemCard from "@/components/ItemCard";
-import { pageMetadata, buildFaqJsonLd } from "@/lib/seo";
+import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
 import { ReviewedBy } from "@/components/AuthorBox";
 import RelatedGuides from "@/components/RelatedGuides";
 
@@ -111,6 +111,10 @@ export default function DealsPage() {
 
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildBreadcrumbJsonLd([{ name: "Home", path: "/us" }, { name: "Deals & Value", path: "/us/deals" }])) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(FAQS)) }}

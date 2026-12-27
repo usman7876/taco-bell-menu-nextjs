@@ -60,7 +60,7 @@ export default function MostSodiumPage() {
     {
       question: "What is the highest-sodium Taco Bell breakfast item?",
       answer: topBreakfast
-        ? `The ${topBreakfast.item.name}, at ${topBreakfast.sodium.toLocaleString()} mg of sodium. Breakfast Crunchwraps and Grande Toasted Breakfast Burritos fill most of the breakfast places near the top of the ranking. Prices are reference ranges and vary by location.`
+        ? `The ${topBreakfast.item.name}, at ${topBreakfast.sodium.toLocaleString()} mg of sodium. Breakfast Crunchwraps and Grande Toasted Breakfast Burritos fill most of the breakfast places near the top of the ranking.`
         : "No breakfast dish has a verified sodium figure yet.",
     },
   ];

@@ -285,7 +285,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-sm text-[#6B6259]">Not confirmed in our sources — see the panel below.</p>
+            <p className="mt-3 text-sm text-[#6B6259]">No verified list yet — see the panel below.</p>
           )}
         </section>
 
@@ -320,7 +320,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
         <section aria-labelledby="allergens-heading" className="mt-8 rounded-md border border-[#E7DED2] bg-white p-5">
           <h2 id="allergens-heading" className="text-xl font-extrabold">Allergens</h2>
           <p className="mt-3 text-sm text-[#6B6259]">
-            Allergens for this item are not confirmed in our sources (listed in the panel below) — if you have an allergy, confirm with the restaurant before ordering.
+            Not confirmed in our sources for this item (listed in the panel below) — if you have an allergy, confirm with the restaurant before ordering.
           </p>
         </section>
       ) : null}
@@ -409,7 +409,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-sm text-[#6B6259]">Not confirmed in our sources — see the panel below.</p>
+            <p className="mt-3 text-sm text-[#6B6259]">No verified options yet — see the panel below.</p>
           )}
           <p className="mt-3 text-sm">
             <Link href="/us/customise" className="font-semibold text-[#5E2B97] hover:underline">

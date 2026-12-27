@@ -99,7 +99,7 @@ export const UK_CATEGORIES: {
   intro?: string;
   faqs?: CategoryFaq[];
 }[] = [
-  { slug: 'crispy-chicken', name: 'Crispy Chicken', shortDescription: 'Crispy chicken tenders, bites and burrito meals, from £3.99.',
+  { slug: 'crispy-chicken', name: 'Crispy Chicken', shortDescription: 'Tenders, bites and burrito meals, from £3.99.',
     intro: 'The Taco Bell UK crispy chicken menu lists 9 items, from the £3.99 2 Crispy Chicken Tenders to the £10.99 to £12.49 5 Crispy Chicken Tender Combo. Chicken Bites come as 3, 5 or a Sharer portion, and the tender combos pair tenders with fries and a regular drink.',
     faqs: [
       { question: 'What is the cheapest crispy chicken item at Taco Bell UK?', answer: 'The 2 Crispy Chicken Tenders, at £3.99. The 3 Crispy Chicken Tenders with a choice of dip are £6.99.' },
@@ -120,7 +120,7 @@ export const UK_CATEGORIES: {
       { question: 'Does Taco Bell UK have Baja Blast?', answer: 'Yes — Mountain Dew Baja Blast Zero Sugar is on the UK drinks menu. It lists 13 calories for a regular and 25 for a large.' },
       { question: 'What is the Grilled Cheese Triple Layered Crunchwrap?', answer: 'Double seasoned beef, double nacho cheese sauce and double tostadas with diced tomatoes, shredded lettuce and sour cream in a grilled tortilla, with more grilled cheese on top. The delivery reference price is £9.49.' },
     ] },
-  { slug: 'meals', name: 'Meals', shortDescription: 'Meals and Deluxe Boxes pairing a main with a side and a drink, from £8.99.',
+  { slug: 'meals', name: 'Meals', shortDescription: 'Deluxe Boxes and set meals pairing a main with a side and a drink, from £8.99.',
     intro: 'The Taco Bell UK meals menu lists 21 meals and boxes. They run from the £8.99 Two Taco Supreme Meal to the £16.49 to £17.99 Grilled Cheese Triple Layer Crunchwrap Deluxe Box Plus. Most meals pair a main with a side and a drink, and the Deluxe Boxes add a taco, churros and more. Meal calories vary by filling, side and size, so each meal shows the full range from the official nutrition table.',
     faqs: [
       { question: 'What is the cheapest Taco Bell UK meal?', answer: 'The Two Taco Supreme Meal, at a £8.99 delivery reference price. The Cheese Quesadilla Meal is next, at £8.99 to £10.49.' },
@@ -134,7 +134,7 @@ export const UK_CATEGORIES: {
       { question: 'How many calories are in a Taco Bell UK taco?', answer: 'It depends on the filling. A Crunchy Taco lists 132 calories with black beans, 150 with grilled chicken and 174 with seasoned beef. A Soft Taco Supreme lists 166, 183 and 208 for the same fillings.' },
       { question: 'What is in the Crispy Chicken Soft Taco?', answer: 'Crispy chicken, creamy Cali Ranch sauce and lettuce in a soft flour tortilla, topped with shredded cheddar cheese. It lists 312 calories.' },
     ] },
-  { slug: 'burritos', name: 'Burritos', shortDescription: 'Burritos from the £1.99 Cheesy Roll-Up to the £7.79 Crispy Chicken Burrito.',
+  { slug: 'burritos', name: 'Burritos', shortDescription: 'From the £1.99 Cheesy Roll-Up to the £7.79 Crispy Chicken Burrito.',
     intro: 'The Taco Bell UK burritos menu lists 8 burritos, from the £1.99 Cheesy Roll-Up to the £7.79 Crispy Chicken Burrito. Calories run from 191 to 587 where the official nutrition table gives a figure, and two of the eight are listed as vegetarian: the 7 Layer Burrito and the Double Cheesy Black Bean Cravings Burrito.',
     faqs: [
       { question: 'What is the cheapest Taco Bell UK burrito?', answer: 'The Cheesy Roll-Up, at a £1.99 delivery reference price. The Cravings Burritos — Beefy Nacho, Spicy Chicken and Double Cheesy Black Bean — are £3.49 each.' },

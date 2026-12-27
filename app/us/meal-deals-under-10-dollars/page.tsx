@@ -48,8 +48,8 @@ export default function MealDealsUnderTenPage() {
     {
       question: "Why do some deals on this page show prices above $10?",
       answer: exampleAboveTen
-        ? `Because the test uses the lowest listed price, not the highest. The ${exampleAboveTen.item.name} is listed at ${priceRangeLabel(exampleAboveTen.item)} — its lowest price is under $10, so it counts, even though the top of its range is above $10. Prices are reference ranges and vary by location.`
-        : "The test uses the lowest listed price, so a deal whose range goes above $10 can still appear here. Prices are reference ranges and vary by location.",
+        ? `Because the test uses the lowest listed price, not the highest. The ${exampleAboveTen.item.name} is listed at ${priceRangeLabel(exampleAboveTen.item)} — its lowest price is under $10, so it counts, even though the top of its range is above $10.`
+        : "The test uses the lowest listed price, so a deal whose range goes above $10 can still appear here.",
     },
   ];
 

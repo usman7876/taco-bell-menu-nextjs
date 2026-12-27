@@ -114,14 +114,14 @@ export default function UsHomePage() {
       question: "How much does a meal cost at Taco Bell?",
       answer:
         menuPriceMin != null && menuPriceMax != null
-          ? `Prices are reference ranges and vary by location. Across the whole US menu, dishes run from $${menuPriceMin.toFixed(2)} (Fritos Flamin' Hot) to $${menuPriceMax.toFixed(2)} (the largest party pack). A single taco runs $1.39–$3.80, a burrito $1.49–$6.49, and a combo $5.00–$14.99. Always check the price in store or in the Taco Bell app before ordering.`
+          ? `Prices are reference ranges and vary by location. Across the whole US menu, dishes run from $${menuPriceMin.toFixed(2)} (Fritos Flamin' Hot) to $${menuPriceMax.toFixed(2)} (the largest party pack). A single taco runs $1.39–$3.80, a burrito $1.49–$6.49, and a combo $5.00–$14.99.`
           : "Prices are reference ranges and vary by location. Always check the price in store or in the Taco Bell app before ordering.",
     },
     {
       question: "What is the cheapest item on the Taco Bell menu?",
       answer:
         cheapestItem
-          ? `The ${cheapestItem.name}, at a reference price of $${(cheapestItem.priceMin as number).toFixed(2)} and ${cheapestItem.calories} calories. Next cheapest are Chili at $1.00 (60 calories) and Nacho Cheese Sauce at $1.29 (60 calories). Prices are reference ranges and vary by location.`
+          ? `The ${cheapestItem.name}, at a reference price of $${(cheapestItem.priceMin as number).toFixed(2)} and ${cheapestItem.calories} calories. Next cheapest are Chili at $1.00 (60 calories) and Nacho Cheese Sauce at $1.29 (60 calories).`
           : "No item has a verified price yet.",
     },
     {

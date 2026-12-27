@@ -122,7 +122,7 @@ export default function UkHomePage() {
     {
       question: "Are the prices on this site exact?",
       answer:
-        "No. Taco Bell UK publishes no prices on its own site, so the prices here are delivery reference prices from Just Eat, Taco Bell Holborn, London, seen 30 November 2026. Delivery prices are higher than in-store, and prices vary by location. Always check the price in the Taco Bell app or in store before ordering.",
+        "No. Taco Bell UK publishes no prices on its own site, so the prices here are delivery reference prices from Just Eat, Taco Bell Holborn, London, seen 30 November 2026. Delivery prices are higher than in-store, and prices vary by location.",
     },
     {
       question: "Can I order food from this site?",

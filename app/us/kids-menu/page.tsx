@@ -42,7 +42,7 @@ export default function KidsMenuPage() {
     {
       question: "How were these dishes picked?",
       answer:
-        "Four rules, all from verified data: the lowest listed price is under $3, the dish lists 400 calories or fewer, its name has no spicy, Flamin' Hot, Diablo or Volcano in it, and it is on the current official menu. Drinks are not ranked here. Prices are reference ranges and vary by location.",
+        "Four rules, all from verified data: the lowest listed price is under $3, the dish lists 400 calories or fewer, its name has no spicy, Flamin' Hot, Diablo or Volcano in it, and it is on the current official menu. Drinks are not ranked here.",
     },
     {
       question: "What is the cheapest dish for kids?",

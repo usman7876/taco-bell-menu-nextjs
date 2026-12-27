@@ -65,7 +65,7 @@ export default function HighestCaloriePage() {
     {
       question: "What is the highest-calorie burrito at Taco Bell?",
       answer:
-        "The Flamin' Hot Grilled Cheese Burrito, at 720 calories, followed by the Grilled Cheese Burrito at 690 and the Black Bean Grilled Cheese Burrito at 680 — the three grilled-cheese burritos take the top three burrito places in the ranking. Prices are reference ranges and vary by location.",
+        "The Flamin' Hot Grilled Cheese Burrito, at 720 calories, followed by the Grilled Cheese Burrito at 690 and the Black Bean Grilled Cheese Burrito at 680 — the three grilled-cheese burritos take the top three burrito places in the ranking.",
     },
   ];
 

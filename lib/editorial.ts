@@ -51,103 +51,103 @@ export interface EditorialCopy {
 export const EDITORIAL_COPY: Record<string, EditorialCopy> = {
   "cheesy-bean-and-rice-burrito": {
     what: "Refried beans and seasoned rice with nacho cheese sauce and Creamy Jalapeño sauce, wrapped in a flour tortilla. At 400 calories it is listed on its page as the most filling item on the Luxe Value Menu.",
-    who: "Suits anyone after a filling, low-price burrito without meat — it is listed as vegetarian, and at $1.49 to $1.99 it is one of the cheapest hot items on the menu.",
+    who: "Anyone after a filling, low-price burrito without meat — it is listed as vegetarian, and at $1.49 to $1.99 it is one of the cheapest hot items on the menu.",
     order:
       "Order it as listed, or add sour cream or onions, or ask for it Fresco style — those are the customization options listed on this page.",
   },
   "cheesy-double-beef-burrito": {
     what: "A double portion of seasoned beef with cheese and seasoned rice in a flour tortilla. At 560 calories it is listed on its page as the heaviest item on the Luxe Value Menu.",
-    who: "Suits beef eaters who want a filling burrito for $2.99. It is not listed as vegetarian.",
+    who: "Beef eaters who want a filling burrito for $2.99. It is not listed as vegetarian.",
     order: "Order it as listed, or add sour cream or nacho cheese sauce — the two customization options listed on this page.",
   },
   "value-flamin-hot-mini-taco-salad": {
     what: "New in November 2026: a fried flour shell bowl with seasoned beef, spicy rice, refried beans, lettuce, tomatoes, Creamy Chipotle sauce, Fritos Flamin’ Hot and cheddar cheese. It lists 430 calories for one mini salad bowl.",
-    who: "Suits beef eaters who want crunch and heat in a small bowl. It is not listed as vegetarian, and it is a limited-time item, so availability may end without notice.",
+    who: "Beef eaters who want crunch and heat in a small bowl. It is not listed as vegetarian, and it is a limited-time item, so availability may end without notice.",
     order: "Order it as listed — no customization options are listed on this page.",
   },
   "cheesy-toasted-breakfast-burrito-bacon": {
     what: "Eggs, bacon and melted cheese in a toasted flour tortilla, at 350 calories for one burrito.",
-    who: "Suits bacon eaters looking for a cheap hot breakfast — but only in the morning: breakfast is served until 11:00 a.m. at participating locations.",
+    who: "Bacon eaters looking for a cheap hot breakfast — but only in the morning: breakfast is served until 11:00 a.m. at participating locations.",
     order: "Order it as listed, or add a hash brown or jalapeños — the customization options listed on this page.",
   },
   "cheesy-toasted-breakfast-burrito-sausage": {
     what: "Eggs, sausage and melted cheese in a toasted flour tortilla, at 350 calories for one burrito — the sausage version of the budget breakfast burrito.",
-    who: "Suits sausage eaters looking for a cheap hot breakfast — but only in the morning: breakfast is served until 11:00 a.m. at participating locations.",
+    who: "Sausage eaters looking for a cheap hot breakfast — but only in the morning: breakfast is served until 11:00 a.m. at participating locations.",
     order: "Order it as listed, or add a hash brown or jalapeños — the customization options listed on this page.",
   },
   "value-beefy-potato-loaded-griller": {
     what: "A grilled tortilla loaded with seasoned beef, crispy potato bites, cheddar cheese and chipotle sauce. It lists 480 calories for one griller, at $2.79 to $2.99.",
-    who: "Suits beef eaters who want a filling Luxe Value Menu item. It is not listed as vegetarian.",
+    who: "Beef eaters who want a filling Luxe Value Menu item. It is not listed as vegetarian.",
     order: "Order it as listed, or add sour cream — the customization option listed on this page.",
   },
   "cheesy-toasted-breakfast-burrito-potato": {
     what: "Eggs, crispy potato bites and melted cheese in a toasted flour tortilla, at 340 calories for one burrito — the meat-free version of the budget breakfast burrito.",
-    who: "Suits vegetarian breakfast eaters: it is listed as vegetarian, and at $1.99 to $2.19 it is one of the cheapest hot breakfast items. Breakfast is served until 11:00 a.m. at participating locations.",
+    who: "Vegetarian breakfast eaters: it is listed as vegetarian, and at $1.99 to $2.19 it is one of the cheapest hot breakfast items. Breakfast is served until 11:00 a.m. at participating locations.",
     order: "Order it as listed, or add a hash brown or jalapeños — the customization options listed on this page.",
   },
   "fritos-flamin-hot": {
     what: "Crunchy corn chips coated in Flamin’ Hot seasoning, served as a snack-sized side. It lists 80 calories for one order, and at $0.50 it is the cheapest item on the menu.",
-    who: "Suits anyone who wants a small, cheap, spicy side to go with a main. It is not listed as vegetarian.",
+    who: "Anyone who wants a small, cheap, spicy side to go with a main. It is not listed as vegetarian.",
     order: "Order it as a side alongside a main — no customization options are listed on this page.",
   },
   "spicy-potato-soft-taco": {
     what: "Crispy potato bites, lettuce, cheddar and chipotle sauce in a soft tortilla. It lists 240 calories for one taco, at $1.39 to $1.79.",
-    who: "Suits vegetarian eaters on a budget: it is listed as vegetarian and is one of the cheapest hot items on the menu.",
+    who: "Vegetarian eaters on a budget: it is listed as vegetarian and is one of the cheapest hot items on the menu.",
     order: "Order it as listed, or add black beans, ask for it Fresco style, or add extra chipotle sauce — the customization options listed on this page.",
   },
   "breakfast-crunchwrap-sausage": {
     what: "Eggs, sausage, a hash brown, cheddar and Creamy Jalapeño sauce in a flour tortilla, folded Crunchwrap-style and grilled. At 740 calories it is listed on its page as the heaviest breakfast item on the menu.",
-    who: "Suits sausage eaters with a big breakfast appetite — but only in the morning: breakfast is served until 11:00 a.m. at participating locations.",
+    who: "Sausage eaters with a big breakfast appetite — but only in the morning: breakfast is served until 11:00 a.m. at participating locations.",
     order: "Order it as listed, or add sour cream — the customization option listed on this page.",
   },
   "chips-and-nacho-supreme-dip": {
     what: "Tortilla chips with a supreme-style dip of seasoned beef, nacho cheese sauce, reduced-fat sour cream and diced tomatoes. It lists 360 calories for one order, at $2.49.",
-    who: "Suits beef eaters who want chips and dip rather than a taco or burrito. It is not listed as vegetarian.",
+    who: "Beef eaters who want chips and dip rather than a taco or burrito. It is not listed as vegetarian.",
     order: "Order it as listed — no customization options are listed on this page.",
   },
   "mtn-dew-baja-midnight": {
     what: "A passionfruit-flavored Baja Blast variant, served as a fountain drink. The listed figure is 420 calories for a regular fountain serving, and calories vary by size.",
-    who: "Suits anyone who wants a sweet fountain drink with their meal. It is listed as vegetarian.",
+    who: "Anyone who wants a sweet fountain drink with their meal. It is listed as vegetarian.",
     order: "Order it as listed, or ask for it as a dirty soda — the customization option listed on this page.",
   },
   "3-cheese-chicken-flatbread-melt": {
     what: "Chicken and a three-cheese blend on a flatbread, grilled until melty. It lists 320 calories and 20 grams of protein for one melt, at $2.39 — it also tops this site's protein-per-dollar ranking.",
-    who: "Suits chicken eaters who want a lower-priced hot item with a good amount of protein for the price.",
+    who: "Chicken eaters who want a lower-priced hot item with a good amount of protein for the price.",
     order: "Order it as listed — no customization options are listed on this page.",
   },
   "breakfast-crunchwrap-bacon": {
     what: "A warm tortilla layered with a crispy hash brown, eggs, bacon, cheddar and Creamy Jalapeño sauce, folded Crunchwrap-style and grilled. It lists 660 calories for one Crunchwrap.",
-    who: "Suits bacon eaters with a big breakfast appetite — but only in the morning: breakfast is served until 11:00 a.m. at participating locations.",
+    who: "Bacon eaters with a big breakfast appetite — but only in the morning: breakfast is served until 11:00 a.m. at participating locations.",
     order: "Order it as listed, or add sour cream — the customization option listed on this page.",
   },
   "cinnabon-delights-12-pack": {
     what: "Twelve warm Cinnabon Delights — fried dough with Cinnabon frosting and cinnamon sugar — for sharing. The box lists 1,010 calories, which works out at about 84 calories per piece (1,010 divided by 12).",
-    who: "Suits sharing: the serving is 12 pieces, and it is listed as vegetarian. As a whole box it is the highest-calorie item in the nutrition guide, so it is a dessert to split, not a single serving.",
+    who: "Sharing: the serving is 12 pieces, and it is listed as vegetarian. As a whole box it is the highest-calorie item in the nutrition guide, so it is a dessert to split, not a single serving.",
     order: "Order it as listed — no customization options are listed on this page.",
   },
   "chili-cheese-burrito": {
     what: "Seasoned beef chili and melted cheese rolled in a soft flour tortilla. It lists 380 calories for one burrito, at $2.99.",
-    who: "Suits beef and chili eaters who want a simple, low-price burrito. It is not listed as vegetarian.",
+    who: "Beef and chili eaters who want a simple, low-price burrito. It is not listed as vegetarian.",
     order: "Order it as listed, or add onions or sour cream — the customization options listed on this page.",
   },
   "large-nacho-fries": {
     what: "A larger portion of seasoned Nacho Fries with more warm nacho cheese sauce. It lists 500 calories for a large order, at $3.89 to $3.99.",
-    who: "Suits vegetarian eaters who want fries to share or a hungrier appetite — the page describes it as built for sharing or for a hungrier appetite. It is listed as vegetarian.",
+    who: "Vegetarian eaters who want fries to share or a hungrier appetite — the page describes it as built for sharing or for a hungrier appetite. It is listed as vegetarian.",
     order: "Order it as listed, or add jalapeños — the customization option listed on this page.",
   },
   "black-bean-grilled-cheese-burrito": {
     what: "A grilled cheese burrito filled with black beans instead of beef, wrapped in a layer of melty cheese. It lists 680 calories and 23 grams of protein for one burrito, at $5.39.",
-    who: "Suits vegetarian eaters who want a filling burrito — it is listed as vegetarian, and at 680 calories it is the heaviest vegetarian burrito with a verified calorie figure.",
+    who: "Vegetarian eaters who want a filling burrito — it is listed as vegetarian, and at 680 calories it is the heaviest vegetarian burrito with a verified calorie figure.",
     order: "Order it as listed — no customization options are listed on this page.",
   },
   "breakfast-california-crunchwrap": {
     what: "A breakfast Crunchwrap, California style, with eggs, cheese and potato in a grilled hexagonal fold. It lists 640 calories for one Crunchwrap, at $5.19.",
-    who: "Suits anyone who wants a full breakfast in a Crunchwrap — but only in the morning: breakfast is served until 11:00 a.m. at participating locations.",
+    who: "Anyone who wants a full breakfast in a Crunchwrap — but only in the morning: breakfast is served until 11:00 a.m. at participating locations.",
     order: "Order it as listed — no customization options are listed on this page.",
   },
   "flamin-hot-grilled-cheese-burrito": {
     what: "The returning limited-time burrito: seasoned beef, nacho cheese, sour cream and spicy rice seasoned with Fritos Flamin’ Hot, plus crunchy Fritos and a grilled cheese coating. It lists 720 calories for one burrito, at $5.49 to $6.49.",
-    who: "Suits beef eaters who like heat. It is not listed as vegetarian, and it is a limited-time item, so availability may end without notice.",
+    who: "Beef eaters who like heat. It is not listed as vegetarian, and it is a limited-time item, so availability may end without notice.",
     order: "Order it as listed, or add extra Fritos Flamin’ Hot — the customization option listed on this page.",
   },
 };

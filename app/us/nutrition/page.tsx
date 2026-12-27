@@ -29,7 +29,7 @@ export default function NutritionPage() {
     {
       question: "Where do the nutrition figures come from?",
       answer:
-        "Calories come from Taco Bell's own published menu, and full nutrition and allergens come from Taco Bell's own nutrition table (Nutritionix), verified 26 November 2026. Full nutrition tables are on every item page.",
+        "Calories come from Taco Bell's own published menu, and full nutrition and allergens come from Taco Bell's own nutrition table (Nutritionix), verified 26 November 2026.",
     },
     {
       question: "What does “Not verified” mean?",

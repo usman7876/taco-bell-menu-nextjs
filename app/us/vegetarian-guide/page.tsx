@@ -44,7 +44,7 @@ export default function VegetarianGuidePage() {
     {
       question: "What is the cheapest vegetarian item at Taco Bell?",
       answer: cheapest
-        ? `The ${cheapest.name}, at a reference price of ${priceRangeLabel(cheapest)} and ${cheapest.calories} calories. Prices are reference ranges and vary by location.`
+        ? `The ${cheapest.name}, at a reference price of ${priceRangeLabel(cheapest)} and ${cheapest.calories} calories.`
         : "No vegetarian dish has both a verified price and a verified calorie figure yet.",
     },
     {

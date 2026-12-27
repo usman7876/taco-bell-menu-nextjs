@@ -287,7 +287,7 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-sm text-[#6B6259]">Not confirmed in our sources — see the panel below.</p>
+            <p className="mt-3 text-sm text-[#6B6259]">No verified list yet — see the panel below.</p>
           )}
         </section>
 
@@ -321,7 +321,7 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
             </>
           ) : (
             <p className="mt-3 text-sm text-[#6B6259]">
-              Allergens for this item are not confirmed yet (listed in the panel below). If you have an allergy, confirm
+              Not confirmed yet for this item (listed in the panel below). If you have an allergy, confirm
               with the restaurant before ordering.
             </p>
           )}
@@ -419,7 +419,7 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-sm text-[#6B6259]">Not confirmed in our sources — see the panel below.</p>
+            <p className="mt-3 text-sm text-[#6B6259]">No verified options yet — see the panel below.</p>
           )}
         </section>
 

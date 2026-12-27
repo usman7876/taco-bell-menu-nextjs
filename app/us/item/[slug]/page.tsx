@@ -14,6 +14,7 @@ import ItemImage from "@/components/ItemImage";
 import NutritionTable from "@/components/NutritionTable";
 import { ReviewedBy } from "@/components/AuthorBox";
 import AdSlot from "@/components/AdSlot";
+import UnverifiedPanel, { VegetarianBadge, dedupeFaqs, missingNutritionLabels } from "@/components/UnverifiedPanel";
 import { ADSENSE_SLOTS } from "@/lib/site";
 
 export async function generateStaticParams() {
@@ -137,7 +138,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
   // where verified (lib/seo.ts buildMenuItemJsonLd). No Offer schema.
   const menuItemJsonLd = buildMenuItemJsonLd(item);
   // FAQ generated from this item's own verified fields — nothing invented.
-  const itemFaq: { question: string; answer: string }[] = [
+  const itemFaq = dedupeFaqs([
     {
       question: `Is the ${item.name} vegetarian?`,
       answer: item.vegetarian
@@ -170,7 +171,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
     // Extra FAQs from the data file (e.g. the exact questions people type
     // into Google for this dish). Shown here and in the FAQPage JSON-LD.
     ...(item.extraFaqs ?? []),
-  ];
+  ]);
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -182,6 +183,17 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
   };
 
   const vegLabel = item.vegetarian ? "Yes" : "No";
+  // Grouped honesty panel: every unconfirmed field listed once (Stage 5).
+  const unverifiedFields: string[] = [
+    ...(item.priceMin == null ? ["Reference price"] : []),
+    ...(item.calories == null && !(item.calorieRange && !item.calorieRange.startsWith("Not verified")) ? ["Calories"] : []),
+    ...(!item.servingInfo ? ["Serving size"] : []),
+    ...(!item.availability ? ["Availability"] : []),
+    ...(item.ingredients.length === 0 ? ["Ingredients"] : []),
+    ...(item.allergens.length === 0 && !item.nutritionSourceUrl ? ["Allergens"] : []),
+    ...(item.customization.length === 0 ? ["Customization options"] : []),
+    ...missingNutritionLabels(item.nutrition),
+  ];
 
   return (
     <div>
@@ -214,6 +226,9 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
             )}
           </p>
           <h1 className="mt-1 text-4xl font-extrabold leading-tight">{item.name}</h1>
+          {item.vegetarian ? (
+            <p className="mt-3"><VegetarianBadge /></p>
+          ) : null}
           <p className="mt-3 max-w-3xl text-[#232323]">{item.description}</p>
           {item.onOfficialMenu === false ? (
             <p className="mt-4 rounded-md border border-[#E9B44C] bg-[#FDF8F0] p-3 text-sm font-semibold text-[#7A5A00]">
@@ -226,16 +241,16 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
           <dl className="mt-6 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-3 rounded-md border border-[#E7DED2] bg-white p-5 text-sm sm:grid-cols-3">
             <div>
               <dt className="font-semibold text-[#6B6259]">Reference price range</dt>
-              <dd className="mt-0.5 font-bold">{priceRangeLabel(item)}</dd>
+              <dd className="mt-0.5 font-bold">{item.priceMin != null ? priceRangeLabel(item) : "—"}</dd>
               <dd className="text-xs text-[#6B6259]">{item.priceNote ?? "Varies by location"}</dd>
             </div>
             <div>
               <dt className="font-semibold text-[#6B6259]">Calories</dt>
-              <dd className="mt-0.5 font-bold">{caloriesLabel(item)}</dd>
+              <dd className="mt-0.5 font-bold">{item.calories != null || (item.calorieRange && !item.calorieRange.startsWith("Not verified")) ? caloriesLabel(item) : "—"}</dd>
             </div>
             <div>
               <dt className="font-semibold text-[#6B6259]">Serving</dt>
-              <dd className="mt-0.5 font-bold">{item.servingInfo ?? "Not verified"}</dd>
+              <dd className="mt-0.5 font-bold">{item.servingInfo ?? "—"}</dd>
             </div>
             <div>
               <dt className="font-semibold text-[#6B6259]">Vegetarian</dt>
@@ -243,7 +258,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
             </div>
             <div>
               <dt className="font-semibold text-[#6B6259]">Availability</dt>
-              <dd className="mt-0.5 font-bold">{item.availability ?? "Not verified"}</dd>
+              <dd className="mt-0.5 font-bold">{item.availability || "—"}</dd>
             </div>
             <div>
               <dt className="font-semibold text-[#6B6259]">Last verified</dt>
@@ -270,7 +285,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-sm text-[#6B6259]">Not verified</p>
+            <p className="mt-3 text-sm text-[#6B6259]">Not confirmed in our sources — see the panel below.</p>
           )}
         </section>
 
@@ -305,7 +320,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
         <section aria-labelledby="allergens-heading" className="mt-8 rounded-md border border-[#E7DED2] bg-white p-5">
           <h2 id="allergens-heading" className="text-xl font-extrabold">Allergens</h2>
           <p className="mt-3 text-sm text-[#6B6259]">
-            Allergens for this item are not verified — if you have an allergy, confirm with the restaurant before ordering.
+            Allergens for this item are not confirmed in our sources (listed in the panel below) — if you have an allergy, confirm with the restaurant before ordering.
           </p>
         </section>
       ) : null}
@@ -332,10 +347,10 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
       <section aria-labelledby="nutrition-heading" className="mt-8 rounded-md border border-[#E7DED2] bg-white p-5">
         <h2 id="nutrition-heading" className="text-xl font-extrabold">Nutrition facts</h2>
         <div className="mt-3 max-w-2xl">
-          <NutritionTable nutrition={item.nutrition} serving={item.servingInfo} calories={item.calories} />
+          <NutritionTable nutrition={item.nutrition} serving={item.servingInfo} calories={item.calories} hideMissing />
         </div>
         <p className="mt-3 text-xs text-[#6B6259]">
-          Nutrition values are as published by the source; values we could not confirm are shown as “Not verified”.
+          Nutrition values are as published by the source; values we could not confirm are listed in the panel below, never estimated.
         </p>
       </section>
 
@@ -394,8 +409,13 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-sm text-[#6B6259]">Not verified</p>
+            <p className="mt-3 text-sm text-[#6B6259]">Not confirmed in our sources — see the panel below.</p>
           )}
+          <p className="mt-3 text-sm">
+            <Link href="/us/customise" className="font-semibold text-[#5E2B97] hover:underline">
+              How customizing works at Taco Bell
+            </Link>
+          </p>
         </section>
 
         <section aria-labelledby="sources-heading" className="rounded-md border border-[#E7DED2] bg-white p-5">
@@ -424,6 +444,8 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
           </div>
         </section>
       </div>
+
+      <UnverifiedPanel fields={unverifiedFields} />
 
       <section aria-labelledby="faq-heading" className="mt-8">
         <h2 id="faq-heading" className="text-xl font-extrabold">Frequently asked questions</h2>

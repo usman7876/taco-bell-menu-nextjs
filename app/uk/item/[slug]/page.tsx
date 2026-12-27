@@ -10,6 +10,7 @@ import UkItemCard from "@/components/UkItemCard";
 import UkPriceNote from "@/components/UkPriceNote";
 import NutritionTable from "@/components/NutritionTable";
 import { ReviewedBy } from "@/components/AuthorBox";
+import UnverifiedPanel, { VegetarianBadge, dedupeFaqs, missingNutritionLabels } from "@/components/UnverifiedPanel";
 
 export async function generateStaticParams() {
   return UK_MENU_ITEMS.map((i) => ({ slug: i.slug }));
@@ -110,7 +111,7 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
   // where verified (lib/seo.ts buildUKMenuItemJsonLd). No Offer schema.
   const menuItemJsonLd = buildUKMenuItemJsonLd(item);
   // FAQ generated from this item's own verified fields — nothing invented.
-  const itemFaq: { question: string; answer: string }[] = [
+  const itemFaq = dedupeFaqs([
     {
       question: `Is the ${item.name} vegetarian?`,
       answer: item.vegetarian
@@ -155,7 +156,7 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
         ]
       : []),
     ...(item.extraFaqs ?? []),
-  ];
+  ]);
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -167,6 +168,17 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
   };
 
   const vegLabel = item.vegetarian ? "Yes" : "No";
+  // Grouped honesty panel: every unconfirmed field listed once (Stage 5).
+  const unverifiedFields: string[] = [
+    ...(item.priceMin == null ? ["Delivery reference price"] : []),
+    ...(item.calories == null && !(item.calorieRange && !item.calorieRange.startsWith("Not verified")) ? ["Calories"] : []),
+    ...(!item.servingInfo ? ["Serving size"] : []),
+    ...(!item.availability ? ["Availability"] : []),
+    ...(item.ingredients.length === 0 ? ["Ingredients"] : []),
+    ...(!item.allergensVerified ? ["Allergens"] : []),
+    ...(item.customization.length === 0 ? ["Customisation options"] : []),
+    ...missingNutritionLabels(item.nutrition, item.nutritionRanges, true),
+  ];
   const initial = item.name.trim().charAt(0).toUpperCase() || "T";
 
   return (
@@ -207,6 +219,9 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
             )}
           </p>
           <h1 className="mt-1 text-4xl font-extrabold leading-tight">{item.name}</h1>
+          {item.vegetarian ? (
+            <p className="mt-3"><VegetarianBadge /></p>
+          ) : null}
           <p className="mt-3 max-w-3xl text-[#232323]">{item.description}</p>
           {item.onOfficialMenu === false ? (
             <p className="mt-4 rounded-md border border-[#E9B44C] bg-[#FDF8F0] p-3 text-sm font-semibold text-[#7A5A00]">
@@ -219,7 +234,7 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
           <dl className="mt-6 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-3 rounded-md border border-[#E7DED2] bg-white p-5 text-sm sm:grid-cols-3">
             <div>
               <dt className="font-semibold text-[#6B6259]">Delivery reference price</dt>
-              <dd className="mt-0.5 font-bold">{priceRangeLabel(item)}</dd>
+              <dd className="mt-0.5 font-bold">{item.priceMin != null ? priceRangeLabel(item) : "—"}</dd>
               {/* The item's own priceNote, verbatim — never overwritten.
                   Most items carry the standard Just Eat delivery note; the
                   Crunchwrap Supreme Bundle for 2 carries its own note
@@ -228,11 +243,11 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
             </div>
             <div>
               <dt className="font-semibold text-[#6B6259]">Calories</dt>
-              <dd className="mt-0.5 font-bold">{caloriesLabel(item)}</dd>
+              <dd className="mt-0.5 font-bold">{item.calories != null || (item.calorieRange && !item.calorieRange.startsWith("Not verified")) ? caloriesLabel(item) : "—"}</dd>
             </div>
             <div>
               <dt className="font-semibold text-[#6B6259]">Serving</dt>
-              <dd className="mt-0.5 font-bold">{item.servingInfo ?? "Not verified"}</dd>
+              <dd className="mt-0.5 font-bold">{item.servingInfo ?? "—"}</dd>
             </div>
             <div>
               <dt className="font-semibold text-[#6B6259]">Vegetarian</dt>
@@ -240,7 +255,7 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
             </div>
             <div>
               <dt className="font-semibold text-[#6B6259]">Availability</dt>
-              <dd className="mt-0.5 font-bold">{item.availability ?? "Not verified"}</dd>
+              <dd className="mt-0.5 font-bold">{item.availability || "—"}</dd>
             </div>
             <div>
               <dt className="font-semibold text-[#6B6259]">Last verified</dt>
@@ -272,7 +287,7 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-sm text-[#6B6259]">Not verified</p>
+            <p className="mt-3 text-sm text-[#6B6259]">Not confirmed in our sources — see the panel below.</p>
           )}
         </section>
 
@@ -306,7 +321,7 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
             </>
           ) : (
             <p className="mt-3 text-sm text-[#6B6259]">
-              Allergens for this item are not verified yet. If you have an allergy, confirm
+              Allergens for this item are not confirmed yet (listed in the panel below). If you have an allergy, confirm
               with the restaurant before ordering.
             </p>
           )}
@@ -337,14 +352,15 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
             calorieRange={item.calorieRange}
             ranges={item.nutritionRanges}
             saltInsteadOfSodium
+            hideMissing
           />
         </div>
         <p className="mt-3 text-xs text-[#6B6259]">
           From Taco Bell UK&apos;s official nutrition table (Nutritionix), checked 15 December
           2026. Salt is shown in grams, as published in the UK. Where a dish varies by filling,
           side or size, ranges cover every published variant. Values the official table does
-          not give — or that look like errors in it — are shown as “Not verified” and are never
-          invented.
+          not give — or that look like errors in it — are listed in the panel below and are
+          never invented.
         </p>
       </section>
 
@@ -403,7 +419,7 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-sm text-[#6B6259]">Not verified</p>
+            <p className="mt-3 text-sm text-[#6B6259]">Not confirmed in our sources — see the panel below.</p>
           )}
         </section>
 
@@ -434,6 +450,8 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
           </div>
         </section>
       </div>
+
+      <UnverifiedPanel fields={unverifiedFields} />
 
       <section aria-labelledby="faq-heading" className="mt-8">
         <h2 id="faq-heading" className="text-xl font-extrabold">Frequently asked questions</h2>

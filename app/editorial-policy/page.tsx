@@ -24,7 +24,7 @@ export default function EditorialPolicyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Editorial Policy" }]} />
       <h1 className="text-3xl font-extrabold tracking-tight text-neutral-900">Editorial Policy</h1>
-      <p className="mt-2 text-sm text-neutral-600">Last updated: 11 December 2026</p>
+      <p className="mt-2 text-sm text-neutral-600">Last updated: 29 December 2026</p>
       <p className="mt-2 text-sm text-neutral-700">
         Reviewed by <span className="font-semibold text-neutral-900">{EDITOR_NAME}</span>, the
         editors of this independent menu guide.
@@ -98,15 +98,22 @@ export default function EditorialPolicyPage() {
         last-checked date.
       </p>
       <p className="mt-3">
-        Readers can report an error through the{" "}
+        Readers can report an error by emailing{" "}
+        <a
+          href="mailto:contact@tacobellmenuguide.com?subject=Correction%20report%20%E2%80%94%20Taco%20Bell%20Menu%20Guide"
+          className="font-medium text-[#5E2B97] hover:underline"
+        >
+          contact@tacobellmenuguide.com
+        </a>{" "}
+        or through the{" "}
         <a href="/contact" className="font-medium text-[#5E2B97] hover:underline">
           contact page
         </a>
-        . Please note, honestly: there is currently no contact email address for this site, and the contact form
-        does not send your message anywhere — so a report sent through the form will not reach us yet. Until a
-        working contact address is set up, errors are caught and fixed through our own monthly re-check against
-        Taco Bell&apos;s own published sources (see “Review schedule” below). We would rather say that plainly
-        than pretend a report has been received when it has not.
+        . Please include the page link, what looks wrong, and a source if you have one. How a correction is
+        processed: we read the report, check the claim against Taco Bell&apos;s own published menu or nutrition
+        table, and — if the report is right — correct the page, record the source link, and update the page&apos;s
+        last-checked date. If the official source still shows the figure we publish, we keep it and note the
+        discrepancy in our next monthly re-check (see “Review schedule” below).
       </p>
 
       <h2 className="mt-8 text-xl font-bold text-neutral-900">What we do not do</h2>

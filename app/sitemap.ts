@@ -138,13 +138,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/us/country", lastModified: "2026-11-27" },
     // /us/search is intentionally NOT listed: it is noindex (search results
     // pages should not be indexed), so it must not appear in the sitemap.
-    { path: "/about", lastModified: "2026-12-04" },
-    { path: "/contact", lastModified: "2026-12-04" },
-    { path: "/privacy", lastModified: "2026-12-19" },
-    { path: "/terms", lastModified: "2026-12-19" },
+    { path: "/about", lastModified: "2026-12-29" },
+    { path: "/contact", lastModified: "2026-12-29" },
+    { path: "/privacy", lastModified: "2026-12-29" },
+    { path: "/terms", lastModified: "2026-12-29" },
     { path: "/disclaimer", lastModified: CONTENT_LAST_UPDATED },
-    { path: "/editorial-policy", lastModified: "2026-12-11" },
-    { path: "/data-accuracy", lastModified: "2026-12-18" },
+    { path: "/editorial-policy", lastModified: "2026-12-29" },
+    { path: "/data-accuracy", lastModified: "2026-12-29" },
   ];
 
   return [

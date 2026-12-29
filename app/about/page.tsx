@@ -158,14 +158,17 @@ export default function AboutPage() {
         <a href="/contact" className="font-medium text-[#5E2B97] hover:underline">
           contact page
         </a>
-        . Corrections from readers are one of the main ways this guide stays accurate. Please note, honestly: there
-        is currently no contact email address for this site, and the contact form does not send your message anywhere
-        — so a report sent through the form will not reach us yet. Until a working contact address is set up, the
-        monthly re-check against Taco Bell&apos;s own published sources is how errors get caught and fixed.
+        , or email{" "}
+        <a href="mailto:contact@tacobellmenuguide.com" className="font-medium text-[#5E2B97] hover:underline">
+          contact@tacobellmenuguide.com
+        </a>
+        . Corrections from readers are one of the main ways this guide stays accurate: every report is checked
+        against Taco Bell&apos;s own published sources, confirmed errors are corrected with the page&apos;s
+        last-checked date updated, and the whole menu is also re-checked monthly.
       </p>
 
       <p className="mt-8 border-t border-neutral-200 pt-4 text-sm text-neutral-600">
-        Last updated: 4 December 2026. Taco Bell and related marks are trademarks of Taco Bell IP Holder, LLC / Yum!
+        Last updated: 29 December 2026. Taco Bell and related marks are trademarks of Taco Bell IP Holder, LLC / Yum!
         Brands. Their use here is only to identify the restaurant whose menu this guide describes.
       </p>
     </article>

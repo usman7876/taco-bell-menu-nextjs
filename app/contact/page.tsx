@@ -40,16 +40,27 @@ export default function ContactPage() {
       </p>
 
       <p className="mt-3 leading-relaxed text-neutral-700">
-        Please note, honestly: there is currently no contact email address for this site, and the form below does not
-        send your message anywhere yet — so a report sent through the form will not reach us. Until a working contact
-        address is set up, errors are caught and fixed through the monthly re-check against Taco Bell&apos;s own
-        published sources.
+        Email us directly at{" "}
+        <a href="mailto:contact@tacobellmenuguide.com" className="font-medium text-[#5E2B97] hover:underline">
+          contact@tacobellmenuguide.com
+        </a>
+        , or use the form below — it opens your own email app with the message addressed to us, ready to send. To
+        report a correction,{" "}
+        <a
+          href="mailto:contact@tacobellmenuguide.com?subject=Correction%20report%20%E2%80%94%20Taco%20Bell%20Menu%20Guide"
+          className="font-medium text-[#5E2B97] hover:underline"
+        >
+          email a correction report
+        </a>{" "}
+        and include the page link, what looks wrong, and a source if you have one. We check every report against
+        Taco Bell&apos;s own published menu or nutrition table; if the report is right, we correct the page and update
+        its last-checked date, alongside our monthly re-check.
       </p>
 
       <ContactForm />
 
       <p className="mt-8 border-t border-neutral-200 pt-4 text-sm text-neutral-600">
-        Last updated: 4 December 2026.
+        Last updated: 29 December 2026.
       </p>
       <div className="mt-8 border-t border-neutral-200 pt-4">
         <ReviewedBy />

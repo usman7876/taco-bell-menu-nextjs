@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+const CONTACT_EMAIL = "contact@tacobellmenuguide.com";
 
 type FormErrors = {
   name?: string;
@@ -26,6 +28,18 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
 
+  // Correction-report links can prefill the subject, e.g.
+  // /contact?type=correction or /contact?subject=Price%20correction
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const wanted = params.get("subject");
+    if (wanted && SUBJECTS.includes(wanted)) {
+      setSubject(wanted);
+    } else if (params.get("type") === "correction") {
+      setSubject("Price correction");
+    }
+  }, []);
+
   function validate(): FormErrors {
     const next: FormErrors = {};
     if (name.trim().length < 2) {
@@ -48,8 +62,24 @@ export default function ContactForm() {
     const next = validate();
     setErrors(next);
     if (Object.keys(next).length > 0) return;
-    // Demo/informational site: nothing is posted anywhere. We only show the
-    // notice below; the form data stays in the browser and is discarded.
+    // No server endpoint: compose the message in the reader's own email app,
+    // addressed to our working contact mailbox. Nothing is sent until the
+    // reader presses send there, and nothing is stored on this site.
+    const isCorrection = subject.toLowerCase().includes("correction");
+    const mailSubject = `${isCorrection ? "Correction report" : "Message"} — ${subject} — Taco Bell Menu Guide`;
+    const body = [
+      `Name: ${name.trim()}`,
+      `Reply email: ${email.trim()}`,
+      "",
+      message.trim(),
+      "",
+      isCorrection
+        ? "Correction details (please add the page link and a source if you have one):"
+        : "",
+    ]
+      .join("\n")
+      .trim();
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(body)}`;
     setSubmitted(true);
   }
 
@@ -68,10 +98,16 @@ export default function ContactForm() {
         role="status"
         className="mt-6 rounded-lg border border-amber-300 bg-amber-50 p-5 text-neutral-800"
       >
-        <p className="font-bold text-neutral-900">Thanks — but please note: your message was not sent.</p>
+        <p className="font-bold text-neutral-900">Thanks — your email app should now be open.</p>
         <p className="mt-2 leading-relaxed">
-          This is a demonstration / informational website. The form does not send your message anywhere, and no one
-          here receives it. Nothing you typed has been stored or emailed.
+          The form has prepared a message addressed to {CONTACT_EMAIL} in your own email app. It is only sent when
+          you press send there — nothing was stored on this site. If no email app opened, you can write to us
+          directly at{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-[#5E2B97] hover:underline">
+            {CONTACT_EMAIL}
+          </a>
+          . Correction reports are checked against Taco Bell&apos;s own published sources; confirmed errors are
+          corrected and the page&apos;s last-checked date is updated.
         </p>
         <p className="mt-2 leading-relaxed">
           This is also not a way to place an order — we are not Taco Bell and cannot take, change or track orders.
@@ -158,15 +194,19 @@ export default function ContactForm() {
       </div>
 
       <p className="text-sm leading-relaxed text-neutral-600">
-        This form is a demonstration on an informational site. Submitting it does not send your message anywhere and
-        does not place an order.
+        Submitting opens your own email app with the message addressed to {CONTACT_EMAIL}, ready for you to send.
+        Nothing is stored on this site, and this does not place an order. Prefer email directly? Write to{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-[#5E2B97] hover:underline">
+          {CONTACT_EMAIL}
+        </a>
+        .
       </p>
 
       <button
         type="submit"
         className="inline-flex min-h-11 items-center rounded-md bg-[#5E2B97] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#4c2280]"
       >
-        Submit message
+        Send via your email app
       </button>
     </form>
   );

@@ -24,7 +24,7 @@ export default function DataAccuracyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Data Accuracy" }]} />
       <h1 className="text-3xl font-extrabold tracking-tight text-neutral-900">Data Accuracy</h1>
-      <p className="mt-2 text-sm text-neutral-600">Last updated: 11 December 2026</p>
+      <p className="mt-2 text-sm text-neutral-600">Last updated: 29 December 2026</p>
       <p className="mt-2 text-sm text-neutral-700">
         Reviewed by <span className="font-semibold text-neutral-900">{EDITOR_NAME}</span>, the
         editors of this independent menu guide.
@@ -85,8 +85,14 @@ export default function DataAccuracyPage() {
         We never invent a value. If a price, calorie count or allergen note cannot be traced to a source, the page
         says <strong>“Not verified”</strong> instead of showing a number. A missing figure is a gap we are working to
         fill; a made-up figure would be worse than no figure at all. If you can point us to a reliable source for a
-        “Not verified” value, please do — but note the contact form does not send your message anywhere yet (see
-        “How errors are handled” below), so we keep checking sources ourselves in the monthly re-check as well.
+        “Not verified” value, please do — email{" "}
+        <a
+          href="mailto:contact@tacobellmenuguide.com?subject=Correction%20report%20%E2%80%94%20Taco%20Bell%20Menu%20Guide"
+          className="font-medium text-[#5E2B97] hover:underline"
+        >
+          contact@tacobellmenuguide.com
+        </a>{" "}
+        (see “How errors are handled” below). We also keep checking sources ourselves in the monthly re-check.
       </p>
 
       <h2 className="mt-8 text-xl font-bold text-neutral-900">Verification dates and review schedule</h2>
@@ -111,14 +117,20 @@ export default function DataAccuracyPage() {
         for the full corrections process.
       </p>
       <p className="mt-3">
-        You can report an error through the{" "}
+        You can report an error by emailing{" "}
+        <a
+          href="mailto:contact@tacobellmenuguide.com?subject=Correction%20report%20%E2%80%94%20Taco%20Bell%20Menu%20Guide"
+          className="font-medium text-[#5E2B97] hover:underline"
+        >
+          contact@tacobellmenuguide.com
+        </a>{" "}
+        or through the{" "}
         <a href="/contact" className="font-medium text-[#5E2B97] hover:underline">
           contact page
         </a>
-        . Please note, honestly: there is currently no contact email address for this site, and the contact form does
-        not send your message anywhere — so a report sent through the form will not reach us yet. Until a working
-        contact address is set up, errors are caught and fixed through our own monthly re-check against Taco
-        Bell&apos;s own published sources.
+        . Include the page link, what looks wrong, and a source if you have one. We check the report against Taco
+        Bell&apos;s own published sources; confirmed errors are corrected with the source link recorded and the
+        page&apos;s last-checked date updated, alongside our monthly re-check.
       </p>
 
       <h2 className="mt-8 text-xl font-bold text-neutral-900">What we cannot guarantee</h2>

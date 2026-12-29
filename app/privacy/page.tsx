@@ -23,7 +23,7 @@ export default function PrivacyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Privacy Policy" }]} />
       <h1 className="text-3xl font-extrabold tracking-tight text-neutral-900">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-neutral-600">Last updated: 19 December 2026</p>
+      <p className="mt-2 text-sm text-neutral-600">Last updated: 29 December 2026</p>
 
       <p className="mt-6">
         Taco Bell Menu Guide is an independent informational website about the Taco Bell menu in the United States
@@ -49,11 +49,14 @@ export default function PrivacyPage() {
 
       <h2 className="mt-8 text-xl font-bold text-neutral-900">The contact form</h2>
       <p className="mt-3">
-        The contact form on this site is a demonstration. When you submit it, your message is <strong>not sent
-        anywhere</strong>: it is not emailed, stored on a server, or shared with anyone. The details you type stay in
-        your browser and are discarded. The form says this clearly on the page itself, and it will say so again after
-        you submit. Do not use the form to send sensitive personal information — there is no need, and nobody will
-        receive it.
+        The contact form opens your own email app with a message addressed to{" "}
+        <a href="mailto:contact@tacobellmenuguide.com" className="font-medium text-[#5E2B97] hover:underline">
+          contact@tacobellmenuguide.com
+        </a>
+        ; nothing is sent until you press send in your email app, and nothing you type is stored on this
+        site&apos;s server. If you email us, we receive your email address and whatever you write, and we use it
+        only to read and act on your message (for example, checking a correction report). Please do not send
+        sensitive personal information — there is no need for it.
       </p>
 
       <h2 className="mt-8 text-xl font-bold text-neutral-900">Cookies and analytics</h2>
@@ -125,17 +128,21 @@ export default function PrivacyPage() {
 
       <h2 className="mt-8 text-xl font-bold text-neutral-900">Changes to this policy</h2>
       <p className="mt-3">
-        If this policy changes, the new version will be posted on this page with a new “last updated” date. If the
-        contact form ever starts sending messages, or advertising is added, that will be stated here first.
+        If this policy changes, the new version will be posted on this page with a new “last updated” date. If
+        advertising is added or how messages are handled changes, that will be stated here first.
       </p>
 
       <h2 className="mt-8 text-xl font-bold text-neutral-900">Contact</h2>
       <p className="mt-3">
-        Questions about this policy can be raised through the{" "}
+        Questions about this policy can be emailed to{" "}
+        <a href="mailto:contact@tacobellmenuguide.com" className="font-medium text-[#5E2B97] hover:underline">
+          contact@tacobellmenuguide.com
+        </a>{" "}
+        or raised through the{" "}
         <a href="/contact" className="font-medium text-[#5E2B97] hover:underline">
           contact page
         </a>
-        . Please remember the form is a demonstration and messages sent through it are not delivered anywhere.
+        .
       </p>
       <div className="mt-8 border-t border-neutral-200 pt-4">
         <ReviewedBy />

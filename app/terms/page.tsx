@@ -23,7 +23,7 @@ export default function TermsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Breadcrumbs items={[{ label: "Home", href: "/us" }, { label: "Terms of Use" }]} />
       <h1 className="text-3xl font-extrabold tracking-tight text-neutral-900">Terms of Use</h1>
-      <p className="mt-2 text-sm text-neutral-600">Last updated: 19 December 2026</p>
+      <p className="mt-2 text-sm text-neutral-600">Last updated: 29 December 2026</p>
 
       <p className="mt-6">
         By using Taco Bell Menu Guide, you agree to these terms. If you do not agree, please do not use the site.
@@ -66,8 +66,9 @@ export default function TermsPage() {
 
       <h2 className="mt-8 text-xl font-bold text-neutral-900">4. No orders, no payments</h2>
       <p className="mt-3">
-        You cannot place, pay for, change, cancel or track a food order through this site. The contact form is a
-        demonstration and does not send messages anywhere. Any order you place with a Taco Bell restaurant is a
+        You cannot place, pay for, change, cancel or track a food order through this site. The contact form and
+        our email address (contact@tacobellmenuguide.com) are for questions and correction reports about this
+        guide only. Any order you place with a Taco Bell restaurant is a
         transaction between you and that restaurant, governed by its own terms.
       </p>
 

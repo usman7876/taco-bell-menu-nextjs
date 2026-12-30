@@ -53,6 +53,7 @@ export default function Page() {
         <h2 className="text-xl font-extrabold">12 cheapest meals at or under 500 calories</h2>
         <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Meals under 500 calories table">
           <table className="w-full min-w-[640px] border-collapse text-sm">
+          <caption className="sr-only">Meals under 500 calories</caption>
             <thead><tr className="border-b border-[#E7DED2] text-left text-[#6B6259]"><th scope="col" className="py-2.5 pr-3 font-semibold">#</th><th scope="col" className="py-2.5 pr-3 font-semibold">Meal (main + side + drink)</th><th scope="col" className="py-2.5 pr-3 text-right font-semibold">Calories</th><th scope="col" className="py-2.5 pr-3 text-right font-semibold">Est. price</th></tr></thead>
             <tbody>{shown.map((m, idx) => (
               <tr key={`${m.main.slug}-${m.side.slug}-${m.drink.slug}`} className="border-b border-[#E7DED2] last:border-0">

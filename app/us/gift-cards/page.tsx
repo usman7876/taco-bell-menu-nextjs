@@ -118,6 +118,7 @@ export default function GiftCardsPage() {
         <h2 id="buy-heading" className="text-xl font-extrabold">Where to buy, and the minimums</h2>
         <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Gift card buying routes and minimums">
           <table className="w-full min-w-[520px] border-collapse text-sm">
+          <caption className="sr-only">Gift card options compared</caption>
             <thead>
               <tr className="border-b border-[#E7DED2] text-left text-[#6B6259]">
                 <th scope="col" className="py-2.5 pr-3 font-semibold">Where</th>

@@ -132,6 +132,7 @@ export default function CategoryAnswerTable({
         aria-label={`${categoryName} at a glance — scroll sideways to see all columns`}
       >
         <table className="w-full min-w-[720px] border-collapse text-sm">
+          <caption className="sr-only">Category menu table with reference prices and calories</caption>
           <thead>
             <tr className="border-b border-[#E7DED2] text-left text-[#6B6259]">
               <th scope="col" className="py-2.5 pr-3 font-semibold">

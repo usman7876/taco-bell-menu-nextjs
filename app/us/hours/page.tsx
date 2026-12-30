@@ -120,6 +120,7 @@ export default function HoursPage() {
         </p>
         <div className="mt-4 overflow-x-auto rounded-md border border-[#E7DED2] bg-white" tabIndex={0} role="region" aria-label="Example Taco Bell store hours">
           <table className="w-full min-w-[560px] text-left text-sm">
+          <caption className="sr-only">Example store opening hours</caption>
             <thead>
               <tr className="border-b border-[#E7DED2]">
                 <th scope="col" className="px-4 py-3 font-bold">Example store</th>

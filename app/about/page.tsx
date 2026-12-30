@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata, buildWebPageJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { AuthorBox } from "@/components/AuthorBox";
+import { AuthorBox, ReviewedBy } from "@/components/AuthorBox";
 
 export const metadata: Metadata = pageMetadata({
   title: "About Us",
@@ -56,6 +56,9 @@ export default function AboutPage() {
       <h1 className="text-3xl font-extrabold tracking-tight text-neutral-900">
         About Taco Bell Menu Guide
       </h1>
+      <div className="mt-3">
+        <ReviewedBy />
+      </div>
 
       <div className="mt-6 rounded-lg border border-[#5E2B97]/25 bg-[#5E2B97]/5 p-4 text-sm text-neutral-700">
         <p className="font-semibold text-[#5E2B97]">Independent guide — not Taco Bell</p>

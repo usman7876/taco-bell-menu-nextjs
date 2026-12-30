@@ -45,6 +45,7 @@ export default function Page() {
         <h2 className="text-xl font-extrabold">How often each allergen is declared</h2>
         <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Allergen declaration counts table">
           <table className="w-full min-w-[420px] border-collapse text-sm">
+          <caption className="sr-only">Declared allergen counts across the UK menu</caption>
             <thead><tr className="border-b border-[#E7DED2] text-left text-[#6B6259]"><th scope="col" className="py-2.5 pr-3 font-semibold">Allergen</th><th scope="col" className="py-2.5 pr-3 text-right font-semibold">Dishes declaring it</th><th scope="col" className="py-2.5 pr-3 text-right font-semibold">Share of verified dishes</th></tr></thead>
             <tbody>{rows.map(([name, count]) => (
               <tr key={name} className="border-b border-[#E7DED2] last:border-0"><td className="py-2.5 pr-3 font-semibold">{name}</td><td className="py-2.5 pr-3 text-right font-semibold">{count}</td><td className="py-2.5 pr-3 text-right">{verified.length ? Math.round((count / verified.length) * 100) : 0}%</td></tr>

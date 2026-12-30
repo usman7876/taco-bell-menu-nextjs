@@ -135,7 +135,7 @@ export default function RewardsPage() {
       role="region"
       aria-label={caption}
     >
-      <table className="w-full min-w-[480px] border-collapse text-sm">
+      <table className="w-full min-w-[480px] border-collapse text-sm"><caption className="sr-only">Rewards tiers and points</caption>
         <thead>
           <tr className="border-b border-[#E7DED2] text-left text-[#6B6259]">
             <th scope="col" className="py-2.5 pr-3 font-semibold">Reward item (250 points)</th>
@@ -203,7 +203,7 @@ export default function RewardsPage() {
       <section aria-labelledby="tiers-heading" className="mt-8 rounded-md border border-[#E7DED2] bg-white p-5">
         <h2 id="tiers-heading" className="text-xl font-extrabold">Hot tier vs Fire! tier</h2>
         <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Hot tier compared with Fire tier">
-          <table className="w-full min-w-[480px] border-collapse text-sm">
+          <table className="w-full min-w-[480px] border-collapse text-sm"><caption className="sr-only">Rewards tiers and points</caption>
             <thead>
               <tr className="border-b border-[#E7DED2] text-left text-[#6B6259]">
                 <th scope="col" className="py-2.5 pr-3 font-semibold"></th>

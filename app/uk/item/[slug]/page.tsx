@@ -205,8 +205,8 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
             <span aria-hidden="true">{initial}</span>
           </div>
           <p className="mt-3 text-xs text-[#6B6259]">
-            No photo — Taco Bell UK publishes no menu photos, and this site has no illustration
-            for this dish.
+            No photo of the {item.name} — Taco Bell UK publishes no menu photos, and this site
+            has no illustration for this dish.
           </p>
         </div>
 

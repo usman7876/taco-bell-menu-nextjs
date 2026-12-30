@@ -79,6 +79,8 @@ export const GUIDE_LINKS: GuideLink[] = [
   { href: "/us/item/taco-party-pack", title: "Taco Party Pack", description: "What is inside the Taco Party Pack, with price and per-taco calories." },
   { href: "/us/item/classic-luxe-box", title: "Classic Luxe Box", description: "Price range, calories and exactly what is inside the Classic Luxe Box." },
   { href: "/us/item/flamin-hot-grilled-cheese-burrito", title: "Flamin' Hot Grilled Cheese Burrito", description: "Price, calories and nutrition for the Flamin' Hot Grilled Cheese Burrito." },
+  { href: "/us/secret-menu", title: "Secret menu & ordering hacks", description: "Named fan builds and how to order them — custom prices and calories are not verified." },
+  { href: "/us/changes", title: "Menu changes tracker", description: "What changed between our dated checks of the official menu." },
   { href: "/uk", title: "Taco Bell UK guide", description: "The UK section: menu, categories, nutrition, allergens and deals." },
 ];
 
@@ -108,19 +110,19 @@ export const US_CATEGORY_GUIDES: Record<string, string[]> = {
 
 /** Guides relevant to each UK menu category. */
 export const UK_CATEGORY_GUIDES: Record<string, string[]> = {
-  "crispy-chicken": ["/uk/prices-explained", "/uk/vegan-guide"],
-  fries: ["/uk/prices-explained", "/uk/vegan-guide"],
-  "fan-favourites": ["/uk/prices-explained", "/uk/vegan-guide"],
-  meals: ["/uk/prices-explained", "/uk/vegan-guide"],
-  tacos: ["/uk/vegan-guide", "/uk/prices-explained"],
-  burritos: ["/uk/vegan-guide", "/uk/prices-explained"],
-  specialities: ["/uk/vegan-guide", "/uk/prices-explained"],
-  sides: ["/uk/vegan-guide", "/uk/prices-explained"],
-  dessert: ["/uk/prices-explained", "/uk/vegan-guide"],
-  drinks: ["/uk/prices-explained", "/uk/vegan-guide"],
-  "value-menu": ["/uk/prices-explained", "/uk/vegan-guide"],
-  "vegetarian-cravings": ["/uk/vegan-guide", "/uk/prices-explained"],
-  groups: ["/uk/prices-explained", "/uk/vegan-guide"],
+  "crispy-chicken": ["/uk/nutrition-guide", "/uk/allergen-guide", "/uk/prices-explained", "/uk/highest-protein", "/uk/deals", "/uk/vegan-guide"],
+  fries: ["/uk/deals", "/uk/nutrition-guide", "/uk/prices-explained", "/uk/vegetarian-guide", "/uk/allergen-guide", "/uk/vegan-guide"],
+  "fan-favourites": ["/uk/deals", "/uk/highest-protein", "/uk/nutrition-guide", "/uk/prices-explained", "/uk/allergen-guide", "/uk/vegetarian-guide"],
+  meals: ["/uk/deals", "/uk/prices-explained", "/uk/nutrition-guide", "/uk/highest-protein", "/uk/allergen-guide", "/uk/vegetarian-guide"],
+  tacos: ["/uk/vegetarian-guide", "/uk/allergen-guide", "/uk/nutrition-guide", "/uk/prices-explained", "/uk/deals", "/uk/vegan-guide"],
+  burritos: ["/uk/highest-protein", "/uk/nutrition-guide", "/uk/vegetarian-guide", "/uk/allergen-guide", "/uk/prices-explained", "/uk/deals"],
+  specialities: ["/uk/nutrition-guide", "/uk/deals", "/uk/allergen-guide", "/uk/highest-protein", "/uk/prices-explained", "/uk/vegan-guide"],
+  sides: ["/uk/deals", "/uk/vegetarian-guide", "/uk/allergen-guide", "/uk/nutrition-guide", "/uk/prices-explained", "/uk/vegan-guide"],
+  dessert: ["/uk/nutrition-guide", "/uk/deals", "/uk/allergen-guide", "/uk/prices-explained", "/uk/vegetarian-guide", "/uk/vegan-guide"],
+  drinks: ["/uk/nutrition-guide", "/uk/prices-explained", "/uk/deals", "/uk/allergen-guide", "/uk/vegan-guide", "/uk/vegetarian-guide"],
+  "value-menu": ["/uk/deals", "/uk/prices-explained", "/uk/nutrition-guide", "/uk/vegetarian-guide", "/uk/allergen-guide", "/uk/highest-protein"],
+  "vegetarian-cravings": ["/uk/vegetarian-guide", "/uk/vegan-guide", "/uk/allergen-guide", "/uk/nutrition-guide", "/uk/prices-explained", "/uk/deals"],
+  groups: ["/uk/deals", "/uk/prices-explained", "/uk/nutrition-guide", "/uk/allergen-guide", "/uk/highest-protein", "/uk/vegetarian-guide"],
 };
 
 function guideByHref(href: string): GuideLink | undefined {

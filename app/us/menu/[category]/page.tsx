@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CATEGORIES, getItemsByCategory } from "@/lib/data/menu";
+import { CATEGORIES, getItemsByCategory, itemPageSlug } from "@/lib/data/menu";
 import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildItemListJsonLd, padDescription } from "@/lib/seo";
 import RelatedGuides, { US_CATEGORY_GUIDES } from "@/components/RelatedGuides";
 import { formatDate, latestVerified } from "@/lib/format";
@@ -164,7 +164,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
               path: `/us/menu/${cat.slug}`,
               items: items.map((item) => ({
                 name: item.name,
-                path: `/us/item/${item.slug}`,
+                // Schema references canonical URLs only: a cross-listed
+                // copy points at its home item page (2027-01-01 audit).
+                path: `/us/item/${itemPageSlug(item)}`,
               })),
             }),
           ),
@@ -224,7 +226,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         {latestItem ? (
           <p className="mt-3 text-sm text-[#6B6259]">
             Most recently checked item:{" "}
-            <Link href={`/us/item/${latestItem.slug}`} className="font-semibold text-[#5E2B97] hover:underline">
+            <Link href={`/us/item/${itemPageSlug(latestItem)}`} className="font-semibold text-[#5E2B97] hover:underline">
               {latestItem.name}
             </Link>
             {" — "}

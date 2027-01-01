@@ -1511,6 +1511,19 @@ export function ukCanonicalSlug(item: UKMenuItem): string {
   return item.slug.replace(/^(fan-|veg-|value-)/, "");
 }
 
+/**
+ * The slug internal links should point at (2027-01-01 on-page audit):
+ * a cross-listed copy (fan-/veg-/value-) canonicalises to its home item
+ * page, so cards, tables and schema should link straight to that
+ * canonical page instead of the copy.
+ */
+export function ukItemPageSlug(item: UKMenuItem): string {
+  const main = ukCanonicalSlug(item);
+  return main !== item.slug && UK_MENU_ITEMS.some((i) => i.slug === main)
+    ? main
+    : item.slug;
+}
+
 const UK_CROSS_LISTINGS: { homeSlug: string; slug: string; category: UKCategorySlug }[] = [
   // Fan Favourites (11): every dish also appears in its home category.
   { homeSlug: 'crispy-chicken-burrito', slug: 'fan-crispy-chicken-burrito', category: 'fan-favourites' },

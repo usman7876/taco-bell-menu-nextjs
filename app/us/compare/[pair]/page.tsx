@@ -221,7 +221,9 @@ export default async function VsPairPage({
               : `Neither is listed as vegetarian in Taco Bell's menu data.`,
     },
     {
-      question: "Where do these figures come from?",
+      // Named dishes (2027-01-01 audit): the bare question was identical
+      // on all 26 comparison pages.
+      question: `Where do the figures for the ${a.name} and the ${b.name} come from?`,
       answer: `Prices and calories are as listed on tacobell.com; protein, carbs, fat and sodium come from Taco Bell's own nutrition table (Nutritionix). Menu data last verified ${updated ? formatDate(updated) : "Not verified"}. A figure shown as "Not verified" is one Taco Bell does not publish for that dish — it is left blank rather than estimated.`,
     },
   ];

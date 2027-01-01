@@ -15,6 +15,7 @@ import NutritionTable from "@/components/NutritionTable";
 import { ReviewedBy } from "@/components/AuthorBox";
 import AdSlot from "@/components/AdSlot";
 import UnverifiedPanel, { VegetarianBadge, dedupeFaqs, missingNutritionLabels } from "@/components/UnverifiedPanel";
+import RelatedGuides, { US_CATEGORY_GUIDES } from "@/components/RelatedGuides";
 import { ADSENSE_SLOTS } from "@/lib/site";
 
 export async function generateStaticParams() {
@@ -153,6 +154,16 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
           },
         ]
       : []),
+    // Protein FAQ (2027-01-01 audit): a top search question, answered
+    // only where the protein figure is verified on this page.
+    ...(item.nutrition.protein != null
+      ? [
+          {
+            question: `How much protein is in the ${item.name}?`,
+            answer: `The ${item.name} has ${item.nutrition.protein} g of protein${item.servingInfo ? ` per serving (${item.servingInfo})` : ""}.`,
+          },
+        ]
+      : []),
     {
       question: `How much does the ${item.name} cost?`,
       answer:
@@ -183,6 +194,44 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
   };
 
   const vegLabel = item.vegetarian ? "Yes" : "No";
+  // Cross-listed copy (veg-/value-): the H1 carries the same qualifier
+  // as the title (2027-01-01 audit) so the heading matches the page's
+  // intent instead of duplicating the home dish page's H1 exactly.
+  const mainSlug = canonicalSlug(item);
+  const isCopy = mainSlug !== item.slug && getItemBySlug(mainSlug) !== undefined;
+  const copyLabel =
+    item.category === "vegetarian-options"
+      ? "Vegetarian"
+      : item.category === "value-menu"
+        ? "Value Menu"
+        : category?.name;
+  // Answer-first summary (2027-01-01 audit): one direct-answer sentence
+  // under the description, built only from this item's verified fields
+  // already shown in the fact box below — nothing new is claimed.
+  const quickParts: string[] = [];
+  if (item.priceMin != null) {
+    quickParts.push(
+      `costs ${priceRangeLabel(item)} (reference price range; prices vary by location)`,
+    );
+  }
+  const calorieText =
+    item.calories != null
+      ? `${item.calories} calories`
+      : item.calorieRange && !item.calorieRange.startsWith("Not verified")
+        ? item.calorieRange
+        : null;
+  if (calorieText) {
+    quickParts.push(
+      `has ${calorieText}${item.nutrition.protein != null ? ` and ${item.nutrition.protein} g of protein` : ""}`,
+    );
+  } else if (item.nutrition.protein != null) {
+    quickParts.push(`has ${item.nutrition.protein} g of protein`);
+  }
+  if (item.vegetarian) quickParts.push("is listed as vegetarian");
+  const quickAnswer =
+    item.priceMin != null || calorieText
+      ? `Quick answer: the ${item.name} ${quickParts.join(", ").replace(/, ([^,]*)$/, " and $1")}.`
+      : null;
   // Grouped honesty panel: every unconfirmed field listed once (Stage 5).
   const unverifiedFields: string[] = [
     ...(item.priceMin == null ? ["Reference price"] : []),
@@ -225,11 +274,16 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
               item.category
             )}
           </p>
-          <h1 className="mt-1 text-4xl font-extrabold leading-tight">{item.name}</h1>
+          <h1 className="mt-1 text-4xl font-extrabold leading-tight">
+            {isCopy && copyLabel ? `${item.name} (${copyLabel})` : item.name}
+          </h1>
           {item.vegetarian ? (
             <p className="mt-3"><VegetarianBadge /></p>
           ) : null}
           <p className="mt-3 max-w-3xl text-[#232323]">{item.description}</p>
+          {quickAnswer ? (
+            <p className="mt-2 max-w-3xl font-semibold text-[#232323]">{quickAnswer}</p>
+          ) : null}
           {item.onOfficialMenu === false ? (
             <p className="mt-4 rounded-md border border-[#E9B44C] bg-[#FDF8F0] p-3 text-sm font-semibold text-[#7A5A00]">
               Not on the current official menu — we checked tacobell.com on 26
@@ -496,6 +550,15 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
           </div>
         </section>
       ) : null}
+
+      {/* Category-relevant guides (2027-01-01 audit): item pages linked
+          to no guides at all, leaving guide pages dependent on the hub
+          and category pages for inlinks. */}
+      <RelatedGuides
+        current={`/us/item/${item.slug}`}
+        hrefs={US_CATEGORY_GUIDES[item.category]}
+        heading="Guides for this dish"
+      />
     </div>
   );
 }

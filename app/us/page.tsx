@@ -269,6 +269,10 @@ export default function UsHomePage() {
       {featured.length > 0 ? (
         <section className="mt-12">
           <SectionHead title="Featured items" subtitle="Best value: the most calories per dollar, from verified prices and calories." href="/us/best-value" linkLabel="See the full best-value ranking →" />
+          {/* AI image label (2027-01-01 audit), as on the listing pages. */}
+          <p className="mt-2 text-xs text-[#6B6259]">
+            Dish images are original AI-generated illustrations — not official Taco Bell photos.
+          </p>
           <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {featured.map((item) => (
               <ItemCard key={item.slug} item={item} />

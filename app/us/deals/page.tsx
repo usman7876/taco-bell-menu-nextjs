@@ -287,6 +287,10 @@ export default function DealsPage() {
           tables would just duplicate the sections. The table stays on
           /us/menu and the 16 category pages, where it adds a compact
           scan across many items. */}
+      {/* AI image label (2027-01-01 audit), as on the listing pages. */}
+      <p className="mt-6 text-xs text-[#6B6259]">
+        Dish images are original AI-generated illustrations — not official Taco Bell photos.
+      </p>
       <DealSection id="value-menu" title="Value Menu" subtitle="The lowest reference prices on the menu." items={value} />
       <DealSection id="combos" title="Combos" subtitle="Meal combos with a main, side and drink." items={combos} />
       <DealSection id="boxes" title="Cravings & Luxe Boxes" subtitle="Cravings Boxes and Luxe Boxes — several items in one box." items={boxes} />

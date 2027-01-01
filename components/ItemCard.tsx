@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { MenuItem } from "@/lib/data/menu";
-import { CATEGORIES } from "@/lib/data/menu";
+import { CATEGORIES, itemPageSlug } from "@/lib/data/menu";
 import { caloriesLabel, hasCalorieInfo, priceRangeLabel } from "@/lib/format";
 import { COMPARE_EVENT, readCompare, toggleCompare } from "@/lib/compare";
 import ItemImage from "./ItemImage";
@@ -19,10 +19,14 @@ export default function ItemCard({ item }: { item: MenuItem }) {
   }, [item.slug]);
 
   const category = CATEGORIES.find((c) => c.slug === item.category);
+  // Link to the canonical item page: a veg-/value- cross-listing points
+  // at its home dish page (2027-01-01 audit). The compare tray keeps
+  // item.slug, which the compare tool resolves either way.
+  const href = `/us/item/${itemPageSlug(item)}`;
 
   return (
     <article className="flex flex-col overflow-hidden rounded-md border border-[#E7DED2] bg-white">
-      <Link href={`/us/item/${item.slug}`} aria-label={item.name} className="block">
+      <Link href={href} aria-label={item.name} className="block">
         <ItemImage item={item} />
       </Link>
       <div className="flex flex-1 flex-col p-4">
@@ -34,7 +38,7 @@ export default function ItemCard({ item }: { item: MenuItem }) {
           )}
         </p>
         <h3 className="mt-1 text-lg font-bold leading-snug">
-          <Link href={`/us/item/${item.slug}`} className="hover:text-[#5E2B97] hover:underline">
+          <Link href={href} className="hover:text-[#5E2B97] hover:underline">
             {item.name}
           </Link>
         </h3>
@@ -64,7 +68,7 @@ export default function ItemCard({ item }: { item: MenuItem }) {
         ) : null}
         <div className="mt-4 flex gap-2 pt-1">
           <Link
-            href={`/us/item/${item.slug}`}
+            href={href}
             className="flex min-h-11 flex-1 items-center justify-center rounded-md bg-[#5E2B97] px-3 py-2 text-center text-sm font-semibold text-white hover:bg-[#4A2178]"
           >
             View item

@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { UKMenuItem } from "@/lib/data/menu-uk";
-import { dedupeUKItems } from "@/lib/data/menu-uk";
+import { dedupeUKItems, ukItemPageSlug } from "@/lib/data/menu-uk";
 import { caloriesLabel, formatDateGB, priceRangeLabel } from "@/lib/format";
 
 /**
@@ -161,7 +161,7 @@ export default function UkCategoryAnswerTable({
             {rows.map((item) => (
               <tr key={item.slug} className="border-b border-[#E7DED2] last:border-0">
                 <td className="py-2.5 pr-3">
-                  <Link href={`/uk/item/${item.slug}`} className="font-semibold text-[#5E2B97] hover:underline">
+                  <Link href={`/uk/item/${ukItemPageSlug(item)}`} className="font-semibold text-[#5E2B97] hover:underline">
                     {item.name}
                   </Link>
                 </td>

@@ -5,6 +5,10 @@
 > official sources and dated. Not affiliated with, endorsed by, or
 > sponsored by Taco Bell. Prices vary by location; UK prices are labelled
 > Just Eat (Holborn, London) delivery reference prices, not official prices.
+> Dish images are original AI-generated illustrations, not official photos.
+> Every dish has its own page under /us/item/<dish-slug> (152 US dishes)
+> or /uk/item/<dish-slug> (93 UK dishes) with its reference price,
+> calories, nutrition, allergens and sources.
 
 ## Main pages
 
@@ -14,6 +18,59 @@
 - [Nutrition](https://www.tacobellmenuguide.com/us/nutrition): calories, protein, carbs, sodium by dish
 - [Allergens](https://www.tacobellmenuguide.com/us/nutrition/allergens): verified allergen lists
 - [Guides](https://www.tacobellmenuguide.com/us/guides): ranked guides (best value, lowest calorie, highest protein, vegetarian, keto, halal and more)
+
+## US menu categories
+
+- [Tacos](https://www.tacobellmenuguide.com/us/menu/tacos)
+- [Burritos](https://www.tacobellmenuguide.com/us/menu/burritos)
+- [Quesadillas](https://www.tacobellmenuguide.com/us/menu/quesadillas)
+- [Specialties](https://www.tacobellmenuguide.com/us/menu/specialties)
+- [Crunchwraps](https://www.tacobellmenuguide.com/us/menu/crunchwraps)
+- [Chalupas](https://www.tacobellmenuguide.com/us/menu/chalupas)
+- [Nachos](https://www.tacobellmenuguide.com/us/menu/nachos)
+- [Bowls](https://www.tacobellmenuguide.com/us/menu/bowls)
+- [Breakfast](https://www.tacobellmenuguide.com/us/menu/breakfast)
+- [Sides](https://www.tacobellmenuguide.com/us/menu/sides)
+- [Desserts](https://www.tacobellmenuguide.com/us/menu/desserts)
+- [Drinks](https://www.tacobellmenuguide.com/us/menu/drinks)
+- [Vegetarian options](https://www.tacobellmenuguide.com/us/menu/vegetarian-options)
+- [Combos](https://www.tacobellmenuguide.com/us/menu/combos)
+- [Value menu](https://www.tacobellmenuguide.com/us/menu/value-menu)
+- [Party packs](https://www.tacobellmenuguide.com/us/menu/party-packs)
+
+## US guides
+
+- [Best value](https://www.tacobellmenuguide.com/us/best-value): most calories per dollar
+- [Lowest calorie](https://www.tacobellmenuguide.com/us/lowest-calorie)
+- [Highest calorie](https://www.tacobellmenuguide.com/us/highest-calorie)
+- [Highest protein](https://www.tacobellmenuguide.com/us/highest-protein)
+- [High protein, low calorie](https://www.tacobellmenuguide.com/us/high-protein-low-calorie)
+- [Lowest sodium](https://www.tacobellmenuguide.com/us/lowest-sodium)
+- [Vegetarian guide](https://www.tacobellmenuguide.com/us/vegetarian-guide)
+- [Vegan guide](https://www.tacobellmenuguide.com/us/vegan-guide)
+- [Gluten-free](https://www.tacobellmenuguide.com/us/gluten-free)
+- [Dairy-free](https://www.tacobellmenuguide.com/us/dairy-free)
+- [Keto / lowest carb](https://www.tacobellmenuguide.com/us/keto)
+- [Halal](https://www.tacobellmenuguide.com/us/halal)
+- [Breakfast guide](https://www.tacobellmenuguide.com/us/breakfast-guide)
+- [Under $5](https://www.tacobellmenuguide.com/us/under-5-dollars)
+- [Under $3](https://www.tacobellmenuguide.com/us/under-3-dollars)
+- [Meal deals under $10](https://www.tacobellmenuguide.com/us/meal-deals-under-10-dollars)
+- [Family meal guide](https://www.tacobellmenuguide.com/us/family-meal-guide)
+- [Allergen finder](https://www.tacobellmenuguide.com/us/allergen-finder)
+- [Prices explained](https://www.tacobellmenuguide.com/us/prices-explained): why prices vary by location
+- [Menu changes](https://www.tacobellmenuguide.com/us/changes): dated log of menu and site changes
+- [Discontinued items](https://www.tacobellmenuguide.com/us/discontinued)
+
+## UK guides
+
+- [UK vegetarian guide](https://www.tacobellmenuguide.com/uk/vegetarian-guide)
+- [UK vegan guide](https://www.tacobellmenuguide.com/uk/vegan-guide)
+- [UK nutrition guide](https://www.tacobellmenuguide.com/uk/nutrition-guide)
+- [UK allergen guide](https://www.tacobellmenuguide.com/uk/allergen-guide)
+- [UK highest protein](https://www.tacobellmenuguide.com/uk/highest-protein)
+- [UK deals](https://www.tacobellmenuguide.com/uk/deals): cheapest items by delivery reference price
+- [UK prices explained](https://www.tacobellmenuguide.com/uk/prices-explained): why UK prices are labelled reference prices
 
 ## About this site
 

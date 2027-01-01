@@ -2443,6 +2443,20 @@ export function canonicalSlug(item: MenuItem): string {
   return item.slug.replace(/^(veg-|value-)/, "");
 }
 
+/**
+ * The slug internal links should point at (2027-01-01 on-page audit):
+ * a cross-listed copy (veg-/value-) canonicalises to its home item page,
+ * so cards, tables and schema should link straight to that canonical
+ * page instead of the copy. The three value-menu-only dishes have no
+ * home entry, so they keep their own slug.
+ */
+export function itemPageSlug(item: MenuItem): string {
+  const main = canonicalSlug(item);
+  return main !== item.slug && MENU_ITEMS.some((i) => i.slug === main)
+    ? main
+    : item.slug;
+}
+
 /** One entry per unique dish, preferring the home-category entry over a cross-listing. */
 export function dedupeItems(items: MenuItem[]): MenuItem[] {
   const best = new Map<string, { item: MenuItem; score: number }>();

@@ -324,7 +324,14 @@ export default function MenuBrowser({
         </p>
       </fieldset>
 
-      <p className="mt-6 text-sm text-[#6B6259]" role="status" aria-live="polite">
+      {/* AI image label (2027-01-01 audit): card images are original
+          AI-generated illustrations. Item pages already caption this;
+          listing pages now state it once above the card grid. */}
+      <p className="mt-6 text-xs text-[#6B6259]">
+        Dish images are original AI-generated illustrations — not official Taco Bell photos.
+      </p>
+
+      <p className="mt-3 text-sm text-[#6B6259]" role="status" aria-live="polite">
         Showing {filtered.length} of {uniqueItems.length} unique item{uniqueItems.length === 1 ? "" : "s"}.
       </p>
 

@@ -857,7 +857,10 @@ export function itemImageAlt(item: MenuItem): string {
     "party-packs": "a party pack on a plain background",
   };
   const phrase = phraseByCategory[item.category] ?? "a dish on a plain background";
-  return `${item.name}, ${phrase}`;
+  // The label travels with the image itself (2027-01-01 audit): alt text
+  // states plainly that this is an AI-generated illustration, matching
+  // the visible caption on item pages and listing pages.
+  return `${item.name}, ${phrase} — original AI-generated illustration`;
 }
 
 // ---------------------------------------------------------------------------

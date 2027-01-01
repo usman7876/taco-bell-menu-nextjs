@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { UK_CATEGORIES, getUKItemsByCategory } from "@/lib/data/menu-uk";
+import { UK_CATEGORIES, getUKItemsByCategory, ukItemPageSlug } from "@/lib/data/menu-uk";
 import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildItemListJsonLd, padDescription } from "@/lib/seo";
 import RelatedGuides, { UK_CATEGORY_GUIDES } from "@/components/RelatedGuides";
 import { formatDateGB, latestVerified } from "@/lib/format";
@@ -124,7 +124,9 @@ export default async function UkCategoryPage({ params }: { params: Promise<{ cat
               path: `/uk/menu/${cat.slug}`,
               items: items.map((item) => ({
                 name: item.name,
-                path: `/uk/item/${item.slug}`,
+                // Schema references canonical URLs only: a cross-listed
+                // copy points at its home item page (2027-01-01 audit).
+                path: `/uk/item/${ukItemPageSlug(item)}`,
               })),
             }),
           ),
@@ -188,7 +190,7 @@ export default async function UkCategoryPage({ params }: { params: Promise<{ cat
         {latestItem ? (
           <p className="mt-3 text-sm text-[#6B6259]">
             Most recently checked item:{" "}
-            <Link href={`/uk/item/${latestItem.slug}`} className="font-semibold text-[#5E2B97] hover:underline">
+            <Link href={`/uk/item/${ukItemPageSlug(latestItem)}`} className="font-semibold text-[#5E2B97] hover:underline">
               {latestItem.name}
             </Link>
             {" — "}

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { UK_CATEGORIES, UK_MENU_ITEMS, getUKItemBySlug, getUKRelatedItems, ukCanonicalSlug } from "@/lib/data/menu-uk";
+import { UK_CATEGORIES, UK_MENU_ITEMS, getUKItemBySlug, getUKRelatedItems, ukCanonicalSlug, ukItemPageSlug } from "@/lib/data/menu-uk";
 import type { UKMenuItem } from "@/lib/data/menu-uk";
 import { buildBreadcrumbJsonLd, buildUKMenuItemJsonLd, ukItemMetaDescription, pageMetadata } from "@/lib/seo";
 import { caloriesLabel, formatDateGB, priceRangeLabel } from "@/lib/format";
@@ -11,6 +11,7 @@ import UkPriceNote from "@/components/UkPriceNote";
 import NutritionTable from "@/components/NutritionTable";
 import { ReviewedBy } from "@/components/AuthorBox";
 import UnverifiedPanel, { VegetarianBadge, dedupeFaqs, missingNutritionLabels } from "@/components/UnverifiedPanel";
+import RelatedGuides, { UK_CATEGORY_GUIDES } from "@/components/RelatedGuides";
 
 export async function generateStaticParams() {
   return UK_MENU_ITEMS.map((i) => ({ slug: i.slug }));
@@ -133,6 +134,16 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
             },
           ]
         : []),
+    // Protein FAQ (2027-01-01 audit): answered only where the protein
+    // figure is verified on this page.
+    ...(item.nutrition.protein != null
+      ? [
+          {
+            question: `How much protein is in the ${item.name}?`,
+            answer: `The ${item.name} has ${item.nutrition.protein} g of protein${item.servingInfo ? ` per serving (${item.servingInfo})` : ""}.`,
+          },
+        ]
+      : []),
     {
       question: `How much does the ${item.name} cost?`,
       // Most items carry the standard Just Eat delivery note, so the
@@ -168,6 +179,50 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
   };
 
   const vegLabel = item.vegetarian ? "Yes" : "No";
+  // Cross-listed copy (fan-/veg-/value-): the H1 carries the same
+  // qualifier as the title (2027-01-01 audit) so the heading matches
+  // the page's intent instead of duplicating the home dish page's H1.
+  const mainSlug = ukCanonicalSlug(item);
+  const isCopy = mainSlug !== item.slug && getUKItemBySlug(mainSlug) !== undefined;
+  const copyLabel =
+    item.category === "fan-favourites"
+      ? "Fan Favourite"
+      : item.category === "vegetarian-cravings"
+        ? "Vegetarian"
+        : item.category === "value-menu"
+          ? "Value Menu"
+          : category?.name;
+  // Answer-first summary (2027-01-01 audit): one direct-answer sentence
+  // under the description, built only from verified fields already
+  // shown in the fact box below. The price clause is used only for the
+  // standard Just Eat delivery reference note; an item with its own
+  // price note keeps that note in the fact box instead.
+  const quickParts: string[] = [];
+  const standardPriceNote =
+    !item.priceNote || item.priceNote.startsWith("Delivery reference price");
+  if (item.priceMin != null && standardPriceNote) {
+    quickParts.push(
+      `has a delivery reference price of ${priceRangeLabel(item)} (Just Eat delivery reference; prices vary by location and are higher than in-store)`,
+    );
+  }
+  const calorieText =
+    item.calories != null
+      ? `${item.calories} kcal`
+      : item.calorieRange && !item.calorieRange.startsWith("Not verified")
+        ? item.calorieRange
+        : null;
+  if (calorieText) {
+    quickParts.push(
+      `has ${calorieText}${item.nutrition.protein != null ? ` and ${item.nutrition.protein} g of protein` : ""}`,
+    );
+  } else if (item.nutrition.protein != null) {
+    quickParts.push(`has ${item.nutrition.protein} g of protein`);
+  }
+  if (item.vegetarian) quickParts.push("is listed as vegetarian");
+  const quickAnswer =
+    quickParts.length > 0 && (calorieText || (item.priceMin != null && standardPriceNote))
+      ? `Quick answer: the ${item.name} ${quickParts.join(", ").replace(/, ([^,]*)$/, " and $1")}.`
+      : null;
   // Grouped honesty panel: every unconfirmed field listed once (Stage 5).
   const unverifiedFields: string[] = [
     ...(item.priceMin == null ? ["Delivery reference price"] : []),
@@ -218,11 +273,16 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
               item.category
             )}
           </p>
-          <h1 className="mt-1 text-4xl font-extrabold leading-tight">{item.name}</h1>
+          <h1 className="mt-1 text-4xl font-extrabold leading-tight">
+            {isCopy && copyLabel ? `${item.name} (${copyLabel})` : item.name}
+          </h1>
           {item.vegetarian ? (
             <p className="mt-3"><VegetarianBadge /></p>
           ) : null}
           <p className="mt-3 max-w-3xl text-[#232323]">{item.description}</p>
+          {quickAnswer ? (
+            <p className="mt-2 max-w-3xl font-semibold text-[#232323]">{quickAnswer}</p>
+          ) : null}
           {item.onOfficialMenu === false ? (
             <p className="mt-4 rounded-md border border-[#E9B44C] bg-[#FDF8F0] p-3 text-sm font-semibold text-[#7A5A00]">
               Not on the current official UK menu — we checked tacobell.co.uk on{" "}
@@ -373,7 +433,7 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
               <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[#232323]">
                 {similar.map((similarItem) => (
                   <li key={similarItem.slug}>
-                    <Link href={`/uk/item/${similarItem.slug}`} className="font-semibold text-[#5E2B97] hover:underline">
+                    <Link href={`/uk/item/${ukItemPageSlug(similarItem)}`} className="font-semibold text-[#5E2B97] hover:underline">
                       {similarItem.name}
                     </Link>{" "}
                     — {caloriesLabel(similarItem)}
@@ -388,7 +448,7 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
               <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[#232323]">
                 {lowerCalorie.map((lowerItem) => (
                   <li key={lowerItem.slug}>
-                    <Link href={`/uk/item/${lowerItem.slug}`} className="font-semibold text-[#5E2B97] hover:underline">
+                    <Link href={`/uk/item/${ukItemPageSlug(lowerItem)}`} className="font-semibold text-[#5E2B97] hover:underline">
                       {lowerItem.name}
                     </Link>{" "}
                     — {caloriesLabel(lowerItem)}
@@ -475,6 +535,14 @@ export default async function UkItemPage({ params }: { params: Promise<{ slug: s
           </div>
         </section>
       ) : null}
+
+      {/* Category-relevant UK guides (2027-01-01 audit): item pages
+          linked to no guides at all. */}
+      <RelatedGuides
+        current={`/uk/item/${item.slug}`}
+        hrefs={UK_CATEGORY_GUIDES[item.category]}
+        heading="UK guides for this dish"
+      />
     </div>
   );
 }

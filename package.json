@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/decode-jan-images.mjs && next build",
     "data-check": "node scripts/data-quality-check.mjs",
     "meal-check": "node scripts/meal-builder-check.mjs",
     "start": "next start",

@@ -9,7 +9,7 @@ import ItemCard from "@/components/ItemCard";
 export const metadata: Metadata = {
   title: "Search the Taco Bell Menu (US)",
   description:
-    "Search the US Taco Bell menu by name, category or ingredient, with reference prices, calories and vegetarian filters for 152 dishes.",
+    "Search the US Taco Bell menu by name, category or ingredient, with reference prices, calories and vegetarian filters for 164 dishes.",
   robots: { index: false, follow: true },
 };
 

@@ -87,12 +87,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/us/secret-menu", lastModified: "2026-11-26" },
     // Phase 7 pages (added 2026-11-26): meal builder and changes log.
     { path: "/us/meal-builder", lastModified: "2026-11-26" },
-    { path: "/us/changes", lastModified: "2026-11-27" },
+    { path: "/us/changes", lastModified: "2027-01-02" },
     // Informational pages (added 2026-12-11): vs-chipotle, halal, keto, discontinued.
     { path: "/us/vs-chipotle", lastModified: "2026-12-11" },
     { path: "/us/halal", lastModified: "2026-12-11" },
     { path: "/us/keto", lastModified: "2026-12-11" },
-    { path: "/us/discontinued", lastModified: "2026-12-11" },
+    { path: "/us/discontinued", lastModified: "2027-01-02" },
     // Batch 1A page expansion (added 2026-12-12): dairy-free and
     // high-protein-low-calorie guides; the 10 item-vs-item pages are
     // appended from VS_PAIRS below. /us/compare (the tool) stays out:
@@ -101,7 +101,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/us/high-protein-low-calorie", lastModified: "2026-12-12" },
     // Batch 2 page expansion (added 2026-12-13): sauces, catering,
     // highest-calorie and most-sodium guides, plus the two UK guides.
-    { path: "/us/sauces", lastModified: "2026-12-13" },
+    { path: "/us/sauces", lastModified: "2027-01-02" },
     { path: "/us/catering", lastModified: "2026-12-13" },
     { path: "/us/highest-calorie", lastModified: "2026-12-13" },
     { path: "/us/most-sodium", lastModified: "2026-12-13" },
@@ -112,7 +112,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // item-vs-item pages are appended from VS_PAIRS below.
     { path: "/us/rewards", lastModified: "2026-12-13" },
     { path: "/us/gift-cards", lastModified: "2026-12-13" },
-    { path: "/us/new-items", lastModified: "2026-12-13" },
+    { path: "/us/new-items", lastModified: "2027-01-02" },
     { path: "/us/allergen-finder", lastModified: "2026-12-13" },
     // Informational SEO batch (added 2026-12-18).
     { path: "/us/prices-explained", lastModified: "2026-12-18" },

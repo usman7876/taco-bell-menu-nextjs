@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMetadata({
   absoluteTitle: "Taco Bell Menu 2026 (US): Prices, Calories & Nutrition",
   title: "Taco Bell Menu 2026 (US): Prices, Calories & Nutrition",
   description:
-    "The full US Taco Bell menu: reference prices and calories for 152 dishes across 16 categories, plus allergen and vegetarian notes. Prices vary by location.",
+    "The full US Taco Bell menu: reference prices and calories for 164 dishes across 16 categories, plus allergen and vegetarian notes. Prices vary by location.",
   path: "/us",
   keywords: ["Taco Bell menu", "Taco Bell menu prices", "Taco Bell calories", "Taco Bell nutrition"],
 });
@@ -74,7 +74,7 @@ export default function UsHomePage() {
   const updated = latestVerified(MENU_ITEMS);
   // Whole-menu price range, computed from the unique dishes (not typed in
   // by hand): cheapest verified priceMin to highest verified priceMax.
-  const pricedUnique = UNIQUE_MENU_ITEMS.filter((i) => i.priceMin != null && i.priceMax != null);
+  const pricedUnique = UNIQUE_MENU_ITEMS.filter((i) => i.priceMin != null && i.priceMax != null && i.onOfficialMenu !== false);
   const menuPriceMin =
     pricedUnique.length > 0 ? Math.min(...pricedUnique.map((i) => i.priceMin as number)) : null;
   const menuPriceMax =
@@ -114,14 +114,14 @@ export default function UsHomePage() {
       question: "How much does a meal cost at Taco Bell?",
       answer:
         menuPriceMin != null && menuPriceMax != null
-          ? `Prices are reference ranges and vary by location. Across the whole US menu, dishes run from $${menuPriceMin.toFixed(2)} (Fritos Flamin' Hot) to $${menuPriceMax.toFixed(2)} (the largest party pack). A single taco runs $1.39–$3.80, a burrito $1.49–$6.49, and a combo $5.00–$14.99.`
+          ? `Prices are reference prices checked 1 January 2027 and vary by location. Across the current US menu, dishes run from $${menuPriceMin.toFixed(2)} (Nacho Cheese Sauce) to $${menuPriceMax.toFixed(2)} (the largest party pack). A single taco runs $1.39–$4.29, a burrito $1.59–$6.99, and a combo $5.00–$11.99.`
           : "Prices are reference ranges and vary by location. Always check the price in store or in the Taco Bell app before ordering.",
     },
     {
       question: "What is the cheapest item on the Taco Bell menu?",
       answer:
         cheapestItem
-          ? `The ${cheapestItem.name}, at a reference price of $${(cheapestItem.priceMin as number).toFixed(2)} and ${cheapestItem.calories} calories. Next cheapest are Chili at $1.00 (60 calories) and Nacho Cheese Sauce at $1.29 (60 calories).`
+          ? `The ${cheapestItem.name}, at a reference price of $${(cheapestItem.priceMin as number).toFixed(2)} and ${cheapestItem.calories} calories, checked 1 January 2027. Next cheapest are the Cheesy Roll Up at $1.29 (170 calories) and the Spicy Potato Soft Taco at $1.39 (240 calories).`
           : "No item has a verified price yet.",
     },
     {

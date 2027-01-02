@@ -10,7 +10,7 @@ import RelatedGuides from "@/components/RelatedGuides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
-    "Every Taco Bell sauce and dip: 5 free packets at 0 calories, paid add-ons from $0.29, calories for each, and which dishes already come with them.";
+    "Every Taco Bell sauce and dip: 5 free packets at 0 calories, paid add-ons from $0.20, calories for each, and which dishes already come with them.";
   return pageMetadata({
     title: "Taco Bell Sauce List — 18 Sauces, Calories & Prices",
     description,
@@ -49,8 +49,7 @@ function dishesWith(sauce: Sauce) {
 export default function SaucesPage() {
   const freePackets = SAUCES.filter((s) => s.kind === "free-packet");
   const paid = SAUCES.filter((s) => s.kind !== "free-packet");
-  // Ranked by verified calories, lightest first; the one sauce without a
-  // verified calorie figure (Creamy Sriracha) goes last, labelled.
+  // Ranked by verified calories, lightest first.
   const ranked = [...SAUCES].sort(
     (a, b) =>
       (a.calories ?? Infinity) - (b.calories ?? Infinity) ||
@@ -72,7 +71,7 @@ export default function SaucesPage() {
     {
       question: "Are Taco Bell sauce packets free?",
       answer:
-        "The five packets — Mild, Hot, Fire, Diablo and Breakfast Salsa — were listed at $0.00 on tacobell.com when checked on 20 and 26 November 2026, and each lists 0 calories. Paid add-on sauces cost extra: from $0.29 for the Avocado Verde Salsa Sauce Packet to $1.39 for Guacamole, as reference prices that vary by location.",
+        "The five packets — Mild, Hot, Fire, Diablo and Breakfast Salsa — were listed at $0.00 on tacobell.com when checked on 1 January 2027, and each lists 0 calories. Paid add-on sauces cost extra: from $0.20 for the Avocado Verde Salsa Sauce Packet to $1.20 for Guacamole, as reference prices that vary by location.",
     },
     {
       question: "What is the hottest Taco Bell sauce?",
@@ -93,7 +92,7 @@ export default function SaucesPage() {
     {
       question: "What is the best Taco Bell sauce?",
       answer:
-        "There is no popularity data on this site, so no sauce is ranked as most popular. By use: Fire or Diablo packets add heat for 0 calories; Red Sauce and Mexican Pizza Sauce add flavor for 15 calories; Guacamole (70 calories) is the swap the menu itself offers for nacho cheese sauce on Nacho Fries; and Avocado Ranch (220 calories) is the one to count carefully, because it carries more calories than many tacos.",
+        "There is no popularity data on this site, so no sauce is ranked as most popular. By use: Fire or Diablo packets add heat for 0 calories; Red Sauce and Mexican Pizza Sauce add flavor for 15 calories; Guacamole (70 calories) is the swap the menu itself offers for nacho cheese sauce on Nacho Fries; and Avocado Ranch and Ghost Pepper Sauce (220 calories each) are the ones to count carefully, because it carries more calories than many tacos.",
     },
   ];
 
@@ -134,14 +133,13 @@ export default function SaucesPage() {
         <h2 id="how-heading" className="text-xl font-extrabold">How this page works</h2>
         <p className="mt-3 text-sm leading-relaxed text-[#232323]">
           Sauces are add-ons, not dishes, so they were deliberately left out of the main menu
-          data. This page is built from Taco Bell&apos;s official menu listings as checked on 20
-          and 26 November 2026 — the same checks behind the rest of the site. Prices are the
+          data. This page is built from Taco Bell&apos;s official menu listings as checked on 1
+          January 2027 — the same check behind the rest of the site. Prices are the
           single reference price shown in those listings and{" "}
           <strong>vary by location</strong>; restaurants are franchised and set their own prices.
-          Calories are per packet or add-on portion as listed. One figure is deliberately not
-          repeated: Creamy Sriracha Sauce showed 0 calories in the official listing, which is
-          not plausible for a creamy sauce and is not corroborated anywhere, so it is shown as{" "}
-          <strong>Not verified</strong> below. Sodium is verified only for the free packets,
+          Calories are per packet or add-on portion as listed. The January 2027 check added
+          Ghost Pepper Sauce and no longer listed Creamy Sriracha Sauce, so the latter has
+          been removed from this page. Sodium is verified only for the free packets,
           from Taco Bell&apos;s Nutritionix table.
         </p>
         <p className="mt-3 text-sm leading-relaxed text-[#232323]">
@@ -308,7 +306,7 @@ export default function SaucesPage() {
 
       <p className="mt-12 max-w-3xl rounded-md border border-[#E7DED2] bg-white p-5 text-sm text-[#6B6259]">
         This is an independent reference guide, not affiliated with Taco Bell. Sauce prices are
-        reference prices as listed on tacobell.com on 20 and 26 November 2026 and vary by
+        reference prices as listed on tacobell.com on 1 January 2027 and vary by
         location. Adding a sauce changes a dish&apos;s price and calories from its standard
         build. More rankings like this one are on the{" "}
         <Link href="/us/guides" className="font-semibold text-[#5E2B97] hover:underline">

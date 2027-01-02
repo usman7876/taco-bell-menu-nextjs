@@ -38,41 +38,41 @@ function categoryTitle(slug: string, name: string): string {
  */
 const CATEGORY_META_OVERRIDES: Record<string, { title: string; description: string }> = {
   drinks: {
-    title: "39 Taco Bell Drinks — Prices $1.99–$4.49, Calories",
+    title: "43 Taco Bell Drinks — Prices & Calories (US)",
     description:
-      "All 39 Taco Bell drinks with prices ($1.99–$4.49) and calories (0–420): Baja Blast, Freezes, Refrescas, fountain drinks and coffee. Prices vary by location.",
+      "All 43 Taco Bell drinks with reference prices checked 1 January 2027 and calories: Baja Blast, horchata Refrescas, Freezes, fountain drinks and coffee.",
   },
   "party-packs": {
-    title: "Taco Bell Party Packs From $4.39 — Family Packs (US)",
+    title: "Taco Bell Party Packs From $4.00 — Family Packs (US)",
     description:
-      "12 Taco Bell party and family packs from $4.39 to $34.99: 12-taco boxes, taco-and-burrito packs and meals for two or four, with contents listed for each pack.",
+      "13 Taco Bell party and family packs from $4.00 to $33.99: 12-taco boxes, taco-and-burrito packs and meals for two or four, with contents listed for each pack.",
   },
   breakfast: {
     title: "Taco Bell Breakfast Menu — 12 Items, Until 11 a.m.",
     description:
-      "12 Taco Bell breakfast items with prices ($1.99–$5.19) and calories (340–740): Breakfast Crunchwraps, toasted burritos and quesadillas, served until 11 a.m.",
+      "12 Taco Bell breakfast items with prices ($1.99–$5.79) and calories (340–740): Breakfast Crunchwraps, toasted burritos and quesadillas, served until 11 a.m.",
   },
   chalupas: {
     title: "Taco Bell Chalupas Menu — Prices & Calories (US)",
     description:
-      "4 Taco Bell chalupas with prices ($4.99–$6.49) and calories (340–680): Chalupa Supreme, Black Bean Chalupa Supreme and Cheesy Street Chalupas.",
+      "4 Taco Bell chalupas with prices ($6.39–$6.49) and calories (340–680): Chalupa Supreme, Black Bean Chalupa Supreme and Cheesy Street Chalupas.",
   },
   desserts: {
     title: "5 Taco Bell Desserts — Prices & Calories (US)",
     description:
-      "5 Taco Bell desserts with prices ($1.59–$7.89) and calories (170–1,010): Cinnamon Twists, Cinnabon Delights and empanadas. Prices vary by location.",
+      "5 Taco Bell desserts with prices ($1.99–$8.39) and calories (170–1,010): Cinnamon Twists, Cinnabon Delights and empanadas. Prices vary by location.",
   },
   combos: {
     title: "Taco Bell Combos Menu — Prices & Calories (US)",
     description:
-      "19 Taco Bell combos and Luxe Boxes from $5.00: Classic, Supreme and Discovery Luxe Boxes plus main, side and drink combos, with prices and calorie ranges.",
+      "22 Taco Bell combos and Luxe Boxes from $5.00, checked 1 January 2027: Classic and Luxe Cravings Boxes plus main, side and drink combos, with prices and calorie ranges.",
   },
   // "Items" keeps this distinct from /us/deals, which owns
   // "Taco Bell Value Menu" (KEYWORD_MAP in lib/seo.ts).
   "value-menu": {
     title: "Taco Bell Value Menu Items — Prices & Calories (US)",
     description:
-      "Taco Bell Luxe Value Menu items at $2.99 or less — 8 picks from the $1.39 Cheesy Roll Up, with prices and calories (170–560). Prices vary by location.",
+      "Taco Bell Luxe Value Menu items at $2.99 or less — 8 picks from the $1.29 Cheesy Roll Up, with prices and calories (170–560). Prices vary by location.",
   },
 };
 

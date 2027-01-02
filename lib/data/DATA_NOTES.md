@@ -744,3 +744,31 @@ Method (scripted matching against the project files):
 - Price notes still read "as listed on tacobell.com, 20 Nov 2026": they
   record when the reference price range was first listed, not the last
   check; the last-check date is verificationDate.
+
+## January 2027 update (applied 2027-01-02, owner approved full update)
+- Source: tacobell.com/food + 16 category pages checked 1 Jan 2027
+  (228 listings / 148 unique) and Taco Bell's Nutritionix table
+  (page updated 31 Dec 2026, checked 1 Jan 2027). Report:
+  MONTHLY_CHECK_2027-01-01.md in the goal hidden_files.
+- Prices: single reference price as listed 1 Jan 2027 for every matched
+  item (130 entries; 120 price changes vs November ranges), labelled
+  "prices vary by location". Calories updated for non-drinks; fountain
+  drink calories remain the site's medium-serving convention (official
+  cards display large), labelled on category/item pages.
+- Added 12 new dishes (176 entries / 164 unique): 3 Soft Tacos Supreme
+  Combo, Chalupa Supreme Combo, Luxe Cravings Box, Chicken Enchilada
+  Burrito, Quesarito, Ghost Pepper Quesarito, Shredded Beef Nacho Fries,
+  Strawberry Horchata Refresca, Vanilla Spiced Horchata Refresca/Freeze,
+  Three Drink Theory Kit, Veggie Meal for 2. Original AI illustrations,
+  labelled. Nutrition from Nutritionix for 6; allergens Not verified for
+  all 12 (nutritionSourceUrl deliberately unset so empty allergen list
+  is not read as verified-none).
+- Removed: 21 official listings absent vs Dec; 20 site dishes newly
+  flagged onOfficialMenu=false and kept for reference (33 unique off-menu
+  total), including Discovery/Supreme Luxe Boxes pointing to Luxe
+  Cravings Box. Returning items un-flagged (Baja Midnight, Dirty Soda,
+  MTN DEW Zero, Build Your Own Luxe Cravings Box; Cheesy Double Beef and
+  Supreme Nacho Fries price/calories filled).
+- Sauces: January prices, Creamy Sriracha removed, Ghost Pepper Sauce
+  added ($0.99, 220 cal, vegetarian flag not claimed).
+- Guide rankings/deals/meal-builder now exclude onOfficialMenu=false.

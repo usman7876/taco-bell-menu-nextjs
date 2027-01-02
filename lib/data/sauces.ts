@@ -6,8 +6,9 @@
 // guide needs them, so they live here instead of being mixed into the
 // dish catalogue — dish counts elsewhere on the site do not change.
 //
-// Sources (checked 20 Nov 2026 and again 26 Nov 2026, identical both
-// times): the official Taco Bell menu listings on tacobell.com, as
+// Sources (checked 20 Nov 2026, 26 Nov 2026, and updated from the
+// 1 Jan 2027 official check: prices refreshed, Creamy Sriracha Sauce
+// removed as no longer listed, Ghost Pepper Sauce added): the official Taco Bell menu listings on tacobell.com, as
 // recorded in OFFICIAL_MENU_EXTRACTION_2026-11-20.json and
 // OFFICIAL_MENU_EXTRACTION_2026-11-26.json in the project root. Prices
 // are the single reference price shown in those listings; Taco Bell
@@ -18,12 +19,6 @@
 // was not in that table, so it is null and pages render "Not verified".
 //
 // Honesty notes:
-// - Creamy Sriracha Sauce showed 0 calories in the official listing.
-//   A creamy sauce at 0 calories is not plausible (the same extraction
-//   used 0 as a placeholder for two burritos in November), and no
-//   Nutritionix row corroborates it, so its calories are null here and
-//   the page renders "Not verified" rather than repeating a likely
-//   placeholder as fact.
 // - Jalapeño Peppers also listed 0 calories; a small portion of pickled
 //   peppers at 0 calories is plausible, so the listed figure is kept
 //   and labelled "as listed".
@@ -61,7 +56,7 @@ export interface Sauce {
   sourcePath: string;
 }
 
-export const SAUCES_VERIFIED_DATE = "2026-11-26";
+export const SAUCES_VERIFIED_DATE = "2027-01-01";
 
 export const SAUCES: Sauce[] = [
   // ---- Free sauce packets (listed at $0.00) ----
@@ -124,7 +119,7 @@ export const SAUCES: Sauce[] = [
   {
     name: "Avocado Verde Salsa Sauce Packet",
     kind: "paid-add-on",
-    price: 0.29,
+    price: 0.20,
     calories: 50,
     sodiumMg: null,
     vegetarian: true,
@@ -135,7 +130,7 @@ export const SAUCES: Sauce[] = [
   {
     name: "Mexican Pizza Sauce",
     kind: "paid-add-on",
-    price: 0.3,
+    price: 0.30,
     calories: 15,
     sodiumMg: null,
     vegetarian: true,
@@ -146,7 +141,7 @@ export const SAUCES: Sauce[] = [
   {
     name: "Red Sauce",
     kind: "paid-add-on",
-    price: 0.45,
+    price: 0.50,
     calories: 15,
     sodiumMg: null,
     vegetarian: true,
@@ -157,7 +152,7 @@ export const SAUCES: Sauce[] = [
   {
     name: "Onion and Cilantro Blend",
     kind: "paid-add-on",
-    price: 0.5,
+    price: 0.50,
     calories: 5,
     sodiumMg: null,
     vegetarian: true,
@@ -166,20 +161,9 @@ export const SAUCES: Sauce[] = [
     sourcePath: "/food/sauces/onion-and-cilantro-blend",
   },
   {
-    name: "Creamy Sriracha Sauce",
-    kind: "paid-add-on",
-    price: 0.6,
-    calories: null,
-    sodiumMg: null,
-    vegetarian: false,
-    note: "A creamy sriracha add-on. The official listing showed 0 calories, which is not plausible for a creamy sauce and is not corroborated, so calories are shown as not verified.",
-    matchTerms: ["sriracha"],
-    sourcePath: "/food/sides/creamy-sriracha-sauce",
-  },
-  {
     name: "Jalapeño Peppers",
     kind: "paid-add-on",
-    price: 0.65,
+    price: 0.70,
     calories: 0,
     sodiumMg: null,
     vegetarian: false,
@@ -190,7 +174,7 @@ export const SAUCES: Sauce[] = [
   {
     name: "Creamy Jalapeño Sauce",
     kind: "paid-add-on",
-    price: 0.79,
+    price: 0.75,
     calories: 180,
     sodiumMg: null,
     vegetarian: true,
@@ -201,7 +185,7 @@ export const SAUCES: Sauce[] = [
   {
     name: "Chipotle Sauce",
     kind: "paid-add-on",
-    price: 0.79,
+    price: 0.75,
     calories: 200,
     sodiumMg: null,
     vegetarian: true,
@@ -212,7 +196,7 @@ export const SAUCES: Sauce[] = [
   {
     name: "Spicy Ranch",
     kind: "paid-add-on",
-    price: 0.79,
+    price: 0.75,
     calories: 200,
     sodiumMg: null,
     vegetarian: true,
@@ -223,18 +207,18 @@ export const SAUCES: Sauce[] = [
   {
     name: "Avocado Ranch Sauce",
     kind: "paid-add-on",
-    price: 0.79,
+    price: 0.75,
     calories: 220,
     sodiumMg: null,
     vegetarian: true,
-    note: "The heaviest sauce on the list at 220 calories — more than a Crunchy Taco. It comes standard on Cantina Chicken soft tacos and the Naked Chicken Chalupa.",
+    note: "Tied heaviest sauce on the list at 220 calories — more than a Crunchy Taco. It comes standard on Cantina Chicken soft tacos and the Naked Chicken Chalupa.",
     matchTerms: ["avocado ranch"],
     sourcePath: "/food/sauces/avocado-ranch-sauce",
   },
   {
     name: "Reduced-Fat Sour Cream",
     kind: "paid-add-on",
-    price: 0.99,
+    price: 1.00,
     calories: 35,
     sodiumMg: null,
     vegetarian: true,
@@ -245,19 +229,30 @@ export const SAUCES: Sauce[] = [
   {
     name: "Guacamole",
     kind: "paid-add-on",
-    price: 1.39,
+    price: 1.20,
     calories: 70,
     sodiumMg: null,
     vegetarian: true,
-    note: "The most expensive dip add-on, and the swap the menu itself offers for nacho cheese sauce on Nacho Fries.",
+    note: "A dip add-on, and the swap the menu itself offers for nacho cheese sauce on Nacho Fries.",
     matchTerms: ["guacamole"],
     sourcePath: "/food/sauces/guacamole",
+  },
+  {
+    name: "Ghost Pepper Sauce",
+    kind: "paid-add-on",
+    price: 0.99,
+    calories: 220,
+    sodiumMg: null,
+    vegetarian: false,
+    note: "A ghost-pepper sauce add-on listed in the January 2027 check at 220 calories. Its vegetarian flag was not in the extraction, so it is not claimed here.",
+    matchTerms: ["ghost pepper"],
+    sourcePath: "/food/snacks-sweets",
   },
   // ---- Side cup (also a menu item with its own page) ----
   {
     name: "Nacho Cheese Sauce",
     kind: "side-cup",
-    price: 1.29,
+    price: 1.00,
     calories: 60,
     sodiumMg: null,
     vegetarian: true,

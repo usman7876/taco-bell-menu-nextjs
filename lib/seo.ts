@@ -486,6 +486,21 @@ export const KEYWORD_MAP: KeywordMapping[] = [
     canonicalPath: "/uk/menu/fries",
     note: "Owned by the UK fries category page. No US equivalent category (US fries sit in specialties/sides), so no hreflang pair.",
   },
+  {
+    keyword: "Taco Bell Quesarito",
+    canonicalPath: "/us/item/quesarito",
+    note: "January 2027 addition; owned by the Quesarito item page.",
+  },
+  {
+    keyword: "Taco Bell Luxe Cravings Box",
+    canonicalPath: "/us/item/luxe-cravings-box",
+    note: "January 2027 box replacing Discovery/Supreme Luxe Boxes; owned by its item page.",
+  },
+  {
+    keyword: "Taco Bell Chicken Enchilada Burrito",
+    canonicalPath: "/us/item/chicken-enchilada-burrito",
+    note: "January 2027 Luxe Value Menu addition; owned by its item page.",
+  },
 ];
 
 // Product-level guidance: individual dishes own "[Item name] Taco Bell

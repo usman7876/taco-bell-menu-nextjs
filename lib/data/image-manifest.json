@@ -606,5 +606,53 @@
   "wild-strawberry-freeze": {
     "width": 1920,
     "height": 1280
+  },
+  "three-soft-tacos-supreme-combo": {
+    "width": 1280,
+    "height": 1280
+  },
+  "chalupa-supreme-combo": {
+    "width": 1280,
+    "height": 1280
+  },
+  "luxe-cravings-box": {
+    "width": 1280,
+    "height": 1280
+  },
+  "chicken-enchilada-burrito": {
+    "width": 1280,
+    "height": 1280
+  },
+  "quesarito": {
+    "width": 1280,
+    "height": 1280
+  },
+  "ghost-pepper-quesarito": {
+    "width": 1280,
+    "height": 1280
+  },
+  "shredded-beef-nacho-fries": {
+    "width": 1280,
+    "height": 1280
+  },
+  "strawberry-horchata-refresca": {
+    "width": 1280,
+    "height": 1280
+  },
+  "vanilla-spiced-horchata-refresca": {
+    "width": 1280,
+    "height": 1280
+  },
+  "vanilla-spiced-horchata-freeze": {
+    "width": 1280,
+    "height": 1280
+  },
+  "three-drink-theory-kit": {
+    "width": 1280,
+    "height": 1280
+  },
+  "veggie-meal-for-2": {
+    "width": 1280,
+    "height": 1280
   }
 }

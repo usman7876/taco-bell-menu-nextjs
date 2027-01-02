@@ -286,8 +286,8 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
           ) : null}
           {item.onOfficialMenu === false ? (
             <p className="mt-4 rounded-md border border-[#E9B44C] bg-[#FDF8F0] p-3 text-sm font-semibold text-[#7A5A00]">
-              Not on the current official menu — we checked tacobell.com on 26
-              November 2026 and this item was not listed. It is kept here for
+              Not on the current official menu — we checked tacobell.com on 1
+              January 2027 and this item was not listed. It is kept here for
               reference.
             </p>
           ) : null}

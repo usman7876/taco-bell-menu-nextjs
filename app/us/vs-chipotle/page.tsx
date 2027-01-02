@@ -145,7 +145,7 @@ export default function VsChipotlePage() {
         <h2 id="different-heading" className="text-xl font-extrabold">Why this comparison looks different</h2>
         <p className="mt-3 text-sm leading-relaxed text-[#232323]">
           The two menus work differently. Taco Bell sells fixed dishes with published reference
-          prices and a published calorie figure per dish — that is why this site can list 152
+          prices and a published calorie figure per dish — that is why this site can list 164
           dishes with prices and calories. Chipotle sells a base (burrito, bowl or tacos) that
           you fill yourself, so there is no one recipe and no one calorie total. Chipotle
           publishes calorie ranges per format and calories per ingredient at a standard portion,

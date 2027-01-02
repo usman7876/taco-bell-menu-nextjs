@@ -81,7 +81,7 @@ export default function AboutPage() {
       <h2 className="mt-8 text-xl font-bold text-neutral-900">What you will find here</h2>
       <ul className="mt-3 list-disc space-y-2 pl-6 leading-relaxed text-neutral-700">
         <li>
-          <strong>The full US menu</strong> — 152 unique dishes we have verified, grouped by category, from tacos and
+          <strong>The full US menu</strong> — 164 unique dishes we have verified, grouped by category, from tacos and
           burritos to breakfast, combos, sides, desserts and drinks.
         </li>
         <li>

@@ -6,13 +6,13 @@
 > sponsored by Taco Bell. Prices vary by location; UK prices are labelled
 > Just Eat (Holborn, London) delivery reference prices, not official prices.
 > Dish images are original AI-generated illustrations, not official photos.
-> Every dish has its own page under /us/item/<dish-slug> (152 US dishes)
+> Every dish has its own page under /us/item/<dish-slug> (164 US dishes)
 > or /uk/item/<dish-slug> (93 UK dishes) with its reference price,
 > calories, nutrition, allergens and sources.
 
 ## Main pages
 
-- [US menu](https://www.tacobellmenuguide.com/us/menu): all 152 US dishes with reference prices and calories
+- [US menu](https://www.tacobellmenuguide.com/us/menu): all 164 US dishes with reference prices and calories
 - [UK menu](https://www.tacobellmenuguide.com/uk/menu): all 93 UK items with reference prices and kcal
 - [Deals and value](https://www.tacobellmenuguide.com/us/deals): value menu and money-saving notes
 - [Nutrition](https://www.tacobellmenuguide.com/us/nutrition): calories, protein, carbs, sodium by dish

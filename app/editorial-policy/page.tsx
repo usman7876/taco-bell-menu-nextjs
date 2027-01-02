@@ -48,7 +48,7 @@ export default function EditorialPolicyPage() {
       <p className="mt-3">
         We publish the Taco Bell menu as we can verify it: item names, descriptions, categories, price ranges,
         calories, nutrition figures and allergen notes, plus deals and value-menu information. The guide covers the
-        United States (152 unique dishes across 16 categories) and the United Kingdom (93 dishes across 13
+        United States (164 unique dishes across 16 categories) and the United Kingdom (93 dishes across 13
         categories), in English. We do not publish rumors about unannounced items, and we do not
         publish prices or nutrition figures we cannot trace to a source.
       </p>

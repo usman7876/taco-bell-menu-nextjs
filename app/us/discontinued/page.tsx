@@ -26,9 +26,9 @@ import RelatedGuides from "@/components/RelatedGuides";
  * where both were recorded.
  */
 export const metadata: Metadata = pageMetadata({
-  title: "Taco Bell Discontinued Items 2026 — What Left the Menu",
+  title: "Taco Bell Discontinued Items 2027 — What Left the Menu",
   description:
-    "5 dishes left the Taco Bell menu in our Nov–Dec 2026 checks of tacobell.com, incl. Double Dipping Burritos & Baja Midnight. Dates and details, no rumours.",
+    "22 dishes left the Taco Bell menu in our Nov 2026–Jan 2027 checks of tacobell.com, incl. the Discovery Luxe Box. Dates and details, no rumours.",
   path: "/us/discontinued",
   keywords: [
     "taco bell discontinued items",
@@ -39,8 +39,8 @@ export const metadata: Metadata = pageMetadata({
   ],
 });
 
-const LAST_CHECK = "2026-12-01";
-const NEXT_CHECK = "2027-01-01";
+const LAST_CHECK = "2027-01-01";
+const NEXT_CHECK = "2027-02-01";
 
 function menuItem(slug: string) {
   const item = UNIQUE_MENU_ITEMS.find((d) => d.slug === slug);
@@ -63,22 +63,124 @@ const REMOVED_BETWEEN_CHECKS = [
     note: "Listed on 20 and 26 Nov 2026; absent from every category page on 1 Dec 2026.",
   },
   {
-    slug: "mtn-dew-zero",
-    lastSeen: "2026-11-20",
-    firstAbsent: "2026-11-26",
-    note: "Listed on 20 Nov 2026; absent on 26 Nov 2026 and again on 1 Dec 2026.",
+    slug: "two-chicken-chalupas-supreme-combo",
+    lastSeen: "2026-12-01",
+    firstAbsent: "2027-01-01",
+    note: "Listed on 1 December 2026; absent from every category page on 1 January 2027.",
   },
   {
-    slug: "mtn-dew-baja-midnight",
-    lastSeen: "2026-11-20",
-    firstAbsent: "2026-11-26",
-    note: "Listed on 20 Nov 2026; absent on 26 Nov 2026 and again on 1 Dec 2026.",
+    slug: "three-crunchy-tacos-combo",
+    lastSeen: "2026-12-01",
+    firstAbsent: "2027-01-01",
+    note: "Listed on 1 December 2026; absent from every category page on 1 January 2027.",
   },
   {
-    slug: "mountain-dew-baja-midnight-dirty-soda",
-    lastSeen: "2026-11-20",
-    firstAbsent: "2026-11-26",
-    note: "Listed on 20 Nov 2026; absent on 26 Nov 2026 and again on 1 Dec 2026.",
+    slug: "three-doritos-locos-tacos-combo",
+    lastSeen: "2026-12-01",
+    firstAbsent: "2027-01-01",
+    note: "Listed on 1 December 2026; absent from every category page on 1 January 2027.",
+  },
+  {
+    slug: "3-doritos-locos-tacos-supreme-combo",
+    lastSeen: "2026-12-01",
+    firstAbsent: "2027-01-01",
+    note: "Listed on 1 December 2026; absent from every category page on 1 January 2027.",
+  },
+  {
+    slug: "brisk-mango-fiesta",
+    lastSeen: "2026-12-01",
+    firstAbsent: "2027-01-01",
+    note: "Listed on 1 December 2026; absent from every category page on 1 January 2027.",
+  },
+  {
+    slug: "chicken-quesadilla-combo",
+    lastSeen: "2026-12-01",
+    firstAbsent: "2027-01-01",
+    note: "Listed on 1 December 2026; absent from every category page on 1 January 2027.",
+  },
+  {
+    slug: "chili",
+    lastSeen: "2026-12-01",
+    firstAbsent: "2027-01-01",
+    note: "Listed on 1 December 2026; absent from every category page on 1 January 2027.",
+  },
+  {
+    slug: "chili-cheese-burrito",
+    lastSeen: "2026-12-01",
+    firstAbsent: "2027-01-01",
+    note: "Listed on 1 December 2026; absent from every category page on 1 January 2027.",
+  },
+  {
+    slug: "discovery-luxe-box",
+    lastSeen: "2026-12-01",
+    firstAbsent: "2027-01-01",
+    note: "Listed on 1 December 2026; absent from every category page on 1 January 2027.",
+  },
+  {
+    slug: "flamin-hot-grilled-cheese-burrito",
+    lastSeen: "2026-12-01",
+    firstAbsent: "2027-01-01",
+    note: "Listed on 1 December 2026; absent from every category page on 1 January 2027.",
+  },
+  {
+    slug: "value-flamin-hot-mini-taco-salad",
+    lastSeen: "2026-12-01",
+    firstAbsent: "2027-01-01",
+    note: "Listed on 1 December 2026; absent from every category page on 1 January 2027.",
+  },
+  {
+    slug: "fritos-flamin-hot",
+    lastSeen: "2026-12-01",
+    firstAbsent: "2027-01-01",
+    note: "Listed on 1 December 2026; absent from every category page on 1 January 2027.",
+  },
+  {
+    slug: "naked-chicken-chalupa",
+    lastSeen: "2026-12-01",
+    firstAbsent: "2027-01-01",
+    note: "Listed on 1 December 2026; absent from every category page on 1 January 2027.",
+  },
+  {
+    slug: "pineapple-dragonfruit-dream-refresca",
+    lastSeen: "2026-12-01",
+    firstAbsent: "2027-01-01",
+    note: "Listed on 1 December 2026; absent from every category page on 1 January 2027.",
+  },
+  {
+    slug: "pineapple-dragonfruit-dream-refresca-freeze",
+    lastSeen: "2026-12-01",
+    firstAbsent: "2027-01-01",
+    note: "Listed on 1 December 2026; absent from every category page on 1 January 2027.",
+  },
+  {
+    slug: "pineapple-freeze",
+    lastSeen: "2026-12-01",
+    firstAbsent: "2027-01-01",
+    note: "Listed on 1 December 2026; absent from every category page on 1 January 2027.",
+  },
+  {
+    slug: "sriracha-chicken-crunchadilla",
+    lastSeen: "2026-12-01",
+    firstAbsent: "2027-01-01",
+    note: "Listed on 1 December 2026; absent from every category page on 1 January 2027.",
+  },
+  {
+    slug: "steak-and-jalapeno-nacho-fries",
+    lastSeen: "2026-12-01",
+    firstAbsent: "2027-01-01",
+    note: "Listed on 1 December 2026; absent from every category page on 1 January 2027.",
+  },
+  {
+    slug: "strawberry-dream-refresca",
+    lastSeen: "2026-12-01",
+    firstAbsent: "2027-01-01",
+    note: "Listed on 1 December 2026; absent from every category page on 1 January 2027.",
+  },
+  {
+    slug: "supreme-luxe-box",
+    lastSeen: "2026-12-01",
+    firstAbsent: "2027-01-01",
+    note: "Listed on 1 December 2026; absent from every category page on 1 January 2027.",
   },
 ] as const;
 
@@ -90,18 +192,17 @@ const REMOVED_BETWEEN_CHECKS = [
  * value-menu cross-listing on this site; it is one dish).
  */
 const NOT_LISTED_IN_ANY_CHECK = [
-  "cheesy-double-beef-burrito",
-  "cantina-chicken-quesadilla",
+    "cantina-chicken-quesadilla",
   "crispy-chicken-crunchwrap",
   "crunchwrap-dipper",
   "cheesy-street-chalupas-steak",
   "cheesy-street-chalupas-chicken",
-  "supreme-nacho-fries",
   "power-menu-bowl-chicken",
   "caramel-apple-empanada",
   "milk-bar-birthday-cake-empanada",
   "mtn-dew-baja-midnight-zero-sugar",
   "aquafina-bottled-water",
+  "build-your-own-luxe-box",
 ] as const;
 
 const faqs = [
@@ -113,12 +214,12 @@ const faqs = [
   {
     question: "Are the Double Dipping Burritos gone for good?",
     answer:
-      "We cannot say. They were on the official menu on 26 November 2026 and gone on 1 December 2026. They were a limited-time item, and limited-time items sometimes return. We check the official menu again on 1 January 2027 and will update this page if they are back.",
+      "We cannot say. They were on the official menu on 26 November 2026 and gone on 1 December 2026, and still absent on 1 January 2027. They were a limited-time item, and limited-time items sometimes return.",
   },
   {
-    question: "Why is Baja Midnight gone when it only launched in November?",
+    question: "Is the Discovery Luxe Box discontinued?",
     answer:
-      "We do not know why. MTN DEW Baja Midnight was listed on the official menu on 20 November 2026 and was absent from our checks on 26 November and 1 December 2026. Taco Bell did not publish a reason we could verify, so we will not guess at one.",
+      "It was listed on the official menu on 1 December 2026 and absent on 1 January 2027, along with the Supreme Luxe Box. No discontinuation announcement could be verified. The Luxe Cravings Box and Build Your Own Luxe Cravings Box are the boxes listed instead. Baja Midnight and MTN DEW Zero, absent in November and December checks, were back on the menu on 1 January 2027.",
   },
   {
     question: "Can I still order these at a restaurant?",
@@ -128,7 +229,7 @@ const faqs = [
   {
     question: "How often do you check the menu?",
     answer:
-      "Once a month, on the 1st. The last check was 1 December 2026 and the next is 1 January 2027. Every change we find is logged on the changes page, with the check date and the source.",
+      "Once a month, on the 1st. The last check was 1 January 2027 and the next is 1 February 2027. Every change we find is logged on the changes page, with the check date and the source.",
   },
 ];
 
@@ -148,9 +249,9 @@ export default function DiscontinuedPage() {
       </h1>
       <p className="mt-4 text-lg leading-relaxed text-[#4A423A]">
         These are the dishes that left the Taco Bell menu — according to our own checks of the official
-        menu at tacobell.com, not according to rumour lists. We checked the menu three times:{" "}
-        <strong>20 November 2026, 26 November 2026 and 1 December 2026</strong>. An item is on this page
-        only if it was listed in one check and missing from a later one, or missing from all three.
+        menu at tacobell.com, not according to rumour lists. We checked the menu on{" "}
+        <strong>20 November 2026, 26 November 2026, 1 December 2026 and 1 January 2027</strong>. An item is on this page
+        only if it was listed in one check and missing from a later one, or missing from every check.
       </p>
       <p className="mt-4 leading-relaxed text-[#4A423A]">
         Two things this page does not do. First, it does not claim Taco Bell announced any of these as
@@ -161,7 +262,7 @@ export default function DiscontinuedPage() {
 
       <h2 className="mt-10 text-2xl font-bold text-[#2B2118]">Removed between our checks</h2>
       <p className="mt-3 leading-relaxed text-[#4A423A]">
-        Five items were listed on the official menu in one of our checks and gone in the next. The table
+        Twenty-two items were listed on the official menu in one of our checks and gone in a later one, including 20 that left between 1 December 2026 and 1 January 2027. The table
         shows the last date we saw each one listed, the first date it was missing, and the last price and
         calories we verified for it.
       </p>
@@ -201,7 +302,7 @@ export default function DiscontinuedPage() {
       </h2>
       <p className="mt-3 leading-relaxed text-[#4A423A]">
         These dishes are still listed on this site for reference, but they were not on the official menu
-        in any of our three checks — 20 November, 26 November or 1 December 2026. We do not know when
+        in any of our checks — 20 November, 26 November, 1 December 2026 or 1 January 2027. We do not know when
         they left the menu, only that they were not listed during our check window, so we will not give a
         removal date for them. Their pages keep the last price and calories we recorded. One caution on
         those figures: for some of these dishes the price or calories come from secondary sources in our

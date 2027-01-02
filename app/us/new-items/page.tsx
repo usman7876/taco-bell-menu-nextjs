@@ -9,9 +9,9 @@ import RelatedGuides from "@/components/RelatedGuides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
-    "New Taco Bell items from our dated checks of the official menu: Fritos Flamin' Hot and the Naked Chicken Chalupa appeared in November 2026. No rumours.";
+    "New Taco Bell items from our dated checks of the official menu: 12 new items appeared in the 1 January 2027 check, incl. the Quesarito and Luxe Cravings Box.";
   return pageMetadata({
-    title: "New Taco Bell Items 2026 — Dates Checked, No Rumors",
+    title: "New Taco Bell Items 2027 — Dates Checked, No Rumors",
     description,
     path: "/us/new-items",
     keywords: [
@@ -43,8 +43,9 @@ const CHECKS = [
   { date: "2026-11-20", label: "20 November 2026", detail: "154 items in the official menu data" },
   { date: "2026-11-26", label: "26 November 2026", detail: "151 items in the official menu data" },
   { date: "2026-12-01", label: "1 December 2026", detail: "224 listings across the 16 category pages, 150 unique names" },
+  { date: "2027-01-01", label: "1 January 2027", detail: "228 listings across the 16 category pages, 148 unique names" },
 ];
-const NEXT_CHECK = "2027-01-01";
+const NEXT_CHECK = "2027-02-01";
 
 function menuItem(slug: string) {
   const item = UNIQUE_MENU_ITEMS.find((d) => d.slug === slug);
@@ -56,21 +57,36 @@ function menuItem(slug: string) {
 const APPEARED_NOV = [
   {
     slug: "fritos-flamin-hot",
-    note: "A bag of Fritos Flamin' Hot as a side. It was not in the 20 November extraction and was listed on 26 November; it was still listed on 1 December.",
+    note: "A bag of Fritos Flamin' Hot as a side. It was not in the 20 November extraction and was listed on 26 November; it was still listed on 1 December; absent again on 1 January 2027.",
   },
   {
     slug: "naked-chicken-chalupa",
-    note: "A chalupa shell made from crispy chicken instead of flatbread. Not listed on 20 November, listed on 26 November, and still listed on 1 December. Whether it is permanent or limited-time is not stated in the menu data this site holds.",
+    note: "A chalupa shell made from crispy chicken instead of flatbread. Not listed on 20 November, listed on 26 November, and still listed on 1 December; absent again on 1 January 2027. Whether it is permanent or limited-time is not stated in the menu data this site holds.",
   },
+];
+
+/** Listed on 1 Jan 2027, not listed on 1 Dec 2026 (and not previously on this site). */
+const APPEARED_JAN = [
+  { slug: "three-soft-tacos-supreme-combo", note: "Three Soft Tacos Supreme as a combo. First seen in the 1 January 2027 check." },
+  { slug: "chalupa-supreme-combo", note: "A Chalupa Supreme combo. First seen in the 1 January 2027 check." },
+  { slug: "luxe-cravings-box", note: "The current Luxe box, replacing the Discovery and Supreme Luxe Boxes. First seen in the 1 January 2027 check." },
+  { slug: "chicken-enchilada-burrito", note: "A $3.00 chicken burrito, also on the Luxe Value Menu. First seen in the 1 January 2027 check." },
+  { slug: "quesarito", note: "The returning Quesarito. First seen in the 1 January 2027 check." },
+  { slug: "ghost-pepper-quesarito", note: "A ghost-pepper Quesarito variant. First seen in the 1 January 2027 check." },
+  { slug: "shredded-beef-nacho-fries", note: "Nacho Fries topped with shredded beef. First seen in the 1 January 2027 check." },
+  { slug: "strawberry-horchata-refresca", note: "A strawberry horchata Refresca. First seen in the 1 January 2027 check." },
+  { slug: "vanilla-spiced-horchata-refresca", note: "A vanilla-spiced horchata Refresca. First seen in the 1 January 2027 check." },
+  { slug: "vanilla-spiced-horchata-freeze", note: "A frozen vanilla-spiced horchata drink. First seen in the 1 January 2027 check." },
+  { slug: "three-drink-theory-kit", note: "A three-drink kit. First seen in the 1 January 2027 check." },
+  { slug: "veggie-meal-for-2", note: "A vegetarian meal for two. First seen in the 1 January 2027 check." },
 ];
 
 /** Gone between checks — full detail lives on /us/discontinued. */
 const LEFT = [
-  { slug: "mtn-dew-zero", window: "listed 20 November, absent 26 November and 1 December" },
-  { slug: "mtn-dew-baja-midnight", window: "listed 20 November, absent 26 November and 1 December" },
-  { slug: "mountain-dew-baja-midnight-dirty-soda", window: "listed 20 November, absent 26 November and 1 December" },
-  { slug: "steak-double-dipping-burritos", window: "listed 20 and 26 November, absent 1 December" },
-  { slug: "slow-roasted-chicken-double-dipping-burritos", window: "listed 20 and 26 November, absent 1 December" },
+  { slug: "discovery-luxe-box", window: "listed 1 December 2026, absent 1 January 2027" },
+  { slug: "supreme-luxe-box", window: "listed 1 December 2026, absent 1 January 2027" },
+  { slug: "steak-double-dipping-burritos", window: "listed 20 and 26 November, absent 1 December and 1 January" },
+  { slug: "slow-roasted-chicken-double-dipping-burritos", window: "listed 20 and 26 November, absent 1 December and 1 January" },
 ];
 
 export default function NewItemsPage() {
@@ -82,27 +98,27 @@ export default function NewItemsPage() {
     {
       question: "What are the newest items at Taco Bell?",
       answer:
-        "From this site's own checks of the official menu, the newest additions are the Fritos Flamin' Hot side and the Naked Chicken Chalupa: neither was listed on 20 November 2026, both were listed on 26 November, and both were still listed on 1 December. No new item appeared between the 26 November and 1 December checks. The next check is 1 January 2027.",
+        "From this site's own checks of the official menu, the newest additions appeared between 1 December 2026 and 1 January 2027: the 3 Soft Tacos Supreme Combo, Chalupa Supreme Combo, Luxe Cravings Box, Chicken Enchilada Burrito, Quesarito, Ghost Pepper Quesarito, Shredded Beef Nacho Fries, Strawberry Horchata Refresca, Vanilla Spiced Horchata Refresca and Freeze, Three Drink Theory Kit and Veggie Meal for 2. The next check is 1 February 2027.",
     },
     {
       question: "How do you know when an item is new?",
       answer:
-        "By comparing dated snapshots of Taco Bell's official menu. This site extracted the full official menu on 20 and 26 November 2026 and read all 16 category pages on 1 December 2026. An item counts as new here only if it is absent from one check and present in the next. That gives a window, not a launch date — the item could have appeared on any day between the two checks — and this page never claims an announcement date.",
+        "By comparing dated snapshots of Taco Bell's official menu. This site extracted the full official menu on 20 and 26 November 2026 and read all 16 category pages on 1 December 2026 and 1 January 2027. An item counts as new here only if it is absent from one check and present in the next. That gives a window, not a launch date — the item could have appeared on any day between the two checks — and this page never claims an announcement date.",
     },
     {
       question: "Are the new items limited-time?",
       answer:
-        "The menu data this site holds does not say. Neither the Fritos Flamin' Hot nor the Naked Chicken Chalupa is flagged limited-time in the verified data, and Taco Bell does not publish end dates in the listings checked here. The limited-time list on this page is the set of dishes flagged limited-time in the site's data as verified on 26 November 2026; availability can end without notice.",
+        "The menu data this site holds does not say for the January additions, and Taco Bell does not publish end dates in the listings checked here. The limited-time list on this page is the set of dishes flagged limited-time in the site's data as verified on 1 January 2027; availability can end without notice.",
     },
     {
       question: "Did anything leave the menu recently?",
       answer:
-        "Yes. MTN DEW Zero, Mountain Dew Baja Midnight and its Dirty Soda version were listed on 20 November 2026 and absent from both later checks. The Steak and Slow-Roasted Chicken Double Dipping Burritos were listed on 20 and 26 November and absent on 1 December. The discontinued items page has the full evidence table; no discontinuation announcement is claimed for any of them.",
+        "Yes. Twenty-one listings left between 1 December 2026 and 1 January 2027, including the Discovery and Supreme Luxe Boxes, Fritos Flamin' Hot and the Naked Chicken Chalupa. The discontinued items page has the full evidence table; no discontinuation announcement is claimed for any of them.",
     },
     {
       question: "Why do some items appear to come and go?",
       answer:
-        "Extraction misses happen, and this page says so rather than dressing them up as news. The Cantina Chicken Bowl and Nachos BellGrande were missing from the 26 November extraction but present on 20 November and 1 December at identical prices — almost certainly a miss, not a removal and return. The Build Your Own Luxe Box sits in a member-exclusive category the 1 December check could not read, so its absence that day proves nothing.",
+        "Limited-time items rotate. Baja Midnight, its Dirty Soda version and MTN DEW Zero were absent in the November and December checks and back on 1 January 2027. Extraction misses also happen: the Cantina Chicken Bowl and Nachos BellGrande were missing from the 26 November extraction but present before and after at identical prices, which is treated as a miss, not a removal and return.",
     },
   ];
 
@@ -127,15 +143,46 @@ export default function NewItemsPage() {
       <h1 className="text-3xl font-extrabold sm:text-4xl">Taco Bell new items tracker</h1>
       <p className="mt-2 max-w-3xl text-[#6B6259]">
         What actually appeared on the official Taco Bell menu, from this site&apos;s own dated
-        checks — not rumour lists. Between 20 and 26 November 2026, two items appeared:{" "}
-        <strong>Fritos Flamin&apos; Hot</strong> and the <strong>Naked Chicken Chalupa</strong>.
-        Between 26 November and 1 December, nothing new appeared, and two items left. The next
-        check is {formatDate(NEXT_CHECK)}.
+        checks — not rumour lists. In the 1 January 2027 check, twelve new items appeared,
+        including the <strong>Quesarito</strong>, <strong>Luxe Cravings Box</strong> and{" "}
+        <strong>Chicken Enchilada Burrito</strong>, while 21 listings left. The next check is{" "}
+        {formatDate(NEXT_CHECK)}.
       </p>
       <p className="mt-2 text-sm text-[#6B6259]">
         Menu checks: {CHECKS.map((c) => c.label).join(" · ")} · Source: Taco Bell&apos;s
         official menu (tacobell.com)
       </p>
+
+      <section aria-labelledby="appeared-jan-heading" className="mt-8 rounded-md border border-[#E7DED2] bg-white p-5">
+        <h2 id="appeared-jan-heading" className="text-xl font-extrabold">
+          Appeared between 1 December 2026 and 1 January 2027
+        </h2>
+        <p className="mt-2 text-sm text-[#6B6259]">
+          Twelve items were listed on 1 January 2027 that were not listed on 1 December 2026
+          and were not previously on this site. Baja Midnight, its Dirty Soda version, MTN DEW
+          Zero, the Cheesy Double Beef Burrito, Supreme Nacho Fries and the Build Your Own
+          Luxe Cravings Box also returned to the official listings. Prices below are reference
+          prices checked 1 January 2027 and vary by location.
+        </p>
+        <div className="mt-4 space-y-5">
+          {APPEARED_JAN.map(({ slug, note }) => {
+            const item = menuItem(slug);
+            return (
+              <div key={slug}>
+                <h3 className="text-lg font-bold">
+                  <Link href={`/us/item/${item.slug}`} className="text-[#5E2B97] hover:underline">
+                    {item.name}
+                  </Link>{" "}
+                  <span className="text-sm font-semibold text-[#6B6259]">
+                    — {priceRangeLabel(item)} reference price, {caloriesLabel(item)}
+                  </span>
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-[#232323]">{note}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       <section aria-labelledby="appeared-heading" className="mt-8 rounded-md border border-[#E7DED2] bg-white p-5">
         <h2 id="appeared-heading" className="text-xl font-extrabold">
@@ -143,7 +190,7 @@ export default function NewItemsPage() {
         </h2>
         <p className="mt-2 text-sm text-[#6B6259]">
           Neither item was in the 20 November extraction of the official menu; both were
-          listed on 26 November and still listed on 1 December. The exact launch day inside
+          listed on 26 November and 1 December, then absent again on 1 January 2027. The exact launch day inside
           that window is not known from menu data alone, so none is claimed.
         </p>
         <div className="mt-4 space-y-5">
@@ -189,7 +236,7 @@ export default function NewItemsPage() {
       <section aria-labelledby="left-heading" className="mt-8 rounded-md border border-[#E7DED2] bg-white p-5">
         <h2 id="left-heading" className="text-xl font-extrabold">What left in the same window</h2>
         <p className="mt-2 text-sm text-[#6B6259]">
-          New items are only half the picture. These five were listed in one check and absent
+          New items are only half the picture. These were listed in one check and absent
           from the next; the{" "}
           <Link href="/us/discontinued" className="font-semibold text-[#5E2B97] hover:underline">
             discontinued items page
@@ -218,8 +265,8 @@ export default function NewItemsPage() {
           Currently flagged limited-time ({limitedTime.length} dishes)
         </h2>
         <p className="mt-2 text-sm text-[#6B6259]">
-          Dishes flagged limited-time in this site&apos;s verified menu data (checked 26
-          November 2026) that were on the official menu at that check. Limited-time means
+          Dishes flagged limited-time in this site&apos;s verified menu data (checked 1
+          January 2027) that were on the official menu at that check. Limited-time means
           availability can end without notice; the monthly check is how this site catches it.
         </p>
         <p className="mt-3 text-sm leading-relaxed text-[#232323]">

@@ -10,7 +10,7 @@ import RelatedGuides from "@/components/RelatedGuides";
 export const metadata: Metadata = pageMetadata({
   title: "Taco Bell Nutrition & Calories (US)",
   description:
-    "Taco Bell calories for the US menu: listed calorie figures for 105 of 152 dishes, plus allergen and vegetarian notes. Unverified values are marked Not verified.",
+    "Taco Bell calories for the US menu: listed calorie figures for 162 of 164 dishes, plus allergen and vegetarian notes. Unverified values are marked Not verified.",
   path: "/us/nutrition",
   keywords: ["Taco Bell nutrition", "Taco Bell calories"],
 });

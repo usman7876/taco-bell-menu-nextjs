@@ -39,6 +39,7 @@ export interface BestValueRow {
 export function bestValueRanking(): BestValueRow[] {
   const rows: BestValueRow[] = [];
   for (const item of UNIQUE_MENU_ITEMS) {
+    if (item.onOfficialMenu === false) continue; // Jan 2027: rankings show current menu only
     if (item.calories == null) continue;
     const price = midPrice(item);
     if (price == null || price <= 0) continue;
@@ -62,6 +63,7 @@ export interface LowestCalorieRow {
 export function lowestCalorieRanking(): LowestCalorieRow[] {
   const rows: LowestCalorieRow[] = [];
   for (const item of UNIQUE_MENU_ITEMS) {
+    if (item.onOfficialMenu === false) continue; // Jan 2027: rankings show current menu only
     if (item.calories == null) continue;
     rows.push({ item, calories: item.calories });
   }
@@ -91,6 +93,7 @@ export interface HighestProteinRow {
 export function highestProteinRanking(): HighestProteinRow[] {
   const rows: HighestProteinRow[] = [];
   for (const item of UNIQUE_MENU_ITEMS) {
+    if (item.onOfficialMenu === false) continue; // Jan 2027: rankings show current menu only
     const protein = item.nutrition.protein;
     if (protein == null) continue;
     const price = midPrice(item);
@@ -135,7 +138,7 @@ export function vegetarianGroups(): VegetarianGroup[] {
   const groups: VegetarianGroup[] = [];
   for (const cat of CATEGORIES) {
     const items = UNIQUE_MENU_ITEMS.filter(
-      (i) => i.vegetarian && i.category === cat.slug,
+      (i) => i.vegetarian && i.category === cat.slug && i.onOfficialMenu !== false,
     );
     if (items.length === 0) continue;
     items.sort(
@@ -193,6 +196,7 @@ export interface UnderFiveRow {
 export function underFiveRanking(): UnderFiveRow[] {
   const rows: UnderFiveRow[] = [];
   for (const item of UNIQUE_MENU_ITEMS) {
+    if (item.onOfficialMenu === false) continue; // Jan 2027: rankings show current menu only
     const price = midPrice(item);
     if (price == null || price >= 5) continue;
     rows.push({ item, price });
@@ -221,13 +225,13 @@ export interface UnderFiveMeal {
 
 function allUnderFiveMeals(): UnderFiveMeal[] {
   const tacos = UNIQUE_MENU_ITEMS.filter(
-    (i) => i.category === "tacos" && i.calories != null && midPrice(i) != null,
+    (i) => i.category === "tacos" && i.calories != null && midPrice(i) != null && i.onOfficialMenu !== false,
   );
   const sides = UNIQUE_MENU_ITEMS.filter(
-    (i) => i.category === "sides" && i.calories != null && midPrice(i) != null,
+    (i) => i.category === "sides" && i.calories != null && midPrice(i) != null && i.onOfficialMenu !== false,
   );
   const drinks = UNIQUE_MENU_ITEMS.filter(
-    (i) => i.category === "drinks" && i.calories != null && midPrice(i) != null,
+    (i) => i.category === "drinks" && i.calories != null && midPrice(i) != null && i.onOfficialMenu !== false,
   );
   const meals: UnderFiveMeal[] = [];
   for (const taco of tacos) {
@@ -299,6 +303,7 @@ export interface LowestSodiumRow {
 export function lowestSodiumRanking(): LowestSodiumRow[] {
   const rows: LowestSodiumRow[] = [];
   for (const item of UNIQUE_MENU_ITEMS) {
+    if (item.onOfficialMenu === false) continue; // Jan 2027: rankings show current menu only
     const sodium = item.nutrition.sodium;
     if (sodium == null) continue;
     rows.push({ item, sodium });
@@ -383,6 +388,7 @@ export function mealBuilderDishes(): {
   const sides: MealBuilderDish[] = [];
   const drinks: MealBuilderDish[] = [];
   for (const item of UNIQUE_MENU_ITEMS) {
+    if (item.onOfficialMenu === false) continue; // Jan 2027: rankings show current menu only
     const dish = toBuilderDish(item);
     if (!dish) continue;
     if ((MEAL_BUILDER_MAIN_CATEGORIES as readonly string[]).includes(item.category)) {
@@ -511,6 +517,7 @@ export function itemsPerPack(item: MenuItem): number {
 export function groupsRanking(): GroupsRow[] {
   const rows: GroupsRow[] = [];
   for (const item of UNIQUE_MENU_ITEMS) {
+    if (item.onOfficialMenu === false) continue; // Jan 2027: rankings show current menu only
     if (item.category !== "party-packs") continue;
     const contents = item.contents ?? [];
     if (contents.length === 0) continue;
@@ -548,6 +555,7 @@ export interface UnderThreeRow {
 export function underThreeRanking(): UnderThreeRow[] {
   const rows: UnderThreeRow[] = [];
   for (const item of UNIQUE_MENU_ITEMS) {
+    if (item.onOfficialMenu === false) continue; // Jan 2027: rankings show current menu only
     if (item.priceMin == null || item.priceMin >= 3) continue;
     rows.push({ item, price: item.priceMin });
   }
@@ -570,7 +578,7 @@ export function cheapestByCategory(): CheapestByCategoryRow[] {
   const rows: CheapestByCategoryRow[] = [];
   for (const category of CATEGORIES) {
     const priced = UNIQUE_MENU_ITEMS.filter(
-      (i) => i.category === category.slug && i.priceMin != null,
+      (i) => i.category === category.slug && i.priceMin != null && i.onOfficialMenu !== false,
     );
     if (priced.length === 0) continue;
     const cheapest = Math.min(...priced.map((i) => i.priceMin as number));
@@ -593,6 +601,7 @@ export function cheapestByCategory(): CheapestByCategoryRow[] {
 export function glutenFreeDishes(): MenuItem[] {
   return UNIQUE_MENU_ITEMS.filter(
     (i) =>
+      i.onOfficialMenu !== false &&
       i.allergens.length > 0 &&
       !i.allergens.includes("Gluten") &&
       !i.allergens.includes("Wheat"),
@@ -651,6 +660,7 @@ export interface MealDealRow {
 export function mealDealsUnderTen(): MealDealRow[] {
   const rows: MealDealRow[] = [];
   for (const item of UNIQUE_MENU_ITEMS) {
+    if (item.onOfficialMenu === false) continue; // Jan 2027: rankings show current menu only
     if (item.category !== "combos" && item.category !== "party-packs") continue;
     if (item.priceMin == null || item.priceMin >= 10) continue;
     rows.push({ item, price: item.priceMin });
@@ -673,7 +683,7 @@ export function mealDealsUnderTen(): MealDealRow[] {
  *  empty list means "not verified", never "contains no milk". */
 export function dairyFreeDishes(): MenuItem[] {
   return UNIQUE_MENU_ITEMS.filter(
-    (i) => i.allergens.length > 0 && !i.allergens.includes("Milk"),
+    (i) => i.onOfficialMenu !== false && i.allergens.length > 0 && !i.allergens.includes("Milk"),
   ).sort(
     (a, b) =>
       (a.priceMin ?? Infinity) - (b.priceMin ?? Infinity) ||
@@ -700,6 +710,7 @@ export interface HighProteinLowCalorieRow {
 export function highProteinLowCalorieRanking(): HighProteinLowCalorieRow[] {
   const rows: HighProteinLowCalorieRow[] = [];
   for (const item of UNIQUE_MENU_ITEMS) {
+    if (item.onOfficialMenu === false) continue; // Jan 2027: rankings show current menu only
     const protein = item.nutrition.protein;
     if (protein == null || item.calories == null || item.calories <= 0) continue;
     rows.push({
@@ -736,6 +747,7 @@ export interface HighestCalorieRow {
 export function highestCalorieRanking(): HighestCalorieRow[] {
   const rows: HighestCalorieRow[] = [];
   for (const item of UNIQUE_MENU_ITEMS) {
+    if (item.onOfficialMenu === false) continue; // Jan 2027: rankings show current menu only
     if (item.calories == null) continue;
     rows.push({ item, calories: item.calories });
   }
@@ -762,6 +774,7 @@ export interface MostSodiumRow {
 export function mostSodiumRanking(): MostSodiumRow[] {
   const rows: MostSodiumRow[] = [];
   for (const item of UNIQUE_MENU_ITEMS) {
+    if (item.onOfficialMenu === false) continue; // Jan 2027: rankings show current menu only
     const sodium = item.nutrition.sodium;
     if (sodium == null) continue;
     rows.push({ item, sodium });

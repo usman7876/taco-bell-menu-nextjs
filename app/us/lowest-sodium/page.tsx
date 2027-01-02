@@ -15,7 +15,7 @@ function categoryName(slug: string): string {
 
 export async function generateMetadata(): Promise<Metadata> {
   const description =
-    "Taco Bell dishes ranked by verified sodium, lowest first. Sodium is verified for 98 of 152 dishes; the rest are left unranked, never guessed.";
+    "Taco Bell dishes ranked by verified sodium, lowest first. Sodium is verified for 104 of 164 dishes; the rest are left unranked, never guessed.";
   return pageMetadata({
     title: "Taco Bell Lowest Sodium — Dishes Ranked by Sodium",
     description,

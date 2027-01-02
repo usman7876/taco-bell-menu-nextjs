@@ -107,7 +107,7 @@ const GUIDES: Array<{ href: string; title: string; description: string }> = [
   {
     href: "/us/most-sodium",
     title: "Most sodium",
-    description: "Dishes ranked by verified sodium, highest first — sodium verified for 98 of 152 dishes.",
+    description: "Dishes ranked by verified sodium, highest first — sodium verified for 104 of 164 dishes.",
   },
   {
     href: "/us/prices-explained",

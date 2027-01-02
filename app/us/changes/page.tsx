@@ -32,6 +32,18 @@ interface ChangeEntry {
 
 const CHANGES: ChangeEntry[] = [
   {
+    date: "2027-01-02",
+    title: "January 2027 menu update applied",
+    details:
+      "Applied the 1 January 2027 official-menu check: reference prices updated to the single price listed on tacobell.com that day (prices vary by location), 12 new items added (3 Soft Tacos Supreme Combo, Chalupa Supreme Combo, Luxe Cravings Box, Chicken Enchilada Burrito, Quesarito, Ghost Pepper Quesarito, Shredded Beef Nacho Fries, Strawberry Horchata Refresca, Vanilla Spiced Horchata Refresca and Freeze, Three Drink Theory Kit, Veggie Meal for 2), returning items un-flagged, and 21 removed listings flagged as not on the current official menu and kept for reference, including the Discovery and Supreme Luxe Boxes. Fountain-drink calories remain the medium serving unless the item page says otherwise. Nutrition for six new items comes from Taco Bell's Nutritionix table checked 1 January 2027; allergens for new items are not verified yet and are labelled as such.",
+    links: [
+      { href: "/us/new-items", label: "New items tracker" },
+      { href: "/us/discontinued", label: "Discontinued items" },
+      { href: "/us/item/luxe-cravings-box", label: "Luxe Cravings Box" },
+    ],
+    source: "tacobell.com/food category pages and Taco Bell's Nutritionix table, checked 1 January 2027.",
+  },
+  {
     date: "2026-12-11",
     title: "Editor byline updated to the guide team",
     details:

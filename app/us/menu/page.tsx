@@ -10,9 +10,9 @@ import RelatedGuides from "@/components/RelatedGuides";
 import { ReviewedBy } from "@/components/AuthorBox";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Taco Bell Menu With Prices 2026 — 152 Items, Calories",
+  title: "Taco Bell Menu With Prices 2027 — 164 Items, Calories",
   description:
-    "Full Taco Bell menu with prices for all 152 US items, from $0.50 sides to party packs — calories and allergen notes included. Prices vary by location.",
+    "Full Taco Bell menu with prices for all 164 US items, checked 1 January 2027 — calories and allergen notes included. Prices vary by location.",
   path: "/us/menu",
   keywords: ["Taco Bell prices", "Taco Bell menu prices", "Taco Bell menu with prices", "Taco Bell menu items"],
 });
@@ -21,7 +21,7 @@ const FAQS = [
   {
     question: "How many items are on the Taco Bell menu?",
     answer:
-      "152 unique dishes across 16 categories. The category counts on this page add up to 164 listings because 12 dishes appear in more than one category — for example a dish listed under both vegetarian options and the value menu.",
+      "164 unique dishes across 16 categories. The category counts on this page add up to 176 listings because 12 dishes appear in more than one category — for example a dish listed under both vegetarian options and the value menu.",
   },
   {
     question: "Are the prices on this page exact?",
@@ -47,7 +47,7 @@ export default function MenuDirectoryPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(FAQS)) }}
       />
-      {/* ItemList of the visible category cards. The 152-dish table is
+      {/* ItemList of the visible category cards. The 164-dish table is
           deliberately not duplicated into schema: this page's HTML is
           already the heaviest on the site (2026-12-13 audit). */}
       <script
@@ -84,7 +84,7 @@ export default function MenuDirectoryPage() {
         >
           Taco Bell&apos;s official menu (tacobell.com/food) ↗
         </a>
-        . The category counts below add up to 164 listings because 12 dishes appear in more than
+        . The category counts below add up to 176 listings because 12 dishes appear in more than
         one category — there are {UNIQUE_MENU_ITEMS.length} unique dishes in total.
       </p>
 
@@ -112,7 +112,7 @@ export default function MenuDirectoryPage() {
 
       {/* Answer-first table: price, calories, vegetarian and allergens
           for every dish on the full menu, above the cards — the same
-          table the category pages use, with the same 152 unique dishes
+          table the category pages use, with the same 164 unique dishes
           as the cards below. Sortable by price and by calories. */}
       <section aria-labelledby="full-menu-table-heading" className="mt-12">
         <h2 id="full-menu-table-heading" className="text-2xl font-extrabold">

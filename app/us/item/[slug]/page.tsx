@@ -153,7 +153,25 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
             answer: `The ${item.name} has ${item.calories} calories${item.servingInfo ? ` per serving (${item.servingInfo})` : ""}.`,
           },
         ]
-      : []),
+      : item.calorieRange && !item.calorieRange.startsWith("Not verified")
+        ? [
+            {
+              // Range-only items (combos, boxes, party packs, some
+              // Freezes) publish calories as a range, not one figure —
+              // answer with that verified range instead of omitting the
+              // calorie question. Past tense when the item was not on
+              // the official menu at the 1 January 2027 check.
+              question:
+                item.onOfficialMenu === false
+                  ? `How many calories were in the ${item.name}?`
+                  : `How many calories are in the ${item.name}?`,
+              answer:
+                item.onOfficialMenu === false
+                  ? `The ${item.name} was listed at ${item.calorieRange}. It was not on the official menu when checked on 1 January 2027 and is kept here for reference.`
+                  : `The ${item.name} lists ${item.calorieRange}. The exact figure depends on the size, contents or drink chosen, as shown on this page.`,
+            },
+          ]
+        : []),
     // Protein FAQ (2027-01-01 audit): a top search question, answered
     // only where the protein figure is verified on this page.
     ...(item.nutrition.protein != null
@@ -165,11 +183,21 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
         ]
       : []),
     {
-      question: `How much does the ${item.name} cost?`,
+      // Past tense for items not on the official menu at the
+      // 1 January 2027 check: their price is a last-listed reference
+      // range, not a price anyone can pay today.
+      question:
+        item.onOfficialMenu === false
+          ? `How much did the ${item.name} cost?`
+          : `How much does the ${item.name} cost?`,
       answer:
-        item.priceMin != null
-          ? `The reference price range is ${priceRangeLabel(item)}. Prices vary by location.`
-          : `No verified price is available for the ${item.name} yet. Prices vary by location.`,
+        item.onOfficialMenu === false
+          ? item.priceMin != null
+            ? `It was last listed at a reference price range of ${priceRangeLabel(item)}, and prices varied by location. It was not on the official menu when checked on 1 January 2027, so that price is kept here for reference only.`
+            : `No verified price is available for the ${item.name}. It was not on the official menu when checked on 1 January 2027 and is kept here for reference.`
+          : item.priceMin != null
+            ? `The reference price range is ${priceRangeLabel(item)}. Prices vary by location.`
+            : `No verified price is available for the ${item.name} yet. Prices vary by location.`,
     },
     ...(item.customization.length > 0
       ? [

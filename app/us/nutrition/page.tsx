@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { MENU_ITEMS, UNIQUE_MENU_ITEMS } from "@/lib/data/menu";
 import { formatDate, latestVerified } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -62,6 +63,13 @@ export default function NutritionPage() {
       </p>
       <p className="mt-2 text-sm text-[#6B6259]">
         Menu data last verified: {updated ? formatDate(updated) : "Not verified"}
+      </p>
+      <p className="mt-2 max-w-3xl text-sm text-[#6B6259]">
+        Looking for allergens rather than calories? The{" "}
+        <Link href="/us/nutrition/allergens" className="font-semibold text-[#5E2B97] hover:underline">
+          allergen information page
+        </Link>{" "}
+        lists milk, gluten, wheat, egg and soy dish by dish.
       </p>
 
       <div className="mt-8">

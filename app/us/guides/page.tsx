@@ -100,6 +100,16 @@ const GUIDES: Array<{ href: string; title: string; description: string }> = [
     description: "No national catering menu exists. All 12 party packs and group meals with reference prices and per-taco costs.",
   },
   {
+    href: "/us/hours",
+    title: "Opening hours",
+    description: "Typical Taco Bell hours from real example stores, plus breakfast cut-off times.",
+  },
+  {
+    href: "/us/delivery",
+    title: "Taco Bell delivery",
+    description: "How delivery ordering works, and why fees and minimums vary by location.",
+  },
+  {
     href: "/us/highest-calorie",
     title: "Highest-calorie items",
     description: "Every dish with a verified calorie figure ranked highest first — 107 dishes.",

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { CATEGORIES, MENU_ITEMS, UNIQUE_MENU_ITEMS } from "@/lib/data/menu";
+import { CATEGORIES, MENU_ITEMS, UNIQUE_MENU_ITEMS, itemPageSlug } from "@/lib/data/menu";
+import { priceRangeLabel } from "@/lib/format";
 import { formatDate, latestVerified } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import CategoryAnswerTable from "@/components/CategoryAnswerTable";
@@ -17,11 +18,42 @@ export const metadata: Metadata = pageMetadata({
   keywords: ["Taco Bell prices", "Taco Bell menu prices", "Taco Bell menu with prices", "Taco Bell menu items"],
 });
 
+// Current vs reference split, computed from the data: items flagged
+// onOfficialMenu=false were not on the official menu at the
+// 1 January 2027 check and are kept for reference, so the headline
+// count must not be read as "all of these are on sale today".
+const CURRENT_ITEMS = UNIQUE_MENU_ITEMS.filter((i) => i.onOfficialMenu !== false);
+const REFERENCE_ITEMS = UNIQUE_MENU_ITEMS.filter((i) => i.onOfficialMenu === false);
+
+// The 12 items first seen in the 1 January 2027 official-menu check
+// (absent 1 December 2026, present 1 January 2027 — see /us/new-items).
+// Names and prices are looked up from the data, never re-typed here.
+const JANUARY_NEW_SLUGS = [
+  "three-soft-tacos-supreme-combo",
+  "chalupa-supreme-combo",
+  "luxe-cravings-box",
+  "chicken-enchilada-burrito",
+  "quesarito",
+  "ghost-pepper-quesarito",
+  "shredded-beef-nacho-fries",
+  "strawberry-horchata-refresca",
+  "vanilla-spiced-horchata-refresca",
+  "vanilla-spiced-horchata-freeze",
+  "three-drink-theory-kit",
+  "veggie-meal-for-2",
+];
+const JANUARY_NEW_ITEMS = JANUARY_NEW_SLUGS.map((slug) =>
+  UNIQUE_MENU_ITEMS.find((i) => i.slug === slug),
+).filter((i): i is NonNullable<typeof i> => i !== undefined);
+
 const FAQS = [
   {
     question: "How many items are on the Taco Bell menu?",
-    answer:
-      "164 unique dishes across 16 categories. The category counts on this page add up to 176 listings because 12 dishes appear in more than one category — for example a dish listed under both vegetarian options and the value menu.",
+    answer: `${UNIQUE_MENU_ITEMS.length} unique dishes across ${CATEGORIES.length} categories are listed on this page. Of those, ${CURRENT_ITEMS.length} were on the official menu when checked on 1 January 2027, and ${REFERENCE_ITEMS.length} were not listed that day and are kept for reference — each reference dish says so on its own page. The category counts on this page add up to ${MENU_ITEMS.length} listings because ${MENU_ITEMS.length - UNIQUE_MENU_ITEMS.length} dishes appear in more than one category — for example a dish listed under both vegetarian options and the value menu.`,
+  },
+  {
+    question: "What new items appeared on the Taco Bell menu in January 2027?",
+    answer: `${JANUARY_NEW_ITEMS.length} items were listed on 1 January 2027 that were not listed on 1 December 2026: ${JANUARY_NEW_ITEMS.map((i) => i.name).join(", ")}. That is the window between our two checks of the official menu, not a claimed launch date for any of them.`,
   },
   {
     question: "Are the prices on this page exact?",
@@ -71,8 +103,17 @@ export default function MenuDirectoryPage() {
         Every item on the US menu, across {CATEGORIES.length} categories. Prices are reference price
         ranges and vary by location. Use the filters to narrow by price, calories, or vegetarian options.
       </p>
+      <p className="mt-2 max-w-3xl text-[#6B6259]">
+        That total splits two ways: <strong>{CURRENT_ITEMS.length} dishes were on the official
+        menu when checked on 1 January 2027</strong>, and {REFERENCE_ITEMS.length} dishes were
+        not listed that day and are kept here for reference, each labelled on its own page — so{" "}
+        {UNIQUE_MENU_ITEMS.length} is the number of dishes documented, not the number on sale
+        today. The January check also brought {JANUARY_NEW_ITEMS.length} new items, listed
+        below the categories.
+      </p>
       <p className="mt-2 text-sm text-[#6B6259]">
         Menu data last verified: {updated ? formatDate(updated) : "Not verified"} · {UNIQUE_MENU_ITEMS.length} unique items
+        ({CURRENT_ITEMS.length} current at the 1 January 2027 check, {REFERENCE_ITEMS.length} kept for reference)
       </p>
       <p className="mt-2 text-sm text-[#6B6259]">
         Source:{" "}
@@ -84,8 +125,9 @@ export default function MenuDirectoryPage() {
         >
           Taco Bell&apos;s official menu (tacobell.com/food) ↗
         </a>
-        . The category counts below add up to 176 listings because 12 dishes appear in more than
-        one category — there are {UNIQUE_MENU_ITEMS.length} unique dishes in total.
+        . The category counts below add up to {MENU_ITEMS.length} listings because{" "}
+        {MENU_ITEMS.length - UNIQUE_MENU_ITEMS.length} dishes appear in more than one category —
+        there are {UNIQUE_MENU_ITEMS.length} unique dishes in total.
       </p>
 
       <section aria-labelledby="categories-heading" className="mt-8">
@@ -108,6 +150,31 @@ export default function MenuDirectoryPage() {
             );
           })}
         </div>
+      </section>
+
+      <section aria-labelledby="new-january-heading" className="mt-12">
+        <h2 id="new-january-heading" className="text-2xl font-extrabold">
+          New in January 2027: {JANUARY_NEW_ITEMS.length} items
+        </h2>
+        <p className="mt-1 max-w-3xl text-sm text-[#6B6259]">
+          These {JANUARY_NEW_ITEMS.length} items were listed on the official menu on 1 January
+          2027 but not on 1 December 2026, the previous check — that window is how &ldquo;new&rdquo;
+          is judged here, not a claimed launch date. Reference prices checked 1 January 2027;
+          prices vary by location.
+        </p>
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+          {JANUARY_NEW_ITEMS.map((item) => (
+            <li key={item.slug} className="text-sm text-[#6B6259]">
+              <Link
+                href={`/us/item/${itemPageSlug(item)}`}
+                className="font-semibold text-[#5E2B97] hover:underline"
+              >
+                {item.name}
+              </Link>{" "}
+              — {priceRangeLabel(item)}
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Answer-first table: price, calories, vegetarian and allergens

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { UNIQUE_MENU_ITEMS } from "@/lib/data/menu";
+import Link from "next/link";
+import { UNIQUE_MENU_ITEMS, itemPageSlug } from "@/lib/data/menu";
 import { breakfastDishes, midPrice } from "@/lib/guides";
 import { pageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
 import { formatDate, latestVerified, priceRangeLabel } from "@/lib/format";
@@ -28,6 +29,17 @@ export default function BreakfastGuidePage() {
     (a, b) => (a.calories ?? Infinity) - (b.calories ?? Infinity),
   )[0];
   const vegetarian = dishes.filter((d) => d.vegetarian);
+  // Highest verified protein: only dishes with a verified protein
+  // figure can win, and the FAQ says how many that leaves out.
+  const withProtein = dishes.filter((d) => d.nutrition.protein != null);
+  const highestProtein = [...withProtein].sort(
+    (a, b) => (b.nutrition.protein ?? 0) - (a.nutrition.protein ?? 0),
+  )[0];
+  // Breakfast combos live in the combos category, not the breakfast
+  // category, so they are pulled from the full unique list by name.
+  const breakfastCombos = UNIQUE_MENU_ITEMS.filter(
+    (i) => i.category === "combos" && /breakfast/i.test(i.name),
+  ).sort((a, b) => (a.priceMin ?? Infinity) - (b.priceMin ?? Infinity));
 
   const faqs = [
     {
@@ -41,6 +53,19 @@ export default function BreakfastGuidePage() {
         cheapest.length > 0
           ? `Three items tie at a reference price of ${priceRangeLabel(cheapest[0])}: ${cheapest.map((d) => d.name).join(", ")}. Prices are reference ranges and vary by location.`
           : "No breakfast dish has a verified price yet.",
+    },
+    {
+      question: "Which Taco Bell breakfast item has the most protein?",
+      answer: highestProtein
+        ? `The ${highestProtein.name}, with ${highestProtein.nutrition.protein} g of protein, ${highestProtein.calories} calories and a reference price of ${priceRangeLabel(highestProtein)}. That is the highest verified protein figure of the ${withProtein.length} breakfast dishes that have one; ${dishes.length - withProtein.length} breakfast dish${dishes.length - withProtein.length === 1 ? " has" : "es have"} no verified protein figure yet. Prices vary by location.`
+        : "No breakfast dish has a verified protein figure yet.",
+    },
+    {
+      question: "Is there a vegetarian Taco Bell breakfast item?",
+      answer:
+        vegetarian.length === 1
+          ? `Yes — one of the ${dishes.length} breakfast dishes is listed as vegetarian: the ${vegetarian[0].name}, at ${priceRangeLabel(vegetarian[0])} with ${vegetarian[0].calories} calories and ${vegetarian[0].nutrition.protein} g of protein. Prices vary by location.`
+          : `${vegetarian.length} of the ${dishes.length} breakfast dishes are listed as vegetarian: ${vegetarian.map((d) => d.name).join(", ")}. Prices vary by location.`,
     },
     {
       question: "What is the lightest Taco Bell breakfast item?",
@@ -87,6 +112,17 @@ export default function BreakfastGuidePage() {
       <p className="mt-2 text-sm text-[#6B6259]">
         Menu data last verified: {updated ? formatDate(updated) : "Not verified"}
       </p>
+      <p className="mt-2 max-w-3xl text-sm text-[#6B6259]">
+        Planning a visit? Check{" "}
+        <Link href="/us/hours" className="font-semibold text-[#5E2B97] hover:underline">
+          Taco Bell opening hours and the breakfast cut-off
+        </Link>
+        , or browse the{" "}
+        <Link href="/us/menu/breakfast" className="font-semibold text-[#5E2B97] hover:underline">
+          full breakfast menu category with prices and calories
+        </Link>
+        .
+      </p>
 
       <section aria-labelledby="ranking-heading" className="mt-8 rounded-md border border-[#E7DED2] bg-white p-5">
         <h2 id="ranking-heading" className="text-xl font-extrabold">
@@ -108,6 +144,30 @@ export default function BreakfastGuidePage() {
           />
         </div>
       </section>
+
+      {breakfastCombos.length > 0 ? (
+        <section aria-labelledby="breakfast-combos-heading" className="mt-8 rounded-md border border-[#E7DED2] bg-white p-5">
+          <h2 id="breakfast-combos-heading" className="text-xl font-extrabold">
+            Breakfast combos
+          </h2>
+          <p className="mt-1 text-sm text-[#6B6259]">
+            {breakfastCombos.length} breakfast combos are listed in the combos category, each
+            served as a combo with a side and a drink, so calories are a range rather than one
+            figure. Reference prices checked 1 January 2027; prices vary by location.
+          </p>
+          <div className="mt-4">
+            <GuideTable
+              headers={["Reference price", "Calories"]}
+              rows={breakfastCombos.map((item) => ({
+                href: `/us/item/${itemPageSlug(item)}`,
+                name: item.name,
+                category: "Combos",
+                values: [priceRangeLabel(item), item.calorieRange ?? "Not verified"],
+              }))}
+            />
+          </div>
+        </section>
+      ) : null}
 
       <section aria-labelledby="faq-heading" className="mt-12">
         <h2 id="faq-heading" className="text-2xl font-extrabold">Frequently asked questions</h2>

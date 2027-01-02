@@ -38,7 +38,7 @@ export const GUIDE_LINKS: GuideLink[] = [
   { href: "/us/meal-deals-under-10-dollars", title: "Meal deals under $10", description: "Combos, Luxe Boxes and party packs whose lowest listed price is under $10." },
   { href: "/us/meal-builder", title: "Meal builder", description: "Type a budget in dollars and see main + side + drink combos that fit." },
   { href: "/us/sauces", title: "Sauces: the full list", description: "All sauces, dips and packets ranked by calories, with the heat ladder." },
-  { href: "/us/catering", title: "Catering & party packs", description: "No national catering menu exists — party packs and group meals with reference prices." },
+  { href: "/us/catering", title: "Catering for groups", description: "No national catering menu exists — party packs and group meals with reference prices." },
   { href: "/us/kids-menu", title: "Kids menu picks", description: "There is no official kids menu — small, cheap, mild dishes that work well for kids." },
   { href: "/us/rewards", title: "Taco Bell Rewards explained", description: "Hot and Fire! tiers, points per dollar, and when points expire." },
   { href: "/us/gift-cards", title: "Gift cards explained", description: "Where gift cards and eGift cards are sold, minimums, and how to check a balance." },
@@ -49,6 +49,7 @@ export const GUIDE_LINKS: GuideLink[] = [
   { href: "/us/hours", title: "Opening hours", description: "Typical Taco Bell hours from real example stores, plus breakfast cut-off times." },
   { href: "/us/menu/drinks", title: "Drinks menu", description: "Every drink with verified reference prices and calories, cheapest first." },
   { href: "/us/menu/party-packs", title: "Party packs", description: "Taco and burrito party packs with reference prices and per-taco costs." },
+  { href: "/us/item/luxe-cravings-box", title: "Luxe Cravings Box", description: "The current Luxe box at $10.99, with 860–1,420 calories depending on contents and drink." },
   { href: "/us/item/discovery-luxe-box", title: "Discovery Luxe Box", description: "Price range, calories and exactly what is inside the Discovery Luxe Box." },
   { href: "/uk/prices-explained", title: "UK prices explained", description: "Why UK prices on this site are labelled reference prices." },
   { href: "/us/prices-explained", title: "US prices explained", description: "Why Taco Bell prices vary by location and what reference ranges mean." },
@@ -90,22 +91,22 @@ export const GUIDE_LINKS: GuideLink[] = [
  * category list, so category pages (16 of them) pass inlinks to them.
  */
 export const US_CATEGORY_GUIDES: Record<string, string[]> = {
-  tacos: ["/us/halal", "/us/keto", "/us/lowest-calorie", "/us/best-value", "/us/sauces", "/us/vs-chipotle"],
-  burritos: ["/us/menu/burritos", "/us/item/flamin-hot-grilled-cheese-burrito", "/us/highest-protein", "/us/best-value", "/us/keto", "/us/sauces"],
+  tacos: ["/us/halal", "/us/keto", "/us/lowest-calorie", "/us/best-value", "/us/sauces", "/us/nutrition/allergens"],
+  burritos: ["/us/menu/burritos", "/us/item/flamin-hot-grilled-cheese-burrito", "/us/highest-protein", "/us/best-value", "/us/keto", "/us/sauces", "/us/nutrition/allergens"],
   quesadillas: ["/us/highest-calorie", "/us/highest-protein", "/us/vegetarian-guide", "/us/dairy-free", "/us/best-value", "/us/allergen-finder"],
-  specialties: ["/us/new-items", "/us/discontinued", "/us/item/classic-luxe-box", "/us/item/discovery-luxe-box", "/us/deals", "/us/what-to-order-first-time"],
+  specialties: ["/us/new-items", "/us/discontinued", "/us/item/luxe-cravings-box", "/us/item/classic-luxe-box", "/us/item/discovery-luxe-box", "/us/deals"],
   crunchwraps: ["/us/highest-calorie", "/us/highest-protein", "/us/vegetarian-guide", "/us/best-value", "/us/most-sodium", "/us/allergen-finder"],
   chalupas: ["/us/menu/chalupas", "/us/new-items", "/us/best-value", "/us/highest-protein", "/us/sauces", "/us/discontinued"],
   nachos: ["/us/highest-calorie", "/us/most-sodium", "/us/vegetarian-guide", "/us/dairy-free", "/us/best-value", "/us/sauces"],
-  bowls: ["/us/keto", "/us/high-protein-low-calorie", "/us/gluten-free", "/us/vegetarian-guide", "/us/low-carb", "/us/lowest-calorie"],
+  bowls: ["/us/keto", "/us/high-protein-low-calorie", "/us/gluten-free", "/us/vegetarian-guide", "/us/low-carb", "/us/nutrition/allergens"],
   breakfast: ["/us/breakfast-guide", "/us/hours", "/us/kids-menu", "/us/under-5-dollars", "/us/lowest-calorie", "/us/rewards"],
   sides: ["/us/sauces", "/us/under-3-dollars", "/us/lowest-calorie", "/us/dairy-free", "/us/gluten-free", "/us/cheapest-by-category"],
   desserts: ["/us/menu/desserts", "/us/highest-calorie", "/us/lowest-calorie", "/us/kids-menu", "/us/nutrition/allergens", "/us/gift-cards"],
-  drinks: ["/us/menu/drinks", "/us/sugar-free-drinks", "/us/sauces", "/us/lowest-calorie", "/us/nutrition", "/us/rewards"],
+  drinks: ["/us/nutrition/allergens", "/us/sugar-free-drinks", "/us/sauces", "/us/lowest-calorie", "/us/nutrition", "/us/rewards"],
   "vegetarian-options": ["/us/vegetarian-guide", "/us/vegan-guide", "/us/vegetarian-vs-vegan", "/us/dairy-free", "/us/gluten-free", "/us/halal"],
-  combos: ["/us/deals", "/us/item/discovery-luxe-box", "/us/item/classic-luxe-box", "/us/meal-deals-under-10-dollars", "/us/catering", "/us/delivery"],
+  combos: ["/us/deals", "/us/item/luxe-cravings-box", "/us/item/classic-luxe-box", "/us/item/discovery-luxe-box", "/us/meal-deals-under-10-dollars", "/us/catering"],
   "value-menu": ["/us/under-3-dollars", "/us/under-5-dollars", "/us/prices-explained", "/us/best-value", "/us/high-protein-under-5-dollars", "/us/cheapest-by-category"],
-  "party-packs": ["/us/menu/party-packs", "/us/item/taco-party-pack", "/us/catering", "/us/family-meal-guide", "/us/meal-deals-under-10-dollars", "/us/delivery"],
+  "party-packs": ["/us/hours", "/us/item/taco-party-pack", "/us/catering", "/us/family-meal-guide", "/us/meal-deals-under-10-dollars", "/us/delivery"],
 };
 
 /** Guides relevant to each UK menu category. */

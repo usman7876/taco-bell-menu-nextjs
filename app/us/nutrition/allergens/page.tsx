@@ -29,24 +29,42 @@ const ALLERGENS = [
 
 export default function AllergenGuidePage() {
   // Per-item allergens, computed from the site's own verified menu data
-  // (lib/data/menu.ts) — nothing typed in by hand. A dish has a verified
-  // allergen list only when it appears in Taco Bell's own nutrition table
-  // (Nutritionix). An empty list means "not verified", never "contains no
-  // allergens": the table does not list combos or party packs at all, and a
-  // few dishes are missing from it, so their allergens are unknown here.
-  const verified = UNIQUE_MENU_ITEMS.filter((i) => i.allergens.length > 0).sort((a, b) =>
-    a.name.localeCompare(b.name),
-  );
-  const unverified = UNIQUE_MENU_ITEMS.filter((i) => i.allergens.length === 0).sort((a, b) =>
-    a.name.localeCompare(b.name),
-  );
-  const allergenCount = (allergen: string) =>
-    verified.filter((i) => i.allergens.includes(allergen)).length;
+  // (lib/data/menu.ts) — nothing typed in by hand. A dish counts as
+  // checked when it appears in Taco Bell's own nutrition table
+  // (Nutritionix, verified 26 November 2026): either with a non-empty
+  // allergen list, or with a nutrition source and an empty list, which
+  // means none of the 11 listed allergens was listed for it in that
+  // table. An empty list with no nutrition source means "not verified":
+  // the November table does not list combos or party packs at all, a
+  // few other dishes are missing from it, and items first seen in the
+  // 1 January 2027 menu check were not in it, so their allergens are
+  // unknown here. "None of the 11 listed" is a statement about that
+  // table only — it is never a claim that a dish is suitable for
+  // someone with an allergy.
+  const verified = UNIQUE_MENU_ITEMS.filter(
+    (i) => i.allergens.length > 0 || i.nutritionSourceUrl,
+  ).sort((a, b) => a.name.localeCompare(b.name));
+  const verifiedNone = verified.filter((i) => i.allergens.length === 0);
+  const unverified = UNIQUE_MENU_ITEMS.filter(
+    (i) => !(i.allergens.length > 0 || i.nutritionSourceUrl),
+  ).sort((a, b) => a.name.localeCompare(b.name));
+  const allergenCounts = ALLERGENS.map((allergen) => ({
+    allergen,
+    count: verified.filter((i) => i.allergens.includes(allergen)).length,
+  })).sort((a, b) => b.count - a.count || a.allergen.localeCompare(b.allergen));
+  const mostCommon = allergenCounts.filter((a) => a.count > 0);
+  const noneListed = allergenCounts.filter((a) => a.count === 0);
 
   const FAQS = [
     {
       question: "Does this site list allergens for each Taco Bell item?",
-      answer: `Yes — for ${verified.length} of the ${UNIQUE_MENU_ITEMS.length} dishes on this site. Their allergen lists come from Taco Bell's own nutrition table (Nutritionix), verified 26 November 2026, and are shown on each item page and in the table below. The remaining ${unverified.length} dishes are not in that table — combos and party packs are not listed in it at all — so their item pages still show allergens as “Not verified”. Whatever the page says, use Taco Bell's own allergen tool before ordering.`,
+      answer: `Yes — ${verified.length} of the ${UNIQUE_MENU_ITEMS.length} dishes on this site were checked against Taco Bell's own nutrition table (Nutritionix), verified 26 November 2026, and their results are shown in the table below. For ${verifiedNone.length} of those checked dishes, none of the 11 listed allergens was listed in that table. The remaining ${unverified.length} dishes were not checked against that table — combos and party packs are not listed in it at all, and items first seen in the 1 January 2027 menu check were not in the November table — so their allergens are shown as “Not verified”. Whatever the page says, use Taco Bell's own allergen tool before ordering.`,
+    },
+    {
+      question: "What are the most common allergens on the Taco Bell menu?",
+      answer: `Among the ${verified.length} dishes checked against Taco Bell's November 2026 nutrition table, the most commonly listed allergens are ${mostCommon
+        .map((a) => `${a.allergen} (${a.count} dishes)`)
+        .join(", ")}. ${noneListed.map((a) => a.allergen).join(", ")} appear in none of the checked lists. These counts cover only the checked dishes — ${unverified.length} dishes, including combos, party packs and the items first seen on 1 January 2027, have no verified allergen list here — and a dish with none of the 11 listed in that table can still carry cross-contact risk, so confirm with the restaurant.`,
     },
     {
       question: "Which allergens does Taco Bell's allergen tool cover?",
@@ -106,22 +124,27 @@ export default function AllergenGuidePage() {
       />
       <h1 className="text-3xl font-extrabold sm:text-4xl">Taco Bell Allergen Information</h1>
       <p className="mt-2 max-w-3xl text-[#6B6259]">
-        Allergen information for the US Taco Bell menu. Per-item allergen lists come from Taco
-        Bell&apos;s own nutrition table (Nutritionix), verified 26 November 2026; {verified.length}{" "}
-        of the {UNIQUE_MENU_ITEMS.length} dishes have a verified list, and the other{" "}
-        {unverified.length} still show allergens as “Not verified” on their pages.
+        Allergen information for the US Taco Bell menu. Per-item allergens come from Taco
+        Bell&apos;s own nutrition table (Nutritionix), verified 26 November 2026:{" "}
+        {verified.length} of the {UNIQUE_MENU_ITEMS.length} dishes were checked against that
+        table ({verifiedNone.length} of them with none of the 11 listed allergens listed for
+        them), and the other {unverified.length} — including items first seen in the 1 January
+        2027 menu check — show allergens as “Not verified”.
       </p>
 
       <section aria-labelledby="why-heading" className="mt-8 rounded-md border border-[#E7DED2] bg-white p-5">
         <h2 id="why-heading" className="text-xl font-extrabold">Which items have verified allergens — and which do not</h2>
         <p className="mt-3 text-sm leading-relaxed text-[#232323]">
           Taco Bell&apos;s allergen information lives in its nutrition table (Nutritionix), linked
-          from tacobell.com. That table lists {verified.length} of the {UNIQUE_MENU_ITEMS.length}{" "}
-          dishes on this site, with a per-item allergen list for each — those item pages now show
-          the allergens instead of “Not verified”, and the full table is below. The table does not
-          list combos or party packs at all, and a few dishes are missing from it, so those item
-          pages still show “Not verified” for allergens. We do not guess allergens for any item —
-          for anything not verified here, use the official tool instead.
+          from tacobell.com. {verified.length} of the {UNIQUE_MENU_ITEMS.length} dishes on this
+          site were checked against that table as verified on 26 November 2026 — most with a
+          per-item allergen list, and {verifiedNone.length} with none of the 11 listed allergens
+          listed for them — and the full table is below. The other {unverified.length} were not
+          checked against it: the November table does not list combos or party packs at all, a
+          few other dishes are missing from it, and items first seen in the 1 January 2027 menu
+          check came after it, so their allergens are “Not verified” here. We do not guess
+          allergens for any item — for anything not verified here, use the official tool
+          instead.
         </p>
         <p className="mt-3 text-sm">
           <a
@@ -187,22 +210,22 @@ export default function AllergenGuidePage() {
         </p>
       </section>
 
-      {/* Per-item allergen table: every dish on the site, one row each, with
-          a Yes / — mark for each of the 11 allergens Taco Bell's tool
-          covers. Dishes with no verified allergen list show "Not verified"
-          instead of marks — an empty list means the dish is not in Taco
-          Bell's nutrition table, not that it is free of allergens. */}
+      {/* Per-item allergen table: every dish on the site, one row each.
+          Checked dishes with allergens listed get a Yes / — mark for
+          each of the 11 allergens; checked dishes with an empty list
+          (nutrition source present) show "None of the 11 listed";
+          unchecked dishes show "Not verified". */}
       <section aria-labelledby="table-heading" className="mt-8 rounded-md border border-[#E7DED2] bg-white p-5">
         <h2 id="table-heading" className="text-xl font-extrabold">
           Allergens by dish — all {UNIQUE_MENU_ITEMS.length} dishes
         </h2>
         <p className="mt-2 text-sm text-[#6B6259]">
-          {verified.length} dishes have a verified allergen list from Taco Bell&apos;s nutrition
-          table; {unverified.length} do not and are marked “Not verified”. Among the verified
-          dishes, the most common allergens are Milk ({allergenCount("Milk")}), Gluten (
-          {allergenCount("Gluten")}), Wheat ({allergenCount("Wheat")}), Eggs (
-          {allergenCount("Eggs")}), Soy ({allergenCount("Soy")}) and MSG ({allergenCount("MSG")}).
-          Fish, Peanuts, Sesame, Shellfish and Tree Nuts appear in none of the verified lists.
+          {verified.length} dishes were checked against Taco Bell&apos;s November 2026 nutrition
+          table — {verifiedNone.length} of them with none of the 11 listed allergens listed —
+          and {unverified.length} were not checked and are marked “Not verified”. Among the
+          checked dishes, the most common allergens are{" "}
+          {mostCommon.map((a) => `${a.allergen} (${a.count})`).join(", ")}.{" "}
+          {noneListed.map((a) => a.allergen).join(", ")} appear in none of the checked lists.
         </p>
         <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Allergens by dish table — scroll sideways to see all allergens">
           <table className="w-full min-w-[900px] border-collapse text-sm">
@@ -225,11 +248,17 @@ export default function AllergenGuidePage() {
                       {item.name}
                     </Link>
                   </td>
-                  {ALLERGENS.map((a) => (
-                    <td key={a} className="px-2 py-2.5 text-center font-semibold">
-                      {item.allergens.includes(a) ? "Yes" : "—"}
+                  {item.allergens.length === 0 ? (
+                    <td colSpan={ALLERGENS.length} className="px-2 py-2.5 text-center font-semibold">
+                      None of the 11 listed
                     </td>
-                  ))}
+                  ) : (
+                    ALLERGENS.map((a) => (
+                      <td key={a} className="px-2 py-2.5 text-center font-semibold">
+                        {item.allergens.includes(a) ? "Yes" : "—"}
+                      </td>
+                    ))
+                  )}
                 </tr>
               ))}
               {unverified.map((item) => (
@@ -250,8 +279,12 @@ export default function AllergenGuidePage() {
         <p className="mt-3 text-xs text-[#6B6259]">
           “Yes” means the allergen is listed for that dish in Taco Bell&apos;s nutrition table
           (Nutritionix), verified 26 November 2026. “—” means it is not listed for that dish.
-          “Not verified” means the dish is not in that table, so its allergens are unknown here —
-          it does not mean the dish is free of allergens. Always confirm with the restaurant.
+          “None of the 11 listed” means the dish was checked against that table and none of the
+          11 allergens was listed for it — a statement about that November table only, not a
+          promise about ingredients today or kitchen cross-contact. “Not verified” means the
+          dish was not checked against that table — combos, party packs, and items first seen
+          in the 1 January 2027 menu check among them — so its allergens are unknown here.
+          Always confirm with the restaurant.
         </p>
       </section>
 

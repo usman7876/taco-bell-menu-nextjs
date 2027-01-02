@@ -36,7 +36,11 @@ export async function generateMetadata(): Promise<Metadata> {
 const CHECKED = "December 13, 2026";
 
 export default function GiftCardsPage() {
-  const priced = UNIQUE_MENU_ITEMS.filter((i) => i.priceMax != null);
+  // Current menu only: dishes not listed in the 1 January 2027 check are
+  // not something a gift card can buy today, so they are excluded.
+  const priced = UNIQUE_MENU_ITEMS.filter(
+    (i) => i.priceMax != null && i.onOfficialMenu !== false,
+  );
   const under = (amount: number) =>
     priced.filter((i) => (i.priceMax ?? Infinity) <= amount).length;
 
@@ -163,10 +167,11 @@ export default function GiftCardsPage() {
           processing and shipping fees on faster options; buying in a restaurant avoids those.
         </p>
         <p className="mt-3 text-sm leading-relaxed text-[#232323]">
-          One dated offer was running when this page was checked: from 1 to 14 December 2026,
+          One dated offer ran in December 2026 and has now ended: from 1 to 14 December 2026,
           eligible eGift cards of $50 or more bought at tacobell.com/gift-cards were 20% off,
-          up to $100 off per order, per Taco Bell&apos;s official promotion terms. Offers like
-          this come and go — the gift-card page itself is the authority on what is running now.
+          up to $100 off per order, per Taco Bell&apos;s official promotion terms. That
+          promotion is over, so do not expect the discount at checkout — the gift-card page
+          itself is the authority on what, if anything, is running now.
         </p>
       </section>
 
@@ -227,7 +232,8 @@ export default function GiftCardsPage() {
         <h2 id="value-heading" className="text-xl font-extrabold">What a gift card buys</h2>
         <p className="mt-3 text-sm leading-relaxed text-[#232323]">
           Against this site&apos;s verified reference prices (which vary by location),{" "}
-          {under(10)} of the {priced.length} priced dishes cost $10 or less even at the top of
+          {under(10)} of the {priced.length} priced dishes on the current official menu cost
+          $10 or less even at the top of
           their price range, {under(15)} cost $15 or less, and {under(25)} cost $25 or less.
           In practice a $10 eGift card covers most single items and several combos; $25 covers
           two people ordering from the value end of the menu. The{" "}

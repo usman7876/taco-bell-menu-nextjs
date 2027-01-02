@@ -8,8 +8,11 @@ import { ReviewedBy } from "@/components/AuthorBox";
 import RelatedGuides from "@/components/RelatedGuides";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const description =
-    "Taco Bell catering explained honestly: no single national catering menu. The 12 party packs and group meals with reference prices and per-taco costs.";
+  // Factual correction only (title unchanged): the pack count is computed
+  // from the menu data — 13 packs since the Veggie Meal for 2 appeared in
+  // the 1 January 2027 check.
+  const packCount = UNIQUE_MENU_ITEMS.filter((i) => i.category === "party-packs").length;
+  const description = `Taco Bell catering explained honestly: no single national catering menu. The ${packCount} party packs and group meals with reference prices and per-taco costs.`;
   return pageMetadata({
     title: "Taco Bell Catering for Groups — No National Menu",
     description,
@@ -44,6 +47,11 @@ export default function CateringPage() {
   );
   const twelvePacks = packs.filter((p) => tacoCount(p) === 12);
   const cheapestPack = packs[0];
+  const drinksPack = packs.find((p) => p.slug === "drinks-party-pack");
+  // Cheapest food packs: everything except the drinks-only pack, ties kept.
+  const foodPacks = packs.filter((p) => p.slug !== "drinks-party-pack");
+  const cheapestFoodPrice = Math.min(...foodPacks.map((p) => p.priceMin ?? Infinity));
+  const cheapestFoodPacks = foodPacks.filter((p) => p.priceMin === cheapestFoodPrice);
   const priciestPack = [...packs].sort((a, b) => (b.priceMax ?? 0) - (a.priceMax ?? 0))[0];
   const tacoPack = packs.find((p) => p.slug === "taco-party-pack");
 
@@ -51,24 +59,26 @@ export default function CateringPage() {
     {
       question: "Does Taco Bell do catering?",
       answer:
-        "There is no single national Taco Bell catering menu or catering price list in the official listings this site checked (tacobell.com, 20 and 26 November 2026). What the official menu does list is party packs and group meals — 12 of them, from the Meal for 2 to 12-taco party packs — sold at participating locations. Anything beyond that, such as a large office order, is arranged with the individual restaurant, and because restaurants are franchised, what one location will do and charge is not a national rule. This page does not invent catering prices.",
+        `There is no single national Taco Bell catering menu or catering price list in the official listings this site checked (tacobell.com, 20 and 26 November 2026 and 1 January 2027). What the official menu does list is party packs and group meals — ${packs.length} of them, from the Meal for 2 to 12-taco party packs — sold at participating locations. Anything beyond that, such as a large office order, is arranged with the individual restaurant, and because restaurants are franchised, what one location will do and charge is not a national rule. This page does not invent catering prices.`,
     },
     {
       question: "How much is a Taco Party Pack?",
       answer: tacoPack
-        ? `The Taco Party Pack — 12 Crunchy Tacos — has a reference price range of ${priceRangeLabel(tacoPack)}, which works out to $${((tacoPack.priceMin ?? 0) / 12).toFixed(2)}–$${((tacoPack.priceMax ?? 0) / 12).toFixed(2)} per taco. Prices vary by location. Taco Bell says a 12-pack feeds roughly four to six people.`
+        ? `The Taco Party Pack — 12 Crunchy Tacos — has a reference price of ${priceRangeLabel(tacoPack)} (checked 1 January 2027), which works out to $${((tacoPack.priceMin ?? 0) / 12).toFixed(2)} per taco. Prices vary by location. Taco Bell says a 12-pack feeds roughly four to six people.`
         : "The Taco Party Pack price is not verified.",
     },
     {
       question: "What is the cheapest way to feed a group at Taco Bell?",
       answer: cheapestPack
-        ? `By listed reference price, the ${cheapestPack.name} at ${priceRangeLabel(cheapestPack)} is the cheapest group item — but it is drinks only. The cheapest food pack is the Meal for 2, and the Taco and Burrito Cravings Pack (4 Crunchy Tacos and 4 Beefy 5-Layer Burritos) is the smallest mixed pack, built for two to four people. For a bigger group, compare the per-taco cost in the table: the 12-packs work out cheapest per taco.`
+        ? `By listed reference price, the ${cheapestPack.name} at ${priceRangeLabel(cheapestPack)} is the cheapest group item — but it is drinks only. The cheapest food packs are tied: ${cheapestFoodPacks
+            .map((p) => `the ${p.name}`)
+            .join(" and ")} at $${cheapestFoodPrice.toFixed(2)} each (reference prices checked 1 January 2027, varying by location). The Taco and Burrito Cravings Pack (4 Crunchy Tacos and 4 Beefy 5-Layer Burritos) is the smallest mixed pack, built for two to four people. For a bigger group, compare the per-taco cost in the table: the 12-packs work out cheapest per taco.`
         : "No party pack price is verified.",
     },
     {
       question: "How many people does a Taco Bell party pack feed?",
       answer:
-        "Only some packs state servings in the data this site holds. Taco Bell says a 12-taco pack feeds roughly four to six people. The Meal for 2 serves 2 and the Meal for 4 serves 4, as their names say, and the Taco and Burrito Cravings Pack is built for two to four people. For the other packs, servings are not verified here — the honest way to plan is by tacos per person: a 12-pack is 2 tacos each for six people or 3 each for four.",
+        "Only some packs state servings in the data this site holds. Taco Bell says a 12-taco pack feeds roughly four to six people. The Meal for 2 and the Veggie Meal for 2 each serve 2, and the Meal for 4 serves 4, as their names say, and the Taco and Burrito Cravings Pack is built for two to four people. For the other packs, servings are not verified here — the honest way to plan is by tacos per person: a 12-pack is 2 tacos each for six people or 3 each for four.",
     },
     {
       question: "Can I order Taco Bell catering online?",
@@ -114,7 +124,8 @@ export default function CateringPage() {
         <p className="mt-3 text-sm leading-relaxed text-[#232323]">
           Searches for &ldquo;Taco Bell catering menu&rdquo; and &ldquo;catering prices&rdquo;
           mostly land on pages that invent a catering menu. The official menu this site verified
-          (tacobell.com, 20 and 26 November 2026) lists party packs and group meals as regular
+          (tacobell.com, 20 and 26 November 2026, and again on 1 January 2027) lists party packs
+          and group meals as regular
           menu items — there is no separate catering section, no catering price list, and no
           per-person catering rate to quote. Taco Bell restaurants are franchised, so a large
           order beyond these packs is a conversation with the individual restaurant: what they
@@ -182,9 +193,9 @@ export default function CateringPage() {
         <p className="mt-3 text-xs text-[#6B6259]">
           * Per-taco cost is worked out here by dividing the pack&apos;s reference price range
           by the number of tacos in its listed contents. It is arithmetic for comparison, not a
-          price Taco Bell publishes. Meal for 2, Meal for 4, the Taco and Burrito Cravings Pack
-          and the Drinks Party Pack are not all-taco packs, so no per-taco figure is shown for
-          them. Full category:{" "}
+          price Taco Bell publishes. Meal for 2, Veggie Meal for 2, Meal for 4, the Taco and
+          Burrito Cravings Pack and the Drinks Party Pack are not all-taco packs, so no per-taco
+          figure is shown for them. Full category:{" "}
           <Link href="/us/menu/party-packs" className="font-semibold text-[#5E2B97] hover:underline">
             party packs menu
           </Link>
@@ -197,8 +208,9 @@ export default function CateringPage() {
         <ol className="mt-3 list-decimal space-y-2 pl-6 text-sm leading-relaxed text-[#232323]">
           <li>
             <strong>Count tacos, not people.</strong> Servings are only stated for a few packs:
-            Taco Bell says a 12-pack feeds roughly four to six people, the Meal for 2 serves 2,
-            the Meal for 4 serves 4, and the Taco and Burrito Cravings Pack is built for two to
+            Taco Bell says a 12-pack feeds roughly four to six people, the Meal for 2 and Veggie
+            Meal for 2 each serve 2, the Meal for 4 serves 4, and the Taco and Burrito Cravings
+            Pack is built for two to
             four. For everything else, plan by tacos per person — 2 each is a snack-sized
             portion, 3 each is a meal for most people. That last part is guidance, not a Taco
             Bell serving claim.
@@ -210,7 +222,8 @@ export default function CateringPage() {
           </li>
           <li>
             <strong>Add drinks separately.</strong> The Drinks Party Pack is 4 medium fountain
-            drinks at a $4.39 reference price; its calories run 0–1,120 depending on the drinks
+            drinks at a {drinksPack ? priceRangeLabel(drinksPack) : "Not verified"} reference
+            price (checked 1 January 2027); its calories run 0–1,120 depending on the drinks
             chosen, so sugar-free choices keep a group order light. See the{" "}
             <Link href="/us/menu/drinks" className="font-semibold text-[#5E2B97] hover:underline">
               drinks menu
@@ -230,7 +243,11 @@ export default function CateringPage() {
             <strong>For anything bigger, ask the restaurant.</strong> Multiple packs are just
             menu items, but a very large order needs notice. Call the location, confirm the
             price there — reference prices here vary by location — and ask how far ahead they
-            want the order.
+            want the order. If the packs are coming to you instead, the{" "}
+            <Link href="/us/delivery" className="font-semibold text-[#5E2B97] hover:underline">
+              delivery guide
+            </Link>{" "}
+            explains app and partner delivery, and why fees vary by location.
           </li>
         </ol>
       </section>

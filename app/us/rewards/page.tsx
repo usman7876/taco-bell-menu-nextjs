@@ -30,14 +30,16 @@ export async function generateMetadata(): Promise<Metadata> {
  * Rewards explainer — informational only. Every programme fact comes from
  * Taco Bell's official rewards page (tacobell.com/rewards) and its
  * official Rewards FAQ, both read 13 Dec 2026. Reward-item prices are
- * computed from this site's verified menu data; two Fire-tier options
- * (Chicken Enchilada Burrito, Double Stacked Taco) and the Medium
- * Fountain Drink are not in that data, so their value is Not verified.
+ * computed from this site's verified menu data, checked 1 Jan 2027;
+ * the Double Stacked Taco and the Medium Fountain Drink are not in
+ * that data, so their value is Not verified. The Chicken Enchilada
+ * Burrito entered the data in the 1 Jan 2027 check ($3.00, 370 cal).
  * No account features here: joining and redeeming happen in Taco Bell's
  * own app and website.
  */
 
 const CHECKED = "December 13, 2026";
+const PRICES_CHECKED = "January 1, 2027";
 
 // Reward options as listed in Taco Bell's official Rewards FAQ for a
 // 250-point reward. slug = this site's dish page, where the dish is in
@@ -60,7 +62,7 @@ const FIRE_EXTRA_REWARDS: Array<{ name: string; slug?: string }> = [
   { name: "Seasoned Beef Chalupa Supreme", slug: "chalupa-supreme" },
   { name: "Nacho Cheese Doritos Locos Tacos", slug: "nacho-cheese-doritos-locos-tacos" },
   { name: "Cheesy Gordita Crunch", slug: "cheesy-gordita-crunch" },
-  { name: "Chicken Enchilada Burrito" },
+  { name: "Chicken Enchilada Burrito", slug: "chicken-enchilada-burrito" },
   { name: "3-Cheese Chicken Flatbread Melt", slug: "3-cheese-chicken-flatbread-melt" },
   { name: "Double Stacked Taco" },
   { name: "Breakfast Quesadilla (Sausage)", slug: "breakfast-quesadilla-sausage" },
@@ -84,6 +86,15 @@ export default function RewardsPage() {
   const fireRows = rewardRows([...FIRE_EXTRA_REWARDS, ...HOT_REWARDS]);
   const bestHot = hotRows.find((r) => r.value != null);
   const bestFire = fireRows.find((r) => r.value != null);
+  // Ties are real in the current data (two Hot items at $2.99, two Fire!
+  // items at $6.49), so best value is reported as a tied set, computed.
+  const bestHotTied =
+    bestHot?.value != null ? hotRows.filter((r) => r.value === bestHot.value) : [];
+  const bestFireTied =
+    bestFire?.value != null ? fireRows.filter((r) => r.value === bestFire.value) : [];
+  const chickenEnchilada = UNIQUE_MENU_ITEMS.find(
+    (i) => i.slug === "chicken-enchilada-burrito",
+  );
   // 250 points at 10 points per dollar = $25 of qualifying spend.
   const hotSpend = 250 / 10;
   const fireSpend = 250 / 11;
@@ -117,6 +128,17 @@ export default function RewardsPage() {
       question: "Can I earn points on delivery orders?",
       answer:
         "Yes on qualifying delivery orders placed through the Taco Bell app. Orders placed through a delivery partner's app — DoorDash, Uber Eats, Postmates or Grubhub are the examples Taco Bell gives — do not earn points.",
+    },
+    {
+      question: "Which Taco Bell reward is the best value for 250 points?",
+      answer:
+        bestHot?.value != null && bestFire?.value != null
+          ? `On reference prices checked ${PRICES_CHECKED}, the best-value verified Hot rewards are tied: ${bestHotTied
+              .map((r) => `the ${r.name}`)
+              .join(" and ")} at $${bestHot.value.toFixed(2)} each. On Fire!, the best-value verified rewards are also tied: ${bestFireTied
+              .map((r) => `the ${r.name}`)
+              .join(" and ")} at $${bestFire.value.toFixed(2)} each. The Medium Fountain Drink (Hot) and Double Stacked Taco (Fire!) have no verified price in this site's data, so they are not ranked. Prices vary by location.`
+          : "Reward prices are not verified yet, so no best-value ranking is claimed.",
     },
     {
       question: "How do I join Taco Bell Rewards?",
@@ -196,7 +218,8 @@ export default function RewardsPage() {
         not saved.
       </p>
       <p className="mt-2 text-sm text-[#6B6259]">
-        Programme details checked: {CHECKED} · Sources: Taco Bell&apos;s official rewards page
+        Programme details checked: {CHECKED} · Reward-item reference prices checked:{" "}
+        {PRICES_CHECKED} · Sources: Taco Bell&apos;s official rewards page
         (tacobell.com/rewards) and official Rewards FAQ
       </p>
 
@@ -274,7 +297,10 @@ export default function RewardsPage() {
           </li>
         </ol>
         <p className="mt-3 text-sm leading-relaxed text-[#232323]">
-          Points are not earned on merchandise, alcohol, charity donations, gift card
+          Points are not earned on merchandise, alcohol, charity donations,{" "}
+          <Link href="/us/gift-cards" className="font-semibold text-[#5E2B97] hover:underline">
+            gift card
+          </Link>{" "}
           purchases, taxes or fees, and delivery orders only earn when placed through the Taco
           Bell app — not through DoorDash, Uber Eats, Postmates or Grubhub. Challenges in the
           app can add bonus points for orders that meet their requirements.
@@ -287,10 +313,10 @@ export default function RewardsPage() {
         </h2>
         <p className="mt-2 text-sm text-[#6B6259]">
           Every reward costs the same 250 points, so the best value is the most expensive item
-          your tier allows. Prices below are this site&apos;s verified reference prices (they
-          vary by location), ranked highest first.
+          your tier allows. Prices below are this site&apos;s verified reference prices, checked{" "}
+          {PRICES_CHECKED} (they vary by location), ranked highest first.
           {bestHot?.value != null
-            ? ` On Hot, the ${bestHot.name} returns the most: about $${bestHot.value.toFixed(2)} of food for $${hotSpend} of qualifying spend.`
+            ? ` On Hot, ${bestHotTied.map((r) => `the ${r.name}`).join(" and ")} tie for the most: about $${bestHot.value.toFixed(2)} of food for $${hotSpend} of qualifying spend. The Medium Fountain Drink has no verified price here, so it is not ranked.`
             : ""}
         </p>
         {rewardTable(hotRows, "Hot tier reward items ranked by reference price")}
@@ -301,13 +327,16 @@ export default function RewardsPage() {
           What 250 points buys on Fire! tier
         </h2>
         <p className="mt-2 text-sm text-[#6B6259]">
-          Fire! keeps the whole Hot list and adds nine extra options.
+          Fire! keeps the whole Hot list and adds nine extra options. Prices are reference
+          prices checked {PRICES_CHECKED}.
           {bestFire?.value != null
-            ? ` The most valuable verified option is the ${bestFire.name} at about $${bestFire.value.toFixed(2)} reference price.`
+            ? ` The most valuable verified options tie: ${bestFireTied.map((r) => `the ${r.name}`).join(" and ")} at about $${bestFire.value.toFixed(2)} each.`
             : ""}{" "}
-          Two Fire! options — the Chicken Enchilada Burrito and Double Stacked Taco — are not
-          in this site&apos;s verified menu data, so their value is shown as Not verified
-          rather than estimated.
+          {chickenEnchilada
+            ? `The Chicken Enchilada Burrito is now in this site's verified menu data — ${priceRangeLabel(chickenEnchilada)} and ${chickenEnchilada.calories} calories, checked ${PRICES_CHECKED} — so it is ranked in the table. `
+            : ""}
+          Only one Fire! option, the Double Stacked Taco, is not in this site&apos;s verified
+          menu data, so its value is shown as Not verified rather than estimated.
         </p>
         {rewardTable(fireRows, "Fire tier reward items ranked by reference price")}
       </section>
@@ -316,7 +345,7 @@ export default function RewardsPage() {
         <h2 id="worth-heading" className="text-xl font-extrabold">Is it worth joining?</h2>
         <p className="mt-3 text-sm leading-relaxed text-[#232323]">
           The maths is simple enough to judge for yourself. A reward every ${hotSpend} of
-          qualifying spend, redeemed for the most valuable Hot item
+          qualifying spend, redeemed for one of the most valuable verified Hot items
           {bestHot?.value != null ? ` (about $${bestHot.value.toFixed(2)})` : ""}, returns
           roughly {bestHot?.value != null ? `${((bestHot.value / hotSpend) * 100).toFixed(0)}%` : "a few percent"}{" "}
           of what you spent — before counting Tuesday Drops and other member offers, which
@@ -364,7 +393,8 @@ export default function RewardsPage() {
         This is an independent reference guide, not affiliated with Taco Bell. Programme
         details are from Taco Bell&apos;s official rewards page and Rewards FAQ as read on{" "}
         {CHECKED}; Taco Bell can change the programme, and its own pages and terms are the
-        authority. Reward-item prices are reference prices that vary by location.
+        authority. Reward-item prices are reference prices checked {PRICES_CHECKED} and vary
+        by location.
       </p>
 
       <RelatedGuides current="/us/rewards" />

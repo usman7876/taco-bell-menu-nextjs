@@ -69,7 +69,7 @@ const APPEARED_NOV = [
 const APPEARED_JAN = [
   { slug: "three-soft-tacos-supreme-combo", note: "Three Soft Tacos Supreme as a combo. First seen in the 1 January 2027 check." },
   { slug: "chalupa-supreme-combo", note: "A Chalupa Supreme combo. First seen in the 1 January 2027 check." },
-  { slug: "luxe-cravings-box", note: "The current Luxe box, replacing the Discovery and Supreme Luxe Boxes. First seen in the 1 January 2027 check." },
+  { slug: "luxe-cravings-box", note: "The current Luxe box, first seen in the 1 January 2027 check, in which the Discovery and Supreme Luxe Boxes were no longer listed." },
   { slug: "chicken-enchilada-burrito", note: "A $3.00 chicken burrito, also on the Luxe Value Menu. First seen in the 1 January 2027 check." },
   { slug: "quesarito", note: "The returning Quesarito. First seen in the 1 January 2027 check." },
   { slug: "ghost-pepper-quesarito", note: "A ghost-pepper Quesarito variant. First seen in the 1 January 2027 check." },
@@ -114,6 +114,11 @@ export default function NewItemsPage() {
       question: "Did anything leave the menu recently?",
       answer:
         "Yes. Twenty-one listings left between 1 December 2026 and 1 January 2027, including the Discovery and Supreme Luxe Boxes, Fritos Flamin' Hot and the Naked Chicken Chalupa. The discontinued items page has the full evidence table; no discontinuation announcement is claimed for any of them.",
+    },
+    {
+      question: "What replaced the Discovery Luxe Box?",
+      answer:
+        "In the listings this site checked, the Discovery Luxe Box and Supreme Luxe Box were listed on 1 December 2026 and absent on 1 January 2027, when the Luxe Cravings Box ($10.99 reference price) was first seen and the Build Your Own Luxe Cravings Box ($8.99) was also listed. No announcement calling either box the official replacement could be verified, so this page reports the menu presence only: those are the boxes listed instead.",
     },
     {
       question: "Why do some items appear to come and go?",
@@ -234,10 +239,13 @@ export default function NewItemsPage() {
       </section>
 
       <section aria-labelledby="left-heading" className="mt-8 rounded-md border border-[#E7DED2] bg-white p-5">
-        <h2 id="left-heading" className="text-xl font-extrabold">What left in the same window</h2>
+        <h2 id="left-heading" className="text-xl font-extrabold">
+          Examples of what left between checks
+        </h2>
         <p className="mt-2 text-sm text-[#6B6259]">
-          New items are only half the picture. These were listed in one check and absent
-          from the next; the{" "}
+          New items are only half the picture. The four examples below — not the full list —
+          were each listed in one check and absent from a later one, in the windows shown;
+          the{" "}
           <Link href="/us/discontinued" className="font-semibold text-[#5E2B97] hover:underline">
             discontinued items page
           </Link>{" "}

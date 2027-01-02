@@ -283,8 +283,8 @@ export function bestOfEntries(): BestOfEntry[] {
       key: "best-for-groups",
       title: "Best for groups",
       blurb: `${names} ${tied.length > 1 ? "tie" : "leads"} at $${cheapest.toFixed(2)} per taco — each pack holds ${tied[0].itemsPerPack} tacos for a midpoint reference price of $${tied[0].price.toFixed(2)}. Priced per item from the packs' listed contents; the drinks-only pack is left out.`,
-      guideHref: "/us/deals#party-packs",
-      guideLabel: "Party Packs on the deals page",
+      guideHref: "/us/menu/party-packs",
+      guideLabel: "Party packs menu",
       items: tied.map((g) => g.item),
     });
   }

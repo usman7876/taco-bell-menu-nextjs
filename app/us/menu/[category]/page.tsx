@@ -109,6 +109,66 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   });
 }
 
+
+type CategoryItem = ReturnType<typeof getItemsByCategory>[number];
+
+/**
+ * One item's verified calorie span: its single figure, or the low–high
+ * span parsed from its calorieRange ("170 cal per taco",
+ * "860–1,420 cal", "150–190 cal depending on size"). Ranges that start
+ * "Not verified" carry no figure and return null. The per-taco /
+ * per-item unit is kept so party packs are never shown as a bare
+ * whole-pack range.
+ */
+function calorieEntry(item: CategoryItem): { low: number; high: number; unit: string } | null {
+  if (item.calories != null) return { low: item.calories, high: item.calories, unit: "" };
+  if (!item.calorieRange || item.calorieRange.startsWith("Not verified")) return null;
+  const numbers = (item.calorieRange.match(/[\d,]+(?:\.\d+)?/g) ?? [])
+    .map((n) => Number(n.replace(/,/g, "")))
+    .filter((n) => Number.isFinite(n));
+  if (numbers.length === 0) return null;
+  const unit = /per taco/i.test(item.calorieRange)
+    ? "per taco"
+    : /per item/i.test(item.calorieRange)
+      ? "per item"
+      : "";
+  return { low: Math.min(...numbers), high: Math.max(...numbers), unit };
+}
+
+const fmtCal = (n: number) => n.toLocaleString("en-US");
+
+/**
+ * Fact-box calorie range across a category, using calorieRange where an
+ * item has no single figure — combos, boxes and party packs publish a
+ * range, so the box must not say "Not verified" for them. Party packs
+ * list calories per taco / per item, so those units are shown as
+ * separate spans instead of one misleading whole-pack number.
+ */
+function categoryCalorieRange(items: CategoryItem[]): string {
+  const entries = items
+    .map(calorieEntry)
+    .filter((e): e is NonNullable<typeof e> => e !== null);
+  if (entries.length === 0) return "Not verified";
+  const span = (list: typeof entries) =>
+    `${fmtCal(Math.min(...list.map((e) => e.low)))} – ${fmtCal(Math.max(...list.map((e) => e.high)))} cal`;
+  const plain = entries.filter((e) => e.unit === "");
+  if (plain.length > 0) return span(entries);
+  const parts: string[] = [];
+  for (const unit of ["per taco", "per item"]) {
+    const list = entries.filter((e) => e.unit === unit);
+    if (list.length > 0) parts.push(`${span(list)} ${unit}`);
+  }
+  return parts.join("; ");
+}
+
+/** Total pieces in a pack's listed contents ("12 Crunchy Taco", "6 + 6"). */
+function contentsCount(item: CategoryItem): number {
+  return (item.contents ?? []).reduce((sum, c) => {
+    const m = c.match(/^(\d+)\b/);
+    return sum + (m ? Number(m[1]) : 1);
+  }, 0);
+}
+
 export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
   const { category } = await params;
   const cat = CATEGORIES.find((c) => c.slug === category);
@@ -121,10 +181,50 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
     prices.length > 0
       ? `$${Math.min(...prices).toFixed(2)} – $${Math.max(...items.map((i) => i.priceMax ?? i.priceMin ?? 0)).toFixed(2)}`
       : "Not verified";
-  const cals = items.map((i) => i.calories).filter((c): c is number => c != null);
-  const calorieRange =
-    cals.length > 0 ? `${Math.min(...cals)} – ${Math.max(...cals)} cal` : "Not verified";
-  const faqs = cat.faqs ?? [];
+  const calorieRange = categoryCalorieRange(items);
+  // Current vs reference split (1 January 2027 official-menu check):
+  // items flagged onOfficialMenu=false were not listed that day and are
+  // kept for reference, so counts and "cheapest" claims must say which
+  // set they describe instead of mixing the two.
+  const currentItems = items.filter((i) => i.onOfficialMenu !== false);
+  const referenceItems = items.filter((i) => i.onOfficialMenu === false);
+  const cheapestCurrent = [...currentItems]
+    .filter((i) => i.priceMin != null)
+    .sort((a, b) => (a.priceMin ?? Infinity) - (b.priceMin ?? Infinity))[0];
+  const cheapestListed = [...items]
+    .filter((i) => i.priceMin != null)
+    .sort((a, b) => (a.priceMin ?? Infinity) - (b.priceMin ?? Infinity))[0];
+  // Party-pack FAQs computed from the packs' own verified prices and
+  // contents (merged into the same array the FAQ schema and the visible
+  // FAQ section both render, so they can never disagree).
+  const partyFaqs: { question: string; answer: string }[] = [];
+  if (cat.slug === "party-packs") {
+    const twelveTacoPacks = items
+      .filter((i) => contentsCount(i) === 12 && i.priceMin != null)
+      .map((i) => ({ item: i, perTaco: (i.priceMin ?? 0) / 12 }))
+      .sort((a, b) => a.perTaco - b.perTaco);
+    if (twelveTacoPacks.length > 0) {
+      const best = twelveTacoPacks[0].perTaco;
+      const tied = twelveTacoPacks.filter((t) => Math.abs(t.perTaco - best) < 0.005);
+      partyFaqs.push({
+        question: "What is the cheapest Taco Bell party pack per taco?",
+        answer: `The ${tied.map((t) => t.item.name).join(" and the ")} ${tied.length > 1 ? "tie" : "is cheapest"} at $${tied[0].item.priceMin?.toFixed(2)} for 12 tacos, which is $${best.toFixed(2)} per taco ($${tied[0].item.priceMin?.toFixed(2)} divided by 12). Prices are reference prices checked 1 January 2027 and vary by location.`,
+      });
+    }
+    partyFaqs.push({
+      question: "How many people does a Taco Bell 12-taco party pack feed?",
+      answer:
+        "By taco count alone, a 12-taco pack gives three tacos each for four people or two each for six people, so it suits a group of four to six depending on appetite. The Meal for 2 and Meal for 4 on this page are the packs named for two and four people.",
+    });
+    const veggieMeal = items.find((i) => i.slug === "veggie-meal-for-2");
+    if (veggieMeal) {
+      partyFaqs.push({
+        question: "Is there a vegetarian Taco Bell party pack or meal for two?",
+        answer: `Yes — the Veggie Meal for 2 is listed as vegetarian at $${veggieMeal.priceMin?.toFixed(2)}, with ${veggieMeal.calorieRange ?? "calories not verified"}. Its contents are not verified in our data yet, so confirm what is inside at your restaurant before ordering. No 12-taco party pack on this page is listed as vegetarian. Prices vary by location.`,
+      });
+    }
+  }
+  const faqs = [...(cat.faqs ?? []), ...partyFaqs];
   // The most recently verified item in this category: its own official
   // source link is shown in the Sources & verification section below, so
   // the category page carries a real source link with a date — the same
@@ -181,7 +281,23 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
       />
       <h1 className="text-3xl font-extrabold sm:text-4xl">{cat.name.endsWith("Menu") ? `Taco Bell ${cat.name}` : `Taco Bell ${cat.name} Menu`}</h1>
       <p className="mt-2 max-w-3xl text-[#6B6259]">{cat.shortDescription}</p>
-      {cat.intro ? (
+      {cat.slug === "drinks" && cheapestCurrent ? (
+        <p className="mt-2 max-w-3xl text-[#6B6259]">
+          The Taco Bell drinks menu lists {items.length} drinks here, but they are not all on
+          sale today: {currentItems.length} were on the official menu when checked on 1 January
+          2027, and {referenceItems.length} were not listed that day and are kept for reference
+          ({referenceItems.map((i) => i.name).join(", ")}). The cheapest drink on the current
+          menu is the {cheapestCurrent.name} at ${cheapestCurrent.priceMin?.toFixed(2)}
+          {cheapestListed && cheapestListed.onOfficialMenu === false
+            ? ` — the $${cheapestListed.priceMin?.toFixed(2)} ${cheapestListed.name} sometimes quoted as the cheapest is one of the reference items, not a current price`
+            : ""}
+          . Listed calories run {calorieRange} depending on size, and the range includes MTN DEW
+          Baja Blast in regular, zero-sugar and Freeze versions, horchata and Agua Refrescas,
+          energy drinks and hot and iced coffee. Prices are reference prices checked 1 January
+          2027 and vary by location; fountain-drink calories are the medium serving unless the
+          item page says otherwise.
+        </p>
+      ) : cat.intro ? (
         <p className="mt-2 max-w-3xl text-[#6B6259]">{cat.intro}</p>
       ) : null}
       <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-2 rounded-md border border-[#E7DED2] bg-white p-4 text-sm">
@@ -201,6 +317,26 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           <dt className="font-semibold text-[#6B6259]">Last verified</dt>
           <dd className="font-bold">{updated ? formatDate(updated) : "Not verified"}</dd>
         </div>
+        {cat.slug === "drinks" ? (
+          <>
+            <div>
+              <dt className="font-semibold text-[#6B6259]">On the current menu (1 Jan 2027 check)</dt>
+              <dd className="font-bold">{currentItems.length} of {items.length}</dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-[#6B6259]">Kept for reference (not listed 1 Jan 2027)</dt>
+              <dd className="font-bold">{referenceItems.length}</dd>
+            </div>
+            {cheapestCurrent ? (
+              <div>
+                <dt className="font-semibold text-[#6B6259]">Cheapest current drink</dt>
+                <dd className="font-bold">
+                  {cheapestCurrent.name} — ${cheapestCurrent.priceMin?.toFixed(2)}
+                </dd>
+              </div>
+            ) : null}
+          </>
+        ) : null}
       </dl>
       <p className="mt-3 text-xs text-[#6B6259]">
         Prices are reference price ranges and vary by location.

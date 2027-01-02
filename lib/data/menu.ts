@@ -1903,6 +1903,11 @@ export const MENU_ITEMS: MenuItem[] = [
     availability: 'Limited time at participating US locations; contents rotate', isLimitedTime: true, isNew: false,
     onOfficialMenu: false,
     sourceUrl: 'https://www.tacobell.com/food/deals-and-combos/discovery-luxe-box', sourceType: 'official', verificationDate: '2027-01-01', lastUpdated: '2027-01-01',
+    extraFaqs: [
+      { question: 'Is the Discovery Luxe Box still available?', answer: 'No. The Discovery Luxe Box was not on the official menu when checked on 1 January 2027. The boxes listed instead are the Luxe Cravings Box at $10.99 and the Build Your Own Luxe Cravings Box at $8.99, checked 1 January 2027; prices vary by location.' },
+      { question: 'What was in the Discovery Luxe Box?', answer: 'It was built around a rotating new item, plus a Nacho Cheese Doritos Locos Taco, a Crunchy Taco, Cinnamon Twists and a medium fountain drink. Because the rotating item changed, the exact contents depended on when it was ordered.' },
+      { question: 'How many calories were in the Discovery Luxe Box?', answer: 'The Discovery Luxe Box was listed at 1,430 to 1,710 calories for the whole box, depending on the rotating item and the drink chosen. It was not on the official menu when checked on 1 January 2027 and is kept here for reference.' },
+    ],
   },
   {
     id: 'build-your-own-luxe-cravings-box', name: 'Build Your Own Luxe Cravings Box', slug: 'build-your-own-luxe-cravings-box', category: 'combos',

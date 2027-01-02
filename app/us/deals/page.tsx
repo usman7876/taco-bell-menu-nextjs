@@ -17,29 +17,6 @@ export const metadata: Metadata = pageMetadata({
   keywords: ["Taco Bell deals", "Taco Bell value menu", "Taco Bell dollar menu", "Taco Bell combos"],
 });
 
-const FAQS = [
-  {
-    question: "What is the cheapest way to eat at Taco Bell?",
-    answer:
-      "Start with the Luxe Value Menu — every side costs under $3.00 on midpoint reference prices — and build a full meal for under $5: the cheapest taco, side and drink combination is worked out with its arithmetic in the money-saving tips above.",
-  },
-  {
-    question: "Does this page list promo codes?",
-    answer:
-      "No. This page lists no promo codes, because they cannot be verified — offers change, so check the Taco Bell app on the day you order.",
-  },
-  {
-    question: "How does Taco Bell Rewards work?",
-    answer:
-      "Taco Bell Rewards members earn 10 points for every $1 spent, get a free reward every 250 points, and reach Fire! Tier at 2,000 points, where every $1 earns 11 points. No specific deal or discount amount is promised here — offers change, so check the app on the day. Source: Taco Bell's own Rewards page (tacobell.com/rewards), checked 26 November 2026.",
-  },
-  {
-    question: "Are the deal prices on this page exact?",
-    answer:
-      "No. Prices are reference price ranges and vary by location. Limited-time offers are clearly marked and may end without notice.",
-  },
-];
-
 function matches(item: (typeof MENU_ITEMS)[number], words: string[]): boolean {
   const category = CATEGORIES.find((c) => c.slug === item.category);
   const hay = `${item.category} ${category?.name ?? ""} ${item.name}`.toLowerCase();
@@ -68,10 +45,37 @@ export default function DealsPage() {
   // and no promo code is listed anywhere (we cannot verify promo codes).
   const cheapest = underFiveRanking().slice(0, 5);
   const cheapestMeal = underFiveMeals().find((m) => m.label === "Cheapest full meal");
-  const sides = dedupeItems(MENU_ITEMS.filter((i) => i.category === "sides"));
+  const sides = dedupeItems(
+    MENU_ITEMS.filter((i) => i.category === "sides" && i.onOfficialMenu !== false),
+  );
   const sideMids = sides.map((s) => midPrice(s)).filter((p): p is number => p != null);
   const cheapestSide = sideMids.length > 0 ? Math.min(...sideMids) : null;
   const priciestSide = sideMids.length > 0 ? Math.max(...sideMids) : null;
+  const luxeCravingsBox = getItemBySlug("luxe-cravings-box");
+  const FAQS = [
+    {
+      question: "What is the cheapest way to eat at Taco Bell?",
+      answer:
+        cheapestSide != null && priciestSide != null
+          ? `Start with the Luxe Value Menu, add a side (sides on the current menu run $${cheapestSide.toFixed(2)}–$${priciestSide.toFixed(2)} on midpoint reference prices), and build a full meal for under $5: the cheapest taco, side and drink combination is worked out with its arithmetic in the money-saving tips above.`
+          : "Start with the Luxe Value Menu and build a full meal for under $5: the cheapest taco, side and drink combination is worked out with its arithmetic in the money-saving tips above.",
+    },
+    {
+      question: "Does this page list promo codes?",
+      answer:
+        "No. This page lists no promo codes, because they cannot be verified — offers change, so check the Taco Bell app on the day you order.",
+    },
+    {
+      question: "How does Taco Bell Rewards work?",
+      answer:
+        "Taco Bell Rewards members earn 10 points for every $1 spent, get a free reward every 250 points, and reach Fire! Tier at 2,000 points, where every $1 earns 11 points. No specific deal or discount amount is promised here — offers change, so check the app on the day. Source: Taco Bell's own Rewards page (tacobell.com/rewards), checked 26 November 2026.",
+    },
+    {
+      question: "Are the deal prices on this page exact?",
+      answer:
+        "No. Prices are reference price ranges and vary by location. Limited-time offers are clearly marked and may end without notice.",
+    },
+  ];
   // What a combo adds over its main on its own: the extra covers a side
   // and a medium drink. This is arithmetic from verified prices, not a
   // claim that the combo saves money — the side and drink have no separate
@@ -99,14 +103,18 @@ export default function DealsPage() {
   // Each section is de-duplicated so a dish cross-listed in value-menu /
   // vegetarian-options appears once (its home-category entry). The "under
   // $2" test is max-based: the whole reference price range must be under $2.
+  // Current menu only (1 January 2027 check): items flagged
+  // onOfficialMenu === false are kept on their item pages for reference
+  // but are not deals anyone can order, so every section excludes them.
+  const onMenu = MENU_ITEMS.filter((i) => i.onOfficialMenu !== false);
   const value = dedupeItems(
-    MENU_ITEMS.filter((i) => matches(i, ["value"]) || (i.priceMax ?? Infinity) < 2),
+    onMenu.filter((i) => matches(i, ["value"]) || (i.priceMax ?? Infinity) < 2),
   );
-  const combos = dedupeItems(MENU_ITEMS.filter((i) => matches(i, ["combo"])));
-  const boxes = dedupeItems(MENU_ITEMS.filter((i) => matches(i, ["box", "craving", "luxe"])));
-  const party = dedupeItems(MENU_ITEMS.filter((i) => matches(i, ["party", "pack"])));
+  const combos = dedupeItems(onMenu.filter((i) => matches(i, ["combo"])));
+  const boxes = dedupeItems(onMenu.filter((i) => matches(i, ["box", "craving", "luxe"])));
+  const party = dedupeItems(onMenu.filter((i) => matches(i, ["party", "pack"])));
   const limited = dedupeItems(
-    MENU_ITEMS.filter((i) => i.isLimitedTime === true || matches(i, ["limited"])),
+    onMenu.filter((i) => i.isLimitedTime === true || matches(i, ["limited"])),
   );
 
   return (
@@ -222,7 +230,7 @@ export default function DealsPage() {
                   Taco Party Pack
                 </Link>{" "}
                 holds 12 Crunchy Tacos for a midpoint reference price of ${packMid.toFixed(2)} —
-                $1.92 per taco. Twelve{" "}
+                ${(packMid / 12).toFixed(2)} per taco. Twelve{" "}
                 <Link href={`/us/item/${crunchyTaco.slug}`} className="font-semibold text-[#5E2B97] hover:underline">
                   Crunchy Tacos
                 </Link>{" "}
@@ -234,7 +242,11 @@ export default function DealsPage() {
               </p>
               <p className="mt-1 text-xs text-[#6B6259]">
                 Source: computed from this site&apos;s verified prices and the pack&apos;s listed
-                contents (12 Crunchy Tacos).
+                contents (12 Crunchy Tacos). All current packs are on the{" "}
+                <Link href="/us/menu/party-packs" className="font-semibold text-[#5E2B97] hover:underline">
+                  party packs menu
+                </Link>
+                .
               </p>
             </li>
           ) : null}
@@ -242,8 +254,8 @@ export default function DealsPage() {
             <li>
               <p className="font-bold">Add a side instead of a second main.</p>
               <p className="mt-1">
-                Every side on the menu costs under $3.00 on midpoint reference prices — from $
-                {cheapestSide.toFixed(2)} to ${priciestSide.toFixed(2)} — so a side rounds out an
+                Sides on the current menu run from ${cheapestSide.toFixed(2)} to $
+                {priciestSide.toFixed(2)} on midpoint reference prices, so a side rounds out an
                 order for less than most mains. The lightest side, Black Beans, lists 50 calories.
               </p>
               <p className="mt-1 text-xs text-[#6B6259]">
@@ -259,7 +271,15 @@ export default function DealsPage() {
               250 points, and reach Fire! Tier at 2,000 points, where every $1 earns 11 points.
               Members also get special offers, early access to new food and Tuesday offers. No
               specific deal or discount amount is promised here — offers change, so check the app
-              on the day.
+              on the day. The full breakdown is in our{" "}
+              <Link href="/us/rewards" className="font-semibold text-[#5E2B97] hover:underline">
+                Rewards guide
+              </Link>
+              ; note that buying a{" "}
+              <Link href="/us/gift-cards" className="font-semibold text-[#5E2B97] hover:underline">
+                gift card
+              </Link>{" "}
+              does not itself earn points.
             </p>
             <p className="mt-1 text-xs text-[#6B6259]">
               Source: Taco Bell&apos;s own Rewards page (tacobell.com/rewards), checked 26
@@ -290,6 +310,23 @@ export default function DealsPage() {
       {/* AI image label (2027-01-01 audit), as on the listing pages. */}
       <p className="mt-6 text-xs text-[#6B6259]">
         Dish images are original AI-generated illustrations — not official Taco Bell photos.
+      </p>
+      <p className="mt-6 max-w-3xl text-sm leading-relaxed text-[#6B6259]">
+        The current box to know is the{" "}
+        <Link href="/us/item/luxe-cravings-box" className="font-semibold text-[#5E2B97] hover:underline">
+          Luxe Cravings Box
+        </Link>
+        {luxeCravingsBox ? ` at ${priceRangeLabel(luxeCravingsBox)} reference price` : ""}, first
+        seen in the 1 January 2027 menu check — the{" "}
+        <Link href="/us/new-items" className="font-semibold text-[#5E2B97] hover:underline">
+          new items tracker
+        </Link>{" "}
+        lists what else appeared and what left. Ordering in instead of picking up? Fees and
+        minimums vary by location and partner, as the{" "}
+        <Link href="/us/delivery" className="font-semibold text-[#5E2B97] hover:underline">
+          delivery guide
+        </Link>{" "}
+        explains.
       </p>
       <DealSection id="value-menu" title="Value Menu" subtitle="The lowest reference prices on the menu." items={value} />
       <DealSection id="combos" title="Combos" subtitle="Meal combos with a main, side and drink." items={combos} />

@@ -66,6 +66,11 @@ export default function DeliveryPage() {
         "No. You can order delivery through the Taco Bell app, or through a delivery partner's own website or app — DoorDash, Uber Eats, Postmates or Grubhub, where they serve your area. The Taco Bell app is the only route that lets you track the order in Taco Bell's own app.",
     },
     {
+      question: "Do I earn Taco Bell Rewards points on delivery orders?",
+      answer:
+        "Yes on qualifying delivery orders placed through the Taco Bell app. Orders placed through a delivery partner's app — DoorDash, Uber Eats, Postmates or Grubhub are the examples Taco Bell gives — do not earn points, per Taco Bell's official Rewards FAQ.",
+    },
+    {
       question: "What if Taco Bell delivery is not available at my address?",
       answer:
         "Try a different nearby store, since delivery depends on the individual restaurant and its delivery area. You can also try ordering through a delivery partner's app, or order ahead for pickup or drive-thru instead — check the store's hours on our hours page first.",
@@ -155,6 +160,18 @@ export default function DeliveryPage() {
           a partner may list Taco Bell in one town and not in another, so check your address in
           the partner&apos;s app. Taco Bell&apos;s own delivery page also has a section titled
           “Or Order Delivery With Our Partners”.
+        </p>
+        <p className="mt-2 max-w-3xl text-[#6B6259]">
+          One difference between the routes: qualifying delivery orders placed through the
+          Taco Bell app earn{" "}
+          <Link href="/us/rewards" className="font-semibold text-[#5E2B97] hover:underline">
+            Rewards points
+          </Link>
+          , while orders through a partner&apos;s app do not. Feeding a group? The{" "}
+          <Link href="/us/menu/party-packs" className="font-semibold text-[#5E2B97] hover:underline">
+            party packs menu
+          </Link>{" "}
+          lists the shareable packs and group meals, with reference prices.
         </p>
       </section>
 
@@ -272,7 +289,9 @@ export default function DeliveryPage() {
 
       <p className="mt-3 max-w-3xl text-xs text-[#6B6259]">
         Sources: Taco Bell&apos;s delivery page (tacobell.com/delivery) and Taco Bell&apos;s
-        terms page (tacobell.com/legal/crispy-chicken-nuggets), both checked 26 November 2026.
+        terms page (tacobell.com/legal/crispy-chicken-nuggets), both checked 26 November 2026;
+        Rewards points on delivery from Taco Bell&apos;s official Rewards FAQ, checked 13
+        December 2026.
         Delivery is available at participating US locations only; fees, minimums and partner
         availability vary by location.
       </p>

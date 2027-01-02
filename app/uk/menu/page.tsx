@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { UK_CATEGORIES, UK_MENU_ITEMS, UNIQUE_UK_MENU_ITEMS } from "@/lib/data/menu-uk";
-import { formatDateGB, latestVerified } from "@/lib/format";
+import { formatDateGB, latestVerified, priceRangeLabel } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import UkCategoryAnswerTable from "@/components/UkCategoryAnswerTable";
 import UkMenuBrowser from "@/components/UkMenuBrowser";
@@ -19,11 +19,47 @@ export const metadata: Metadata = pageMetadata({
   locale: "en_GB",
 });
 
+// Cheapest / vegetarian / Baja Blast facts, computed from the UK data
+// so the intro and FAQs can never drift from the table below. Prices
+// are Just Eat (Holborn) delivery reference prices, as labelled on the
+// page — never official or national prices.
+const CHEAPEST_UK = [...UNIQUE_UK_MENU_ITEMS]
+  .filter((i) => i.priceMin != null)
+  .sort((a, b) => (a.priceMin ?? Infinity) - (b.priceMin ?? Infinity))[0];
+const SAUCE_POTS = UNIQUE_UK_MENU_ITEMS.filter(
+  (i) => i.priceMin === CHEAPEST_UK?.priceMin && /sauce/i.test(i.name),
+);
+const CHEAPEST_TACO = [...UNIQUE_UK_MENU_ITEMS]
+  .filter((i) => i.category === "tacos" && i.priceMin != null)
+  .sort((a, b) => (a.priceMin ?? Infinity) - (b.priceMin ?? Infinity))[0];
+const CHEAPEST_TACO_NAMES = UNIQUE_UK_MENU_ITEMS.filter(
+  (i) => i.category === "tacos" && i.priceMin === CHEAPEST_TACO?.priceMin,
+).map((i) => i.name);
+const CHEESY_ROLL_UP = UNIQUE_UK_MENU_ITEMS.find((i) => i.slug === "cheesy-roll-up");
+const BAJA_BLAST_ZERO = UNIQUE_UK_MENU_ITEMS.find(
+  (i) => i.slug === "mountain-dew-baja-blast-zero-sugar",
+);
+const VEG_CATEGORY_COUNT = UK_MENU_ITEMS.filter(
+  (i) => i.category === "vegetarian-cravings",
+).length;
+const VEG_UNIQUE_COUNT = UNIQUE_UK_MENU_ITEMS.filter((i) => i.vegetarian).length;
+
 const FAQS = [
   {
     question: "How many items are on the Taco Bell UK menu?",
-    answer:
-      "93 unique dishes across 13 categories. The category counts on this page add up to 113 listings because 20 dishes appear in more than one category — for example a dish listed under both fan favourites and its home category.",
+    answer: `${UNIQUE_UK_MENU_ITEMS.length} unique dishes across ${UK_CATEGORIES.length} categories. The category counts on this page add up to ${UK_MENU_ITEMS.length} listings because ${UK_MENU_ITEMS.length - UNIQUE_UK_MENU_ITEMS.length} dishes appear in more than one category — for example a dish listed under both fan favourites and its home category.`,
+  },
+  {
+    question: "What is the cheapest item on the Taco Bell UK menu?",
+    answer: `By delivery reference price, the side sauce pots — ${SAUCE_POTS.map((i) => i.name.replace(/^Side /, "")).join(", ")} — at ${CHEAPEST_UK ? priceRangeLabel(CHEAPEST_UK) : "not verified"} each. For a main, tacos start at ${CHEAPEST_TACO ? priceRangeLabel(CHEAPEST_TACO) : "not verified"} (${CHEAPEST_TACO_NAMES.join(" and ")}), and the Cheesy Roll-Up is ${CHEESY_ROLL_UP ? priceRangeLabel(CHEESY_ROLL_UP) : "not verified"}. These are Just Eat delivery reference prices from Holborn, London; in-store prices may be lower and prices vary by location.`,
+  },
+  {
+    question: "Does Taco Bell UK have Baja Blast?",
+    answer: `The UK drinks list includes Mountain Dew Baja Blast Zero Sugar at ${BAJA_BLAST_ZERO?.calorieRange ?? "calories not verified"}. No delivery reference price is verified for it in our data, so no price is shown for it here.`,
+  },
+  {
+    question: "How many vegetarian dishes does Taco Bell UK have?",
+    answer: `The official Vegetarian Cravings category lists ${VEG_CATEGORY_COUNT} dishes, and ${VEG_UNIQUE_COUNT} of the ${UNIQUE_UK_MENU_ITEMS.length} unique items on this page are listed as vegetarian across all categories, including sides, desserts and drinks. Vegetarian does not automatically mean vegan.`,
   },
   {
     question: "Are the prices on this page exact?",
@@ -73,6 +109,17 @@ export default function UkMenuDirectoryPage() {
         reference prices and vary by location. Use the filters to narrow by price, calories, or
         vegetarian options.
       </p>
+      <p className="mt-2 max-w-3xl text-[#6B6259]">
+        The cheapest items are the side sauce pots at{" "}
+        {CHEAPEST_UK ? priceRangeLabel(CHEAPEST_UK) : "not verified"} each; for a main, tacos
+        start at {CHEAPEST_TACO ? priceRangeLabel(CHEAPEST_TACO) : "not verified"} (
+        {CHEAPEST_TACO_NAMES.join(" and ")}), with the Cheesy Roll-Up at{" "}
+        {CHEESY_ROLL_UP ? priceRangeLabel(CHEESY_ROLL_UP) : "not verified"}. Mountain Dew Baja
+        Blast Zero Sugar lists {BAJA_BLAST_ZERO?.calorieRange ?? "calories not verified"}, and
+        the Vegetarian Cravings category lists {VEG_CATEGORY_COUNT} dishes —{" "}
+        {VEG_UNIQUE_COUNT} of the {UNIQUE_UK_MENU_ITEMS.length} unique items here are listed as
+        vegetarian in total. All prices are delivery reference prices and vary by location.
+      </p>
       <p className="mt-2 text-sm text-[#6B6259]">
         Menu data last verified: {updated ? formatDateGB(updated) : "Not verified"} · {UNIQUE_UK_MENU_ITEMS.length} unique items
       </p>
@@ -86,8 +133,9 @@ export default function UkMenuDirectoryPage() {
         >
           Taco Bell UK&apos;s official menu (tacobell.co.uk) ↗
         </a>
-        . The category counts below add up to 113 listings because 20 dishes appear in more than
-        one category — there are {UNIQUE_UK_MENU_ITEMS.length} unique dishes in total.
+        . The category counts below add up to {UK_MENU_ITEMS.length} listings because{" "}
+        {UK_MENU_ITEMS.length - UNIQUE_UK_MENU_ITEMS.length} dishes appear in more than one
+        category — there are {UNIQUE_UK_MENU_ITEMS.length} unique dishes in total.
       </p>
       <UkPriceNote />
 

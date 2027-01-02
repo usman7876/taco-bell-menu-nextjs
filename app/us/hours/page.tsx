@@ -66,6 +66,11 @@ export default function HoursPage() {
         "Some locations are. In the eight official store pages we checked, every drive-thru was listed as open 24 hours, while the dining rooms closed earlier. Not every Taco Bell is open 24 hours, so check the official store locator for your store.",
     },
     {
+      question: "What time does Taco Bell start serving breakfast?",
+      answer:
+        "There is no single national breakfast start time — Taco Bell does not publish one, and start times vary by restaurant. In the eight official store pages we checked, dining rooms opened between 6:00 AM and 9:00 AM, which shows how much opening times differ; breakfast itself is served until 11:00 a.m. at participating locations. Check the official store locator for your local restaurant's hours.",
+    },
+    {
       question: "What time does Taco Bell stop serving breakfast?",
       answer:
         "Breakfast is served until 11:00 a.m. at participating locations, according to Taco Bell's own announcement. Hours can vary by restaurant, so confirm with your local Taco Bell if you are cutting it close.",

@@ -354,6 +354,10 @@ export default function DiscontinuedPage() {
         <Link href="/us/changes" className="font-semibold text-[#5E2B97] hover:underline">
           changes page
         </Link>
+        , what appeared in the same checks is on the{" "}
+        <Link href="/us/new-items" className="font-semibold text-[#5E2B97] hover:underline">
+          new items tracker
+        </Link>
         , and the full{" "}
         <Link href="/us/menu" className="font-semibold text-[#5E2B97] hover:underline">
           US menu

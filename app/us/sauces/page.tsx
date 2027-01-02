@@ -56,7 +56,9 @@ export default function SaucesPage() {
       a.price - b.price ||
       a.name.localeCompare(b.name),
   );
-  const heaviest = ranked.filter((s) => s.calories != null).at(-1);
+  const maxCalories = Math.max(...SAUCES.map((s) => s.calories ?? 0));
+  const heaviest = SAUCES.filter((s) => s.calories === maxCalories);
+  const heaviestLabel = heaviest.map((s) => s.name).join(" and ");
   const lightestPaid = paid
     .filter((s) => s.calories != null)
     .sort((a, b) => (a.calories ?? Infinity) - (b.calories ?? Infinity))[0];
@@ -80,9 +82,9 @@ export default function SaucesPage() {
     },
     {
       question: "Which Taco Bell sauce has the most calories?",
-      answer: heaviest
-        ? `The ${heaviest.name}, at ${heaviest.calories} calories for a $${heaviest.price.toFixed(2)} add-on — more calories than a whole Crunchy Taco (170). Chipotle Sauce and Spicy Ranch are next at 200 calories each, then Creamy Jalapeño Sauce at 180. The free packets all list 0 calories.`
-        : "No sauce has a verified calorie figure yet.",
+      answer: `It is a tie: ${heaviest
+        .map((s) => `the ${s.name} ($${s.price.toFixed(2)})`)
+        .join(" and ")} each list ${maxCalories} calories — more than a whole Crunchy Taco (170). Chipotle Sauce and Spicy Ranch are next at 200 calories each, then Creamy Jalapeño Sauce at 180. The free packets all list 0 calories.`,
     },
     {
       question: "Which Taco Bell sauces are vegan?",
@@ -92,7 +94,7 @@ export default function SaucesPage() {
     {
       question: "What is the best Taco Bell sauce?",
       answer:
-        "There is no popularity data on this site, so no sauce is ranked as most popular. By use: Fire or Diablo packets add heat for 0 calories; Red Sauce and Mexican Pizza Sauce add flavor for 15 calories; Guacamole (70 calories) is the swap the menu itself offers for nacho cheese sauce on Nacho Fries; and Avocado Ranch and Ghost Pepper Sauce (220 calories each) are the ones to count carefully, because it carries more calories than many tacos.",
+        "There is no popularity data on this site, so no sauce is ranked as most popular. By use: Fire or Diablo packets add heat for 0 calories; Red Sauce and Mexican Pizza Sauce add flavor for 15 calories; Guacamole (70 calories) is the swap the menu itself offers for nacho cheese sauce on Nacho Fries; and Avocado Ranch Sauce and Ghost Pepper Sauce (220 calories each) are the ones to count carefully, because each carries more calories than many tacos.",
     },
   ];
 
@@ -121,8 +123,8 @@ export default function SaucesPage() {
         <strong>0 calories</strong>. Paid add-ons run from{" "}
         {cheapestPaid ? `$${cheapestPaid.price.toFixed(2)} (${cheapestPaid.name})` : "Not verified"}{" "}
         to {priciest ? `$${priciest.price.toFixed(2)} (${priciest.name})` : "Not verified"}, and
-        the heaviest, {heaviest ? `${heaviest.name} at ${heaviest.calories} calories` : "Not verified"},
-        carries more calories than a Crunchy Taco.
+        the heaviest — {heaviestLabel}, tied at {maxCalories} calories each — carry more
+        calories than a Crunchy Taco.
       </p>
       <p className="mt-2 text-sm text-[#6B6259]">
         Sauce data last verified: {formatDate(SAUCES_VERIFIED_DATE)} · Source: Taco Bell&apos;s
@@ -162,7 +164,7 @@ export default function SaucesPage() {
         <p className="mt-2 text-sm text-[#6B6259]">
           The five free packets tie at 0 calories. The lightest paid add-on is{" "}
           {lightestPaid ? `${lightestPaid.name} at ${lightestPaid.calories} calories` : "Not verified"};
-          the heaviest is {heaviest ? `${heaviest.name} at ${heaviest.calories} calories` : "Not verified"}.
+          the heaviest are {heaviestLabel}, tied at {maxCalories} calories each.
           Reference prices vary by location.
         </p>
         <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Sauces ranked by calories — scroll sideways to see all columns">
